@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.duel.yukcham
-  SkillName: "\uC721\uCC38(\u8089\u65AC)"
+  SkillName: "\uC721\uCC38"
   ActionType: 1
   Color: 0
   BasePowerRule: 1
-  BasePower: 8
+  BasePower: 10
   BasePowerFlatAdjustment: 1
   PhysicalType: 0
   CanBreakPart: 0

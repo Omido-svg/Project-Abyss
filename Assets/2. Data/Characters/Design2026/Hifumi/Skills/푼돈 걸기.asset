@@ -18,7 +18,7 @@ MonoBehaviour:
   ActionType: 0
   Color: 0
   BasePowerRule: 3
-  BasePower: 10
+  BasePower: 13
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.normal.mutual_destruction
-  SkillName: "\uB3D9\uADC0\uC5B4\uC9C4"
+  SkillName: "\uB9DE\uBCA0\uAE30(\u76F8\u8A0E\u3061)"
   ActionType: 0
   Color: 1
   BasePowerRule: 2
@@ -88,7 +88,7 @@ MonoBehaviour:
   EffectEntries: []
   Effects: []
   OverrideEnergyCost: 1
-  EnergyCost: 1
+  EnergyCost: 0
   UpgradeProfile: {fileID: 11400000, guid: c15281249c6b14bf281cf17a9285498d, type: 2}
   OverrideResourceRules: 0
   RequireFullPrestige: 0

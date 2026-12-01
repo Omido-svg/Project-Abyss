@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 0
   skillId: hifumi.duel.l.provoke
-  SkillName: "\uB3C4\uBC1C\uD615"
+  SkillName: "\uC720\uC778(\u8A98\u3044)"
   ActionType: 1
   Color: 2
   BasePowerRule: 1
-  BasePower: -2
+  BasePower: 15
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0

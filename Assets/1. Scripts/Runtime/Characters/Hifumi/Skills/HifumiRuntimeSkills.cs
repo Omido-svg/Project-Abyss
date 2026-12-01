@@ -410,6 +410,14 @@ public sealed class HifumiDuelRuntimeSkill : DataDuelSkill
         if (HifumiSkillIds.HasPendingCanonicalRuntimeNumbers(Definition?.SkillId))
             return false;
 
+        // 규칙서 19.5 물에 흘려보내기 — 사용시 뼈 100(가불 우선)을 치른다.
+        if (Definition?.SkillId == HifumiSkillIds.CleanseAll &&
+            (mechanic == null ||
+             mechanic.SpendableBone < HifumiMechanic.CleanseAllBoneCost))
+        {
+            return false;
+        }
+
         return base.CanUseByResource(character);
     }
 

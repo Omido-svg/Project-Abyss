@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: yujin.preparation.hwanhyeong.attack
-  SkillName: "\uD658\uD615(\uACF5\uACA9)"
+  SkillName: "\uD658\uD615"
   ActionType: 2
   Color: 0
   BasePowerRule: 3
@@ -48,11 +48,7 @@ MonoBehaviour:
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
-  Description: "\uD604\uC7AC \uB4E4\uC9C0 \uC54A\uC740 \uBB34\uAE30 2\uAC1C \uC911
-    \uD558\uB098\uB97C \uC120\uD0DD\uD55C\uB2E4. \uBB34\uAE30\uB294 \uB2E4\uC74C
-    \uD134\uBD80\uD130 \uC801\uC6A9. \uC774\uBC88 \uD134\uC5D0\uB294 \uAD50\uCCB4
-    \uC804 \uBB34\uAE30 \uAE30\uC900 \uC704\uB825 \uBCF4\uB108\uC2A4\uB97C \uC989\uC2DC
-    \uC5BB\uB294\uB2E4."
+  Description: "\uC9C0\uAE08 \uB4E4\uC9C0 \uC54A\uC740 \uBB34\uAE30 2\uAC1C \uC911 \uD558\uB098\uB97C \uACE8\uB77C \uC989\uC2DC \uBC14\uAFBC\uB2E4. \uBE7C\uBA74 \uBB34\uAE30\uAC00 \uC6D0\uB798\uB300\uB85C \uB3CC\uC544\uC628\uB2E4. \uAD50\uCCB4 \uB9D0\uACE0 \uB2E4\uB978 \uD6A8\uACFC\uB294 \uC5C6\uB2E4."
   Keywords: []
   Rolls: []
   ExchangeRollCount: 1

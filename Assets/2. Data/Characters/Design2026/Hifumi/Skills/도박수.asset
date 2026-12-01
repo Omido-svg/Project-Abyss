@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.prestige.gambler_move
-  SkillName: "\uB3C4\uBC15\uC218"
+  SkillName: "\uC2B9\uBD80(\u52DD\u8CA0)"
   ActionType: 3
   Color: 0
   BasePowerRule: 3

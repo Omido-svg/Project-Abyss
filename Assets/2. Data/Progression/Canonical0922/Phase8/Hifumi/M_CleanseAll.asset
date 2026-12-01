@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 0
   skillId: hifumi.duel.m.cleanse_all
-  SkillName: "\uC804\uCCB4 \uC815\uD654\uD615"
+  SkillName: "\uBB3C\uC5D0 \uD758\uB824\uBCF4\uB0B4\uAE30(\u6C34\u306B\u6D41\u3059)"
   ActionType: 1
   Color: 0
   BasePowerRule: 1
-  BasePower: -2
+  BasePower: 13
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0
@@ -80,7 +80,33 @@ MonoBehaviour:
     OnLoseEffectEntries: []
     OnWinEffects: []
     OnLoseEffects: []
-  ExchangeRollCount: 1
+  - Index: 1
+    Type: 0
+    OverridePhysicalType: 0
+    PhysicalType: 0
+    DiceMode: 0
+    MinPower: 1
+    MaxPower: 1
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  ExchangeRollCount: 2
   RollReusePolicy: 0
   MultiRollPenalty:
     Enabled: 0
@@ -109,7 +135,7 @@ MonoBehaviour:
   EffectEntries: []
   Effects: []
   OverrideEnergyCost: 1
-  EnergyCost: 0
+  EnergyCost: 1
   UpgradeProfile: {fileID: 11400000, guid: c04cd5bf39e5d40a3b033570baaacdef, type: 2}
   OverrideResourceRules: 0
   RequireFullPrestige: 0

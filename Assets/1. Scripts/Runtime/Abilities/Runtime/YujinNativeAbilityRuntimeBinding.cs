@@ -218,20 +218,32 @@ namespace ProjectAbyss.Abilities
                     return y.TransferTargetMark(target,part,c.Action);
                 case YujinNativeOperation.SpreadRumorMark:
                     bool spread=false;
+                    var spreadParts=new List<(Character enemy,BodyPart part)>();
                     foreach(var enemy in Enemies(c))
                     {
                         if(enemy==target)continue; // 1029 excludes just-hit enemy
                         if(enemy.IsSingleHpTarget||enemy.BodyParts==null)
                         {
                             y.GrantMark(enemy,null,amount,c.Action);
+                            spreadParts.Add((enemy,null));
                             spread=true;continue;
                         }
                         foreach(var p in enemy.BodyParts)
                         {
                             if(p==null||p.IsBroken)continue;
                             y.GrantMark(enemy,p,amount,c.Action);
+                            spreadParts.Add((enemy,p));
                             spread=true;
                         }
+                    }
+                    // 규칙서 18.4 호외 — 전체 +8 뒤, 그 대상 부위 중 현재 표식이 가장 높은
+                    // 생존 부위 하나에 +8 추가(동률 무작위).
+                    if(spreadParts.Count>0)
+                    {
+                        int top=spreadParts.Max(t=>y.GetMark(t.enemy,t.part));
+                        var tied=spreadParts.Where(t=>y.GetMark(t.enemy,t.part)==top).ToList();
+                        var pick=tied[UnityEngine.Random.Range(0,tied.Count)];
+                        y.GrantMark(pick.enemy,pick.part,amount,c.Action);
                     }
                     return spread;
                 case YujinNativeOperation.WeaponDebuff:

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 0
   skillId: hifumi.duel.i.engrave_body
-  SkillName: "\uBAB8\uC5D0 \uC0C8\uAE30\uB2E4"
+  SkillName: "\uC77C\uC790\uC0C1\uC804(\u4E00\u5B50\u76F8\u50B3)"
   ActionType: 1
   Color: 0
   BasePowerRule: 1
-  BasePower: 13
+  BasePower: 15
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0

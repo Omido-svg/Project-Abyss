@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.normal.rise_again
-  SkillName: "\uB2E4\uC2DC \uC77C\uC5B4\uC11C\uB2E4"
+  SkillName: "\uAEBE\uC774\uC9C0 \uC54A\uB294 \uBB34\uB98E"
   ActionType: 0
   Color: 2
   BasePowerRule: 3
@@ -62,8 +62,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 11
-    MaxPower: 16
+    MinPower: 13
+    MaxPower: 18
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -88,8 +88,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 1
-    MaxPower: 8
+    MinPower: 3
+    MaxPower: 10
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -114,8 +114,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 10
-    MaxPower: 17
+    MinPower: 12
+    MaxPower: 19
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -140,8 +140,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 2
-    MaxPower: 9
+    MinPower: 4
+    MaxPower: 11
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

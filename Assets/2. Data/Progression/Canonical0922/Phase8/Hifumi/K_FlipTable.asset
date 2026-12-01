@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 0
   skillId: hifumi.duel.k.flip_table
-  SkillName: "\uD310\uC744 \uC5CE\uB2E4"
+  SkillName: "\uC148 \uBB34\uB974\uAE30(\u5FA1\u7834\u7B97)"
   ActionType: 1
   Color: 1
   BasePowerRule: 1
-  BasePower: -2
+  BasePower: 16
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 0
   skillId: hifumi.duel.g.double_or_nothing
-  SkillName: "\uACF1\uC808\uC744 \uB178\uB9AC\uB2E4"
+  SkillName: "\uCE7C\uB05D\uC5D0 \uAC74 \uD310\uB3C8"
   ActionType: 1
   Color: 0
   BasePowerRule: 2
   BasePower: 0
-  BasePowerFlatAdjustment: -2
+  BasePowerFlatAdjustment: 1
   PhysicalType: 0
   CanBreakPart: 0
   BreakMode: 0

@@ -231,18 +231,21 @@ public sealed class YujinCharacterVerificationCaseProvider :
                     .Select(skill => skill.SkillId),
                 StringComparer.Ordinal);
 
-        string[] hwanhyeongIds =
-        {
-            YujinSkillIds.HwanhyeongAttack,
-            YujinSkillIds.HwanhyeongDefense
-        };
+        // 규칙서 18.5 — 환형은 카드 1장짜리 고정 스킬이다(장착 칸 밖 · 런 풀 밖 · 빛 0).
+        // 시작 도사림 = 웅크리기 · 노림수 · 착수금(선금 받기).
+        bool fixedHasHwanhyeong =
+            loadout.FixedSkills != null &&
+            loadout.FixedSkills.Count(skill =>
+                skill != null &&
+                skill.SkillId == YujinSkillIds.HwanhyeongAttack) == 1;
 
-        int equippedHwanhyeongCount = hwanhyeongIds.Count(equipped.Contains);
         bool equippedExactly =
             equipped.Count == 3 &&
-            equippedHwanhyeongCount == 1 &&
+            equipped.Contains(YujinSkillIds.Crouch) &&
             equipped.Contains(YujinSkillIds.Read) &&
-            equipped.Contains(YujinSkillIds.AdvancePay);
+            equipped.Contains(YujinSkillIds.AdvancePay) &&
+            !equipped.Contains(YujinSkillIds.HwanhyeongAttack) &&
+            !equipped.Contains(YujinSkillIds.HwanhyeongDefense);
 
         HashSet<string> candidates =
             new HashSet<string>(
@@ -254,48 +257,40 @@ public sealed class YujinCharacterVerificationCaseProvider :
         bool canonicalPreparationPreserved =
             candidates.Contains(YujinSkillIds.Read) &&
             candidates.Contains(YujinSkillIds.AdvancePay) &&
-            candidates.Contains(YujinSkillIds.HwanhyeongAttack) &&
-            candidates.Contains(YujinSkillIds.HwanhyeongDefense);
+            !candidates.Contains(YujinSkillIds.HwanhyeongAttack) &&
+            !candidates.Contains(YujinSkillIds.HwanhyeongDefense);
 
-        Dictionary<string, SkillDefinition> definitions =
-            context.Bundle
-                .EnumerateSkillDefinitions()
-                .Where(skill => skill != null)
-                .GroupBy(skill => skill.SkillId)
-                .ToDictionary(
-                    group => group.Key,
-                    group => group.First(),
-                    StringComparer.Ordinal);
+        SkillDefinition hwanhyeong =
+            loadout.FixedSkills?.FirstOrDefault(skill =>
+                skill != null &&
+                skill.SkillId == YujinSkillIds.HwanhyeongAttack);
 
         bool contracts =
-            hwanhyeongIds.All(
-                id =>
-                    definitions.TryGetValue(
-                        id,
-                        out SkillDefinition skill) &&
-                    skill.ActionType == ActionType.Preparation &&
-                    skill.OverrideEnergyCost &&
-                    skill.EnergyCost == YujinMechanic.WeaponSwitchEnergyCost);
+            hwanhyeong != null &&
+            hwanhyeong.ActionType == ActionType.Preparation &&
+            hwanhyeong.OverrideEnergyCost &&
+            hwanhyeong.EnergyCost == YujinMechanic.WeaponSwitchEnergyCost;
 
         bool valid =
+            fixedHasHwanhyeong &&
             equippedExactly &&
             canonicalPreparationPreserved &&
             contracts;
 
         string detail =
             $"Equipped=[{string.Join(", ", equipped)}], " +
+            $"Fixed=[{string.Join(", ", loadout.FixedSkills?.Where(x => x != null).Select(x => x.SkillId) ?? System.Linq.Enumerable.Empty<string>())}], " +
             $"ReadCandidate={candidates.Contains(YujinSkillIds.Read)}, " +
             $"AdvancePayCandidate={candidates.Contains(YujinSkillIds.AdvancePay)}, " +
-            $"HwanhyeongAttackCandidate={candidates.Contains(YujinSkillIds.HwanhyeongAttack)}, " +
-            $"HwanhyeongDefenseCandidate={candidates.Contains(YujinSkillIds.HwanhyeongDefense)}, " +
+            $"HwanhyeongInPool={candidates.Contains(YujinSkillIds.HwanhyeongAttack) || candidates.Contains(YujinSkillIds.HwanhyeongDefense)}, " +
             $"Contracts={contracts}";
 
         return valid
             ? context.Pass(
-                "환형 모드 1종 장착 + 공격/수비 2종 후보 + 노림수/선금 보존",
+                "환형 = 고정 스킬 1장(장착 칸 · 런 풀 밖) + 시작 도사림 웅크리기 · 노림수 · 착수금",
                 detail)
             : context.Fail(
-                "환형 모드 1종 장착 + 공격/수비 2종 후보 + 노림수/선금 보존",
+                "환형 = 고정 스킬 1장(장착 칸 · 런 풀 밖) + 시작 도사림 웅크리기 · 노림수 · 착수금",
                 detail);
     }
 

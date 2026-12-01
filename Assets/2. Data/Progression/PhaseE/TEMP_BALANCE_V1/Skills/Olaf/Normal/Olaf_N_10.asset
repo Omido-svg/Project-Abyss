@@ -62,8 +62,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 18
-    MaxPower: 25
+    MinPower: 15
+    MaxPower: 27
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -88,8 +88,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 10
-    MaxPower: 17
+    MinPower: 14
+    MaxPower: 22
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

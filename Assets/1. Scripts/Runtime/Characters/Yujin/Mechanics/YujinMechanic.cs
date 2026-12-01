@@ -199,7 +199,7 @@ public sealed partial class YujinMechanic : CombatMechanic,
         Mathf.Clamp01(
             CurrentWeaponProfile.FrontChance +
             (captureActive ? currentWeapon switch
-            { YujinWeaponType.Baeku => 0.12f, YujinWeaponType.Jeokseol => 0.08f, _ => 0.02f } : 0f));
+            { YujinWeaponType.Baeku => 0.12f, YujinWeaponType.Jeokseol => 0.08f, _ => 0.05f } : 0f)); // 규칙서 18.5 노림수 — 백우 12 · 적설 8 · 낙일 5
 
     public override string MechanicName =>
         "Yujin Weapon / Mark / Sense";
@@ -1465,7 +1465,7 @@ public sealed partial class YujinMechanic : CombatMechanic,
     {
         YujinWeaponType.Baeku => 3,
         YujinWeaponType.Jeokseol => 2,
-        YujinWeaponType.Nakil => 2,
+        YujinWeaponType.Nakil => 3, // 규칙서 18.3 내 감은 틀리지 않아 — 백우 3 · 적설 2 · 낙일 3
         _ => 2
     };
 

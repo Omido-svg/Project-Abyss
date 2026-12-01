@@ -73,6 +73,13 @@ public sealed class HifumiMechanic :
     public const int MaxBoneTier = 5;
     public const int BloomThreshold = 500;
     public const int HifumiSelfDamage = 60;
+    public const int CleanseAllBoneCost = 100;     // 19.5 물에 흘려보내기
+    public const int RecklessBetThreshold = 70;    // 19.5 모 아니면 도 문턱
+    public const int RecklessBetBoneCost = 70;
+    public const int RecklessBetAdvanceGain = 40;
+    public const int RecklessBetFractureAmount = 3;
+    public const int RaiseStakePowerCap = 4;       // 19.5 웃돈 위력 누적 상한
+    public const int RaiseStakeBonePayment = 30;
 
     private const int DuelCounterBasePower = 8;
     public const int NormalCounterBasePower = 4;
@@ -641,14 +648,17 @@ public sealed class HifumiMechanic :
         }
         else if (id == HifumiSkillIds.CleanseAll)
         {
-            // 0922 M 구조: 캐릭터 상태만 전부 제거하고 부위 상태는 건드리지 않는다.
-            // 실제 사용은 뼈 비용/빛/굴림 수가 (미정)이므로 CanUseSkill에서 잠겨 있다.
+            // 규칙서 19.5 물에 흘려보내기 — 뼈 100을 크게 치르고(가불 우선) 자신에게 걸린
+            // 부정적 효과를 전부 제거한다. 긍정 효과는 유지, 부위 상태는 대상이 아니다.
+            if (!ConsumeBone(CleanseAllBoneCost))
+                return;
+
             if (owner?.StatusEffects != null)
             {
                 List<StatusEffect> remove = new();
                 foreach (StatusEffect status in owner.StatusEffects)
                 {
-                    if (status != null)
+                    if (status != null && SkillEffectCondition.IsNegative(status))
                         remove.Add(status);
                 }
 
@@ -1093,17 +1103,21 @@ public sealed class HifumiMechanic :
         }
         else if (id == HifumiSkillIds.RecklessBet)
         {
-            if (SpendableBone >= 70)
+            // 규칙서 19.5 모 아니면 도 — 실제 뼈 + 가불이 문턱 70 이상이면 뼈 70 지불(가불 우선),
+            // 미만이면 가불 40 획득 + 다음 턴 균열 3만큼 1턴. 추가 페널티 없음.
+            if (SpendableBone >= RecklessBetThreshold)
             {
-                ConsumeBone(40);
+                ConsumeBone(RecklessBetBoneCost);
             }
             else
             {
-                AddBone(100);
-
-                // [0917_CONFIRMED_GAP:HIFUMI_C_QUEUE]
-                // 0917 확정: 다음 턴 받는 피해 +3/교환.
-                recklessBetIncomingDamagePenaltyQueued += 3;
+                AddAdvanceBone(RecklessBetAdvanceGain);
+                owner?.AddStatus(
+                    new DeferredStatusEffect(
+                        StatusEffectId.Rupture,
+                        RecklessBetFractureAmount,
+                        1),
+                    owner);
             }
         }
     }
@@ -1225,9 +1239,17 @@ public sealed class HifumiMechanic :
             skillId == HifumiSkillIds.RaiseStake)
         {
             if (exchange.WinnerAction == myAction)
-                raiseStakePowerBonus++;
+            {
+                raiseStakePowerBonus =
+                    Mathf.Min(RaiseStakePowerCap, raiseStakePowerBonus + 1);
+            }
             else if (exchange.LoserAction == myAction)
-                raiseStakeEnergyIncrease++;
+            {
+                // 규칙서 19.5 웃돈 — 패배시 뼈 30 지불 시도(가불 우선 · 부분 지불 없음).
+                // 지불에 성공하면 그걸로 끝, 실패하면 이 카드의 빛 비용 +1.
+                if (!ConsumeBone(RaiseStakeBonePayment))
+                    raiseStakeEnergyIncrease++;
+            }
         }
 
         if (!exchange.IsOneSided &&

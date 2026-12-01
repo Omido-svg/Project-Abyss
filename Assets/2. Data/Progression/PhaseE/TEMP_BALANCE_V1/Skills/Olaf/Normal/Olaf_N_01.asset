@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.normal.bite
-  SkillName: "\uBB3C\uC5B4\uB72F\uAE30"
+  SkillName: "\uB299\uC740 \uB291\uB300\uC758 \uC774\uBE68"
   ActionType: 0
   Color: 1
   BasePowerRule: 3
@@ -65,8 +65,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 7
-    MaxPower: 18
+    MinPower: 9
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -91,8 +91,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 8
-    MaxPower: 19
+    MinPower: 10
+    MaxPower: 21
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -117,8 +117,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 8
-    MaxPower: 19
+    MinPower: 10
+    MaxPower: 21
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

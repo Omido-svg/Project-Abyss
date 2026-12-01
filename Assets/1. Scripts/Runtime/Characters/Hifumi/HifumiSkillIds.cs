@@ -92,8 +92,7 @@ public static class HifumiSkillIds
     // guarded until their data is resolved.
     public static bool HasPendingCanonicalRuntimeNumbers(string skillId) =>
         skillId == FlipTable ||
-        skillId == Provoke ||
-        skillId == CleanseAll;
+        skillId == Provoke;
 
     public static bool IsCounterEnabled(string skillId) =>
         IsCounterSkill(skillId);

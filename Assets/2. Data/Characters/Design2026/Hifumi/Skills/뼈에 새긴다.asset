@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.preparation.engrave_bone
-  SkillName: "\uBF08\uC5D0 \uC0C8\uAE34\uB2E4"
+  SkillName: "\uAC01\uACE8(\u523B\u9AA8)"
   ActionType: 2
   Color: 0
   BasePowerRule: 3

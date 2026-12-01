@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.duel.goldan
-  SkillName: "\uACE8\uB2E8(\u9AA8\u65B7)"
+  SkillName: "\uACE8\uB2E8"
   ActionType: 1
   Color: 0
   BasePowerRule: 1
-  BasePower: 16
+  BasePower: 18
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.tenacious
-  SkillName: "\uB048\uC9C8\uAE30\uAC8C"
+  SkillName: "\uD640\uB984\uAC15"
   ActionType: 1
   Color: 2
   BasePowerRule: 3
@@ -59,8 +59,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 13
-    MaxPower: 20
+    MinPower: 15
+    MaxPower: 22
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -85,8 +85,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 14
-    MaxPower: 19
+    MinPower: 16
+    MaxPower: 21
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -111,8 +111,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 13
-    MaxPower: 20
+    MinPower: 15
+    MaxPower: 22
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

@@ -61,30 +61,51 @@ public sealed class SkillUpgradeStep
     public List<SkillUpgradeEffectPayload> EffectPayloads = new();
 }
 
+/// <summary>
+/// 장착 중인 스킬이 어느 단계 사본인지 알려 주는 쪽(12-01 사본 모델 — <see cref="CharacterSkillLoadoutRuntime"/>).
+/// 같은 스킬은 1장만 장착되므로 스킬 키마다 답이 하나다. 장착 중이 아니면 false.
+/// </summary>
+public interface ISkillEquippedLevelSource
+{
+    bool TryGetEquippedLevel(string uniqueKey, out int level);
+}
+
+/// <summary>
+/// 전투가 「이 스킬의 강화 단계」를 묻는 창구. 12-01부터 단계의 정본은 보유 풀의 사본이다 —
+/// <see cref="EquippedSource"/>(플레이어 로드아웃)가 묶여 있으면 장착 중인 스킬은 그 사본의 단계를 답한다.
+/// 묶이지 않은 스킬(적 · 검증 하네스)은 <see cref="TrySetLevel"/>로 직접 정한 값을 답한다.
+/// </summary>
 public sealed class SkillUpgradeState
 {
     private readonly Dictionary<string, int> levels =
         new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>플레이어의 장착 사본 단계. 전투가 시작될 때 묶는다(없으면 null).</summary>
+    public ISkillEquippedLevelSource EquippedSource { get; set; }
+
+    private int Resolve(string key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+            return 0;
+        if (EquippedSource != null &&
+            EquippedSource.TryGetEquippedLevel(key, out int equippedLevel))
+            return equippedLevel;
+        return levels.TryGetValue(key, out int level) ? level : 0;
+    }
 
     public int GetLevel(SkillDefinition definition)
     {
         if (definition == null)
             return 0;
 
-        string key = SkillIdentityContract.UniqueKey(definition);
-        return !string.IsNullOrWhiteSpace(key) &&
-               levels.TryGetValue(key, out int level)
-            ? level
-            : 0;
+        return Resolve(SkillIdentityContract.UniqueKey(definition));
     }
 
     // Native AbilityDefinition uses the stable key directly. The legacy
     // SkillDefinition overload remains only for compatibility with old callers.
     public int GetLevel(string stableDefinitionId)
     {
-        return !string.IsNullOrWhiteSpace(stableDefinitionId) &&
-               levels.TryGetValue(stableDefinitionId, out int level)
-            ? level : 0;
+        return Resolve(stableDefinitionId);
     }
 
     // Use when a native command only carries stable ID + source asset GUID.
@@ -95,8 +116,7 @@ public sealed class SkillUpgradeState
         if(!SkillIdentityContract.IsDuplicateId(stableDefinitionId))
             return GetLevel(stableDefinitionId);
         if(string.IsNullOrWhiteSpace(assetGuid))return 0;
-        return levels.TryGetValue("guid:"+assetGuid.ToLowerInvariant(),out int level)
-            ?level:0;
+        return Resolve("guid:"+assetGuid.ToLowerInvariant());
     }
 
     public bool TryUpgrade(SkillDefinition definition, int maximumLevel = 2)
@@ -222,6 +242,55 @@ public static class SkillUpgradeService
         }
 
         if (runState.SkillUpgrades.TryUpgrade(definition, maximumLevel))
+            return true;
+
+        runState.AddGold(cost);
+        return false;
+    }
+
+    /// <summary>
+    /// 사본 합성 비용(12-01 사용자) — 합칠 때마다 골드. 평타 50 · 도사림 100 · 결투 125,
+    /// <b>단계와 무관하게 같은 값</b>(임시). 값이 바뀌면 이 함수만 고친다.
+    /// </summary>
+    public static int GetMergeCost(ActionType type) =>
+        type == ActionType.Prestige ? 0 : GetCanonicalFirstUpgradeCost(type);
+
+    /// <summary>
+    /// 제련소 스킬 강화 — 같은 스킬 · 같은 단계 사본 2장 → 한 단계 위 1장, 골드를 낸다.
+    /// 합성이 실패하면 골드는 그대로다. 장착 중인 사본이 재료면 합쳐진 사본이 그 칸에 들어간다.
+    /// </summary>
+    public static bool TryMergeSkill(
+        RunProgressionState runState,
+        CharacterSkillLoadoutRuntime loadout,
+        SkillDefinition definition,
+        int level,
+        out string reason)
+    {
+        reason = string.Empty;
+        if (runState == null || loadout == null || definition == null)
+        {
+            reason = "합성 대상이 올바르지 않습니다.";
+            return false;
+        }
+
+        int cost = GetMergeCost(definition.ActionType);
+        if (cost <= 0)
+        {
+            reason = "합성 비용이 없는 스킬 종류입니다.";
+            return false;
+        }
+        if (loadout.GetCopyCount(definition, level) < 2 ||
+            level < 0 || level >= CharacterSkillLoadoutRuntime.MaxSkillLevel)
+        {
+            // 사유는 TryMerge가 정한다(골드를 쓰기 전에 합성 가능 여부부터 확인).
+            return loadout.TryMerge(definition, level, out reason);
+        }
+        if (!runState.TrySpendGold(cost))
+        {
+            reason = $"골드가 부족합니다(필요 {cost}G).";
+            return false;
+        }
+        if (loadout.TryMerge(definition, level, out reason))
             return true;
 
         runState.AddGold(cost);

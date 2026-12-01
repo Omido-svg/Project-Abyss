@@ -37,8 +37,8 @@ public sealed class BattleFoundationVerificationModule : IGameSystemVerification
             "ClashStart1 + Exchange1 + ClashWin0 + Kill5", VerifyPrestigeEvents);
         yield return Runtime("phaseb.c23.armor_lifetime", "C-23", "방어도 전투 지속 누적", GameSystemVerificationCategory.Resource,
             "TurnEnd 유지 / BattleEnd 0", VerifyArmorLifetime);
-        yield return Runtime("phaseb.c24.crouch_additive", "C-24", "웅크리기 방어도 +12 가산", GameSystemVerificationCategory.Resource,
-            "10 + 12 = 22", VerifyCrouchAdditive);
+        yield return Runtime("phaseb.c24.crouch_additive", "C-24", "웅크리기 방어도 12 / 15 / 18", GameSystemVerificationCategory.Resource,
+            "12 / 15 / 18", VerifyCrouchAdditive);
         yield return Runtime("phaseb.c25.damage_min_before_armor", "C-25", "최종 피해 min1 후 armor", GameSystemVerificationCategory.Damage,
             "flat으로 0 이하가 되어도 armor 전 1, armor가 그 1을 흡수 가능", VerifyDamageMinimumBeforeArmor);
         // [0922_PHASE12_CANONICALIZED_REGRESSION]
@@ -397,14 +397,18 @@ public sealed class BattleFoundationVerificationModule : IGameSystemVerification
 
     private static GameSystemVerificationProbeResult VerifyCrouchAdditive(GameSystemVerificationContext context)
     {
-        if (!Fixture(context, out var f, out var fail)) return fail;
-        f.Player.ClearBlock();
-        f.Player.AddBlock(10);
-        f.Player.AddBlock(OlafMadnessMechanic.CrouchBlockGain);
-        int actual = f.Player.RuntimeStatus.currentBlock;
-        return OlafMadnessMechanic.CrouchBlockGain == 12 && actual == 22
-            ? GameSystemVerificationProbeResult.Pass($"10+{OlafMadnessMechanic.CrouchBlockGain}={actual}")
-            : GameSystemVerificationProbeResult.Fail($"10+{OlafMadnessMechanic.CrouchBlockGain}={actual}");
+        // 규칙서 17.4 · 18.5 · 19.7 — 공용 웅크리기 = 방어도 12(기본) / ① 15 / ② 18.
+        // 공용 네이티브(common.preparation.crouch)가 유일한 출처다(빌야르도 따로 더하지 않는다).
+        var def = Resources.LoadAll<ProjectAbyss.Abilities.NativeAbilityDefinition>(
+                "ProjectAbyss/NativeAbilities")
+            .FirstOrDefault(x => x != null && x.StableId == "common.preparation.crouch");
+        if (def == null)
+            return GameSystemVerificationProbeResult.Fail("공용 웅크리기 네이티브 없음");
+        string detail = $"{def.AmountForLevel(0)}/{def.AmountForLevel(1)}/{def.AmountForLevel(2)}";
+        return def.AmountForLevel(0) == 12 && def.AmountForLevel(1) == 15 &&
+               def.AmountForLevel(2) == 18
+            ? GameSystemVerificationProbeResult.Pass(detail)
+            : GameSystemVerificationProbeResult.Fail(detail);
     }
 
     private static GameSystemVerificationProbeResult VerifyDamageMinimumBeforeArmor(GameSystemVerificationContext context)

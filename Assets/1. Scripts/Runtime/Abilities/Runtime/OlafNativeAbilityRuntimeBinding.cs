@@ -297,9 +297,10 @@ namespace ProjectAbyss.Abilities
                     return ApplyStatus(context,owner,null,StatusEffectId.Strength,
                         amount>=10?3:amount>=5?2:1,op.Duration,true);
                 case OlafNativeOperation.BloodPriceStrengthByOwnerBleeding:
+                    // 규칙서 17.3 상처가 깊을수록 — 구간별 힘(1 · 2 · 3)을 즉시, 1턴.
                     int own=rule.GetOwnerBleedingTotal();
                     return ApplyStatus(context,owner,null,StatusEffectId.Strength,
-                        own>=10?3:own>=5?2:1,3,true);
+                        own>=10?3:own>=5?2:1,1,false);
                 case OlafNativeOperation.ConsumeTargetBleedingForEnergy:
                     if(target==null||!rule.TryConsumeBleeding(target,part,
                        Mathf.Max(1,value)))return false;

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.normal.endure
-  SkillName: "\uBC84\uD168\uB0B4\uAE30"
+  SkillName: "\uB54C\uAC00 \uC544\uB2C8\uB2E4"
   ActionType: 0
   Color: 2
   BasePowerRule: 3
@@ -58,8 +58,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 20
-    MaxPower: 25
+    MinPower: 14
+    MaxPower: 26
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -84,8 +84,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 5
-    MaxPower: 16
+    MinPower: 9
+    MaxPower: 21
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

@@ -83,7 +83,6 @@ public static class CharacterVerificationForcedScenarioRunner
         new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["hifumi.duel.l.provoke"] = "규칙서 수치 (미정) — HifumiSkillIds.HasPendingCanonicalRuntimeNumbers",
-            ["hifumi.duel.m.cleanse_all"] = "규칙서 수치 (미정) — HifumiSkillIds.HasPendingCanonicalRuntimeNumbers",
             ["hifumi.duel.k.flip_table"] = "규칙서 수치 (미정) — HifumiSkillIds.HasPendingCanonicalRuntimeNumbers",
         };
 

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.normal.bold_judgment
-  SkillName: "\uACFC\uAC10\uD55C \uD310\uB2E8"
+  SkillName: "\uD5C8\uC138(\u306F\u3063\u305F\u308A)"
   ActionType: 0
   Color: 0
   BasePowerRule: 2
   BasePower: 14
-  BasePowerFlatAdjustment: -1
+  BasePowerFlatAdjustment: 1
   PhysicalType: 0
   CanBreakPart: 0
   BreakMode: 0

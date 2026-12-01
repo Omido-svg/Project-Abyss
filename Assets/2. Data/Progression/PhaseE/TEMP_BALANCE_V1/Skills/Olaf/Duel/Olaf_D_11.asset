@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.fortify
-  SkillName: "\uAD73\uD788\uAE30"
+  SkillName: "\uD568\uC131"
   ActionType: 1
   Color: 2
   BasePowerRule: 3
@@ -60,8 +60,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 14
-    MaxPower: 21
+    MinPower: 16
+    MaxPower: 23
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -86,8 +86,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 15
-    MaxPower: 20
+    MinPower: 17
+    MaxPower: 22
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -112,8 +112,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 14
-    MaxPower: 21
+    MinPower: 16
+    MaxPower: 23
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

@@ -23,6 +23,6 @@ MonoBehaviour:
     RestrictToRoll: 0
     RollNumber: 1
     Amount: 2
-    AlternativeAmount: 1
+    AlternativeAmount: 0
     Duration: 1
     ProvisionalBalance: 1

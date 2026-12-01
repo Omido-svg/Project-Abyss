@@ -16,7 +16,7 @@ MonoBehaviour:
   Upgrade1:
     DesignNote: 
     CostOverride: 0
-    BasePowerDelta: 1
+    BasePowerDelta: 2
     AllRollMinPowerDelta: 0
     AllRollMaxPowerDelta: 0
     PerRollPowerDelta: 
@@ -27,7 +27,7 @@ MonoBehaviour:
   Upgrade2:
     DesignNote: 
     CostOverride: 0
-    BasePowerDelta: 1
+    BasePowerDelta: 2
     AllRollMinPowerDelta: 0
     AllRollMaxPowerDelta: 0
     PerRollPowerDelta: 

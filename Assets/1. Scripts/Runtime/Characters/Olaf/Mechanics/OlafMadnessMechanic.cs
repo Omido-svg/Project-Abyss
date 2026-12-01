@@ -6,9 +6,9 @@ using UnityEngine;
 /// 광기 단계, 평타 기본 잔효과, 결투 패배 광기, 블로토와 기존 위세 런타임을 처리한다.
 /// 카드별 추가 효과는 SkillDefinition/Effect authoring에 남긴다.
 /// </summary>
-public sealed class OlafMadnessMechanic : CombatMechanic, ICharacterUniqueGaugeProvider
+public sealed class OlafMadnessMechanic :
+    CombatMechanic, ICharacterUniqueGaugeProvider, IActionPlanningChoiceRule
 {
-    public const int CrouchBlockGain = 12;
     public const int MaxMadnessValue = 8;
     public const int MadnessPerStage = 4;
     public const int PartBreakMadnessGain = 1;
@@ -144,11 +144,8 @@ public sealed class OlafMadnessMechanic : CombatMechanic, ICharacterUniqueGaugeP
 
         switch (action.Skill.Definition.SkillId)
         {
-            case OlafSkillIds.Crouch:
-                owner.AddBlock(CrouchBlockGain);
-                action.Slot?.PlanningUndo?.Record(
-                    () => owner?.RemoveBlock(CrouchBlockGain));
-                break;
+            // 웅크리기 방어도는 공용 네이티브(common.preparation.crouch 12 / 15 / 18)만 준다 —
+            // 여기서 따로 더하면 빌야르만 이중으로 받는다(12-01 규칙서 17.4).
 
             case OlafSkillIds.Bloto:
                 ExecuteBloto(action);
@@ -432,13 +429,67 @@ public sealed class OlafMadnessMechanic : CombatMechanic, ICharacterUniqueGaugeP
         };
     }
 
+    public const string BlotoChoicePrefix = "olaf.bloto.target.";
+
+    // 규칙서 17.4 — 블로토의 공포는 플레이어가 고른 적 1명에게 건다(조준 도사림).
+    IReadOnlyList<ActionPlanningChoiceOption> IActionPlanningChoiceRule.GetPlanningChoices(
+        ActionPlanningSkillContext context)
+    {
+        if (context.Owner != owner ||
+            context.Skill?.Definition?.SkillId != OlafSkillIds.Bloto ||
+            battleContext?.Enemies == null)
+        {
+            return System.Array.Empty<ActionPlanningChoiceOption>();
+        }
+
+        List<ActionPlanningChoiceOption> options = new();
+        for (int i = 0; i < battleContext.Enemies.Count; i++)
+        {
+            Character enemy = battleContext.Enemies[i];
+            if (enemy == null || enemy.IsDead)
+                continue;
+
+            options.Add(new ActionPlanningChoiceOption(
+                BlotoChoicePrefix + i,
+                $"{i + 1}. {enemy.Data?.CharacterName ?? enemy.name}"));
+        }
+
+        return options;
+    }
+
+    // 선택이 없으면(자동 계획 · 구 경로) 살아 있는 첫 적.
+    private Character ResolveBlotoTarget(BattleAction action)
+    {
+        IReadOnlyList<Character> enemies = battleContext?.Enemies;
+        if (enemies == null)
+            return null;
+
+        string choice = action?.Slot?.PlanningChoiceId;
+        if (!string.IsNullOrEmpty(choice) &&
+            choice.StartsWith(BlotoChoicePrefix, System.StringComparison.Ordinal) &&
+            int.TryParse(
+                choice.Substring(BlotoChoicePrefix.Length), out int index) &&
+            index >= 0 && index < enemies.Count &&
+            enemies[index] != null && !enemies[index].IsDead)
+        {
+            return enemies[index];
+        }
+
+        foreach (Character enemy in enemies)
+            if (enemy != null && !enemy.IsDead)
+                return enemy;
+
+        return null;
+    }
+
     private List<FearRollbackSnapshot> ApplyFearToEnemies(BattleAction action)
     {
         List<FearRollbackSnapshot> snapshots = new();
-        if (battleContext?.Enemies == null)
+        Character chosen = ResolveBlotoTarget(action);
+        if (chosen == null)
             return snapshots;
 
-        foreach (Character enemy in battleContext.Enemies)
+        foreach (Character enemy in new[] { chosen })
         {
             if (enemy == null || enemy.IsDead)
                 continue;

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.preparation.fold_hand
-  SkillName: "\uC774 \uD310 \uC811\uC9C0"
+  SkillName: "\uBBF8\uD0A4\uB9AC(\u898B\u5207\u308A)"
   ActionType: 2
   Color: 0
   BasePowerRule: 3

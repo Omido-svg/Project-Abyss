@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.hold_on
-  SkillName: "\uBB3C\uACE0 \uB298\uC5B4\uC9C0\uAE30"
+  SkillName: "\uC9C8\uAE34 \uB178\uBCD1"
   ActionType: 1
   Color: 2
   BasePowerRule: 3
@@ -59,8 +59,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 12
-    MaxPower: 19
+    MinPower: 15
+    MaxPower: 22
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -85,8 +85,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 14
-    MaxPower: 21
+    MinPower: 16
+    MaxPower: 23
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -112,7 +112,7 @@ MonoBehaviour:
     PhysicalType: 2
     DiceMode: 0
     MinPower: 16
-    MaxPower: 23
+    MaxPower: 25
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

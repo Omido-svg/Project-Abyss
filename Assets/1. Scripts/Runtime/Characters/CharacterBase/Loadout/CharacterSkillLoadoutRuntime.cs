@@ -6,17 +6,31 @@ using System.Linq;
 /// ScriptableObject 원본을 변경하지 않고 런타임 장착 상태를 보관한다.
 /// 기본 일반 3 / 결투 3 / 도사림 3 / 위세 1 제한과 아이템 기반 상한 확장을 한 곳에서 보장한다.
 /// </summary>
-public sealed class CharacterSkillLoadoutRuntime
+public sealed class CharacterSkillLoadoutRuntime : ISkillEquippedLevelSource
 {
+    /// <summary>사본 단계 상한 — 기본 0 · + 1 · ++ 2 (규칙서 15장).</summary>
+    public const int MaxSkillLevel = 2;
+
+    /// <summary>보유 풀의 한 스킬 — 단계별 사본 수. 장착 중인 사본도 여기에 센다.</summary>
+    private sealed class CopyEntry
+    {
+        public string SkillId;
+        public string Guid;
+        public readonly int[] Counts = new int[MaxSkillLevel + 1];
+        public int Total => Counts[0] + Counts[1] + Counts[2];
+    }
+
     private readonly Character owner;
     private readonly CharacterCombatLoadout source;
 
     private readonly Dictionary<ActionType, List<SkillDefinition>>
         equippedByType = new();
-    private readonly HashSet<string> ownedSkillIds =
+    // 보유 풀: SkillIdentityContract.UniqueKey → 단계별 사본 수 (12-01 사본 모델)
+    private readonly Dictionary<string, CopyEntry> copies =
         new(StringComparer.Ordinal);
-    private readonly HashSet<string> ownedCollisionGuids =
-        new(StringComparer.OrdinalIgnoreCase);
+    // 장착 중인 스킬이 어느 단계 사본인지(같은 스킬은 1장만 장착되므로 키당 하나)
+    private readonly Dictionary<string, int> equippedLevels =
+        new(StringComparer.Ordinal);
     private bool prestigeLockedForRun;
 
     public event Action LoadoutChanged;
@@ -37,19 +51,27 @@ public sealed class CharacterSkillLoadoutRuntime
         {
             foreach (SkillDefinition definition in GetEquipped(type))
             {
-                if (definition != null && type != ActionType.Prestige)
-                {
-                    ownedSkillIds.Add(definition.SkillId);
-                    string guid=SkillIdentityContract.GuidFor(definition);
-                    if(!string.IsNullOrEmpty(guid))
-                        ownedCollisionGuids.Add(guid);
-                }
+                if (definition == null)
+                    continue;
+                string key = KeyOf(definition);
+                if (!string.IsNullOrEmpty(key))
+                    equippedLevels[key] = 0;
+                if (type != ActionType.Prestige)
+                    EnsureCopy(definition, 0);
             }
         }
         prestigeLockedForRun = GetEquipped(ActionType.Prestige).Count > 0;
     }
 
     public bool HasSource => source != null;
+
+    /// <summary>고정 스킬(장착 칸 밖, 항상 사용 가능 — 규칙서 13.1 · 18.5 환형).</summary>
+    public bool IsFixedSkill(SkillDefinition definition) =>
+        source != null && source.IsFixedSkill(definition);
+
+    /// <summary>이번 전투에서 쓸 수 있는 스킬 — 장착한 스킬 또는 고정 스킬.</summary>
+    public bool IsAvailable(SkillDefinition definition) =>
+        IsEquipped(definition) || IsFixedSkill(definition);
     public SkillCatalog Catalog => source?.Catalog;
 
     public IReadOnlyList<SkillDefinition> GetEquipped(
@@ -67,23 +89,66 @@ public sealed class CharacterSkillLoadoutRuntime
         if (definition == null)
             return false;
 
-        return GetMutableList(definition.ActionType)
-            .Contains(definition);
+        return FindEquippedIndex(
+            GetMutableList(definition.ActionType), definition) >= 0;
     }
 
     public bool Owns(SkillDefinition definition)
     {
-        if(definition==null||!ownedSkillIds.Contains(definition.SkillId))
-            return false;
-        if(!SkillIdentityContract.IsDuplicateId(definition.SkillId))
-            return true;
-        string guid=SkillIdentityContract.GuidFor(definition);
-        return !string.IsNullOrEmpty(guid) && ownedCollisionGuids.Contains(guid);
+        return definition != null &&
+               copies.TryGetValue(KeyOf(definition), out CopyEntry entry) &&
+               entry.Total > 0;
+    }
+
+    /// <summary>그 스킬의 해당 단계 사본 수(장착 중인 사본 포함).</summary>
+    public int GetCopyCount(SkillDefinition definition, int level)
+    {
+        if (definition == null || level < 0 || level > MaxSkillLevel ||
+            !copies.TryGetValue(KeyOf(definition), out CopyEntry entry))
+            return 0;
+        return entry.Counts[level];
+    }
+
+    /// <summary>그 스킬의 전 단계 사본 수 합.</summary>
+    public int GetTotalCopyCount(SkillDefinition definition)
+    {
+        return definition != null &&
+               copies.TryGetValue(KeyOf(definition), out CopyEntry entry)
+            ? entry.Total
+            : 0;
+    }
+
+    /// <summary>장착 중이면 그 사본의 단계, 장착 중이 아니면 0.</summary>
+    public int GetEquippedLevel(SkillDefinition definition)
+    {
+        return definition != null && IsEquipped(definition) &&
+               equippedLevels.TryGetValue(KeyOf(definition), out int level)
+            ? level
+            : 0;
+    }
+
+    /// <summary>ISkillEquippedLevelSource — 장착 중인 스킬 키만 답한다.</summary>
+    public bool TryGetEquippedLevel(string uniqueKey, out int level)
+    {
+        level = 0;
+        return !string.IsNullOrEmpty(uniqueKey) &&
+               equippedLevels.TryGetValue(uniqueKey, out level);
     }
 
     public bool TryAcquire(SkillDefinition definition, out string reason)
     {
+        return TryAcquire(definition, 0, out reason);
+    }
+
+    /// <summary>사본 1장을 보유 풀에 더한다. level = 받는 사본의 단계(보상 · 매대는 기본 0).</summary>
+    public bool TryAcquire(SkillDefinition definition, int level, out string reason)
+    {
         reason = string.Empty;
+        if (level < 0 || level > MaxSkillLevel)
+        {
+            reason = "사본 단계가 범위를 벗어났습니다.";
+            return false;
+        }
         if (definition == null)
         {
             reason = "획득할 스킬 정의가 없습니다.";
@@ -96,16 +161,55 @@ public sealed class CharacterSkillLoadoutRuntime
         }
         if (!ValidateCandidate(definition, out reason))
             return false;
-        var collisionGuid=SkillIdentityContract.GuidFor(definition);
-        if(SkillIdentityContract.IsDuplicateId(definition.SkillId) &&
-           string.IsNullOrWhiteSpace(collisionGuid))
+        if(string.IsNullOrEmpty(KeyOf(definition)))
         {
             reason="등록되지 않은 중복 SkillId GUID입니다.";
             return false;
         }
-        ownedSkillIds.Add(definition.SkillId);
-        if(!string.IsNullOrEmpty(collisionGuid))
-            ownedCollisionGuids.Add(collisionGuid);
+        EnsureCopy(definition, level, add: true);
+        return true;
+    }
+
+    /// <summary>
+    /// 같은 스킬 · 같은 단계 사본 2장을 한 단계 위 사본 1장으로 합친다(규칙서 15장).
+    /// 골드는 받지 않는다(<see cref="SkillUpgradeService.TryMergeSkill"/>가 계산한다).
+    /// 장착 중인 사본도 재료이고, 합쳐진 사본이 그 칸에 그대로 들어간다(칸은 비지 않는다).
+    /// </summary>
+    public bool TryMerge(SkillDefinition definition, int level, out string reason)
+    {
+        reason = string.Empty;
+        if (definition == null || !copies.TryGetValue(KeyOf(definition), out CopyEntry entry))
+        {
+            reason = "보유하지 않은 스킬은 합칠 수 없습니다.";
+            return false;
+        }
+        if (definition.ActionType == ActionType.Prestige)
+        {
+            reason = "위세는 사본을 합치는 대상이 아닙니다.";
+            return false;
+        }
+        if (level < 0 || level >= MaxSkillLevel)
+        {
+            reason = "이미 최대 단계(++)라 더 합칠 수 없습니다.";
+            return false;
+        }
+        if (entry.Counts[level] < 2)
+        {
+            reason = "같은 단계 사본이 2장 필요합니다.";
+            return false;
+        }
+
+        entry.Counts[level] -= 2;
+        entry.Counts[level + 1]++;
+
+        string key = KeyOf(definition);
+        if (equippedLevels.TryGetValue(key, out int equippedLevel) &&
+            equippedLevel == level)
+        {
+            equippedLevels[key] = level + 1;
+        }
+
+        LoadoutChanged?.Invoke();
         return true;
     }
 
@@ -128,8 +232,11 @@ public sealed class CharacterSkillLoadoutRuntime
         if (!ValidateCandidate(definition, out reason))
             return false;
         List<SkillDefinition> values = GetMutableList(ActionType.Prestige);
+        foreach (SkillDefinition old in values)
+            equippedLevels.Remove(KeyOf(old));
         values.Clear();
         values.Add(definition);
+        equippedLevels[KeyOf(definition)] = 0;
         prestigeLockedForRun = true;
         LoadoutChanged?.Invoke();
         return true;
@@ -138,6 +245,16 @@ public sealed class CharacterSkillLoadoutRuntime
     public bool TryReplaceInMaintenance(
         SkillDefinition equipped,
         SkillDefinition replacement,
+        out string reason)
+    {
+        return TryReplaceInMaintenance(
+            equipped, replacement, DefaultLevelFor(replacement), out reason);
+    }
+
+    public bool TryReplaceInMaintenance(
+        SkillDefinition equipped,
+        SkillDefinition replacement,
+        int level,
         out string reason)
     {
         if (equipped?.ActionType == ActionType.Prestige || replacement?.ActionType == ActionType.Prestige)
@@ -150,11 +267,20 @@ public sealed class CharacterSkillLoadoutRuntime
             reason = "보유하지 않은 스킬은 장착할 수 없습니다.";
             return false;
         }
-        return TryReplace(equipped, replacement, out reason);
+        return TryReplace(equipped, replacement, level, out reason);
     }
 
     public bool TryEquip(
         SkillDefinition definition,
+        out string reason)
+    {
+        return TryEquip(definition, DefaultLevelFor(definition), out reason);
+    }
+
+    /// <summary>level 단계 사본을 장착한다. 이미 장착 중이면 끼운 사본을 그 단계로 바꾼다.</summary>
+    public bool TryEquip(
+        SkillDefinition definition,
+        int level,
         out string reason)
     {
         reason = string.Empty;
@@ -174,11 +300,25 @@ public sealed class CharacterSkillLoadoutRuntime
             return false;
         }
 
+        if (GetCopyCount(definition, level) <= 0)
+        {
+            reason = "해당 단계의 사본을 보유하고 있지 않습니다.";
+            return false;
+        }
+
+        string key = KeyOf(definition);
         List<SkillDefinition> values =
             GetMutableList(definition.ActionType);
 
-        if (values.Contains(definition))
+        // 같은 스킬은 한 번에 1장만 장착한다(규칙서 13.1)
+        if (FindEquippedIndex(values, definition) >= 0)
+        {
+            if (equippedLevels.TryGetValue(key, out int current) && current == level)
+                return true;
+            equippedLevels[key] = level;
+            LoadoutChanged?.Invoke();
             return true;
+        }
 
         int limit = GetEquipLimit(
             definition.ActionType);
@@ -192,6 +332,7 @@ public sealed class CharacterSkillLoadoutRuntime
         }
 
         values.Add(definition);
+        equippedLevels[key] = level;
         LoadoutChanged?.Invoke();
         return true;
     }
@@ -204,11 +345,14 @@ public sealed class CharacterSkillLoadoutRuntime
         List<SkillDefinition> values =
             GetMutableList(definition.ActionType);
 
-        bool removed = values.Remove(definition);
-        if (removed)
-            LoadoutChanged?.Invoke();
+        int index = FindEquippedIndex(values, definition);
+        if (index < 0)
+            return false;
 
-        return removed;
+        values.RemoveAt(index);
+        equippedLevels.Remove(KeyOf(definition));
+        LoadoutChanged?.Invoke();
+        return true;
     }
 
     /// <summary>
@@ -218,6 +362,16 @@ public sealed class CharacterSkillLoadoutRuntime
     public bool TryReplace(
         SkillDefinition equipped,
         SkillDefinition replacement,
+        out string reason)
+    {
+        return TryReplace(
+            equipped, replacement, DefaultLevelFor(replacement), out reason);
+    }
+
+    public bool TryReplace(
+        SkillDefinition equipped,
+        SkillDefinition replacement,
+        int level,
         out string reason)
     {
         reason = string.Empty;
@@ -249,9 +403,15 @@ public sealed class CharacterSkillLoadoutRuntime
             return false;
         }
 
+        if (GetCopyCount(replacement, level) <= 0)
+        {
+            reason = "해당 단계의 사본을 보유하고 있지 않습니다.";
+            return false;
+        }
+
         List<SkillDefinition> values =
             GetMutableList(equipped.ActionType);
-        int index = values.IndexOf(equipped);
+        int index = FindEquippedIndex(values, equipped);
 
         if (index < 0)
         {
@@ -259,17 +419,30 @@ public sealed class CharacterSkillLoadoutRuntime
             return false;
         }
 
-        int duplicateIndex = values.IndexOf(replacement);
+        int duplicateIndex = FindEquippedIndex(values, replacement);
         if (duplicateIndex >= 0 && duplicateIndex != index)
         {
             reason = "교체 대상 스킬이 이미 다른 슬롯에 장착되어 있습니다.";
             return false;
         }
 
-        if (ReferenceEquals(equipped, replacement))
+        string oldKey = KeyOf(equipped);
+        string newKey = KeyOf(replacement);
+        if (oldKey == newKey)
+        {
+            // 같은 스킬이면 끼운 사본 단계만 바꾼다.
+            if (equippedLevels.TryGetValue(newKey, out int current) && current == level &&
+                ReferenceEquals(values[index], replacement))
+                return true;
+            values[index] = replacement;
+            equippedLevels[newKey] = level;
+            LoadoutChanged?.Invoke();
             return true;
+        }
 
         values[index] = replacement;
+        equippedLevels.Remove(oldKey);
+        equippedLevels[newKey] = level;
         LoadoutChanged?.Invoke();
         return true;
     }
@@ -291,16 +464,36 @@ public sealed class CharacterSkillLoadoutRuntime
     public CharacterSkillLoadoutState CaptureState()
     {
         CharacterSkillLoadoutState state = new();
-        CaptureIds(ActionType.NormalAttack,state.NormalSkillIds,state.NormalSkillGuids);
-        CaptureIds(ActionType.Duel,state.DuelSkillIds,state.DuelSkillGuids);
-        CaptureIds(ActionType.Preparation,state.PreparationSkillIds,state.PreparationSkillGuids);
-        CaptureIds(ActionType.Prestige,state.PrestigeSkillIds,state.PrestigeSkillGuids);
+        CaptureIds(ActionType.NormalAttack,state.NormalSkillIds,state.NormalSkillGuids,state.NormalSkillLevels);
+        CaptureIds(ActionType.Duel,state.DuelSkillIds,state.DuelSkillGuids,state.DuelSkillLevels);
+        CaptureIds(ActionType.Preparation,state.PreparationSkillIds,state.PreparationSkillGuids,state.PreparationSkillLevels);
+        CaptureIds(ActionType.Prestige,state.PrestigeSkillIds,state.PrestigeSkillGuids,state.PrestigeSkillLevels);
+
+        // 옛 읽기 경로(ID 목록)도 같이 쓴다 — 사본 목록이 정본이다.
         state.OwnedSkillIds.Clear();
-        foreach(string id in ownedSkillIds.OrderBy(x=>x,StringComparer.Ordinal))
-            state.OwnedSkillIds.Add(id);
         state.OwnedSkillGuids.Clear();
-        foreach(string guid in ownedCollisionGuids.OrderBy(x=>x,StringComparer.OrdinalIgnoreCase))
+        state.Copies.Clear();
+        var owned=copies.Values.Where(e=>e.Total>0).ToList();
+        foreach(string id in owned.Select(e=>e.SkillId).Distinct()
+                    .OrderBy(x=>x,StringComparer.Ordinal))
+            state.OwnedSkillIds.Add(id);
+        foreach(string guid in owned.Select(e=>e.Guid)
+                    .Where(g=>!string.IsNullOrEmpty(g))
+                    .OrderBy(x=>x,StringComparer.OrdinalIgnoreCase))
             state.OwnedSkillGuids.Add(guid);
+        foreach(CopyEntry e in owned.OrderBy(x=>x.SkillId,StringComparer.Ordinal)
+                    .ThenBy(x=>x.Guid??string.Empty,StringComparer.OrdinalIgnoreCase))
+        {
+            for(int level=0;level<=MaxSkillLevel;level++)
+            {
+                if(e.Counts[level]<=0)continue;
+                state.Copies.Add(new SkillCopyRecord
+                {
+                    SkillId=e.SkillId,Guid=e.Guid??string.Empty,
+                    Level=level,Count=e.Counts[level]
+                });
+            }
+        }
         return state;
     }
 
@@ -313,14 +506,16 @@ public sealed class CharacterSkillLoadoutRuntime
         reason=string.Empty;
         if(state==null){reason="복원할 장착 상태가 없습니다.";return false;}
         var staged=new Dictionary<ActionType,List<SkillDefinition>>();
+        var stagedLevels=new Dictionary<ActionType,List<int>>();
         var types=new[]{ActionType.NormalAttack,ActionType.Duel,
             ActionType.Preparation,ActionType.Prestige};
         foreach(var type in types)
         {
             if(!TryResolveStateList(type,state.GetIds(type),state.GetGuids(type),
-                out var values,out reason))
+                state.GetLevels(type),out var values,out var levels,out reason))
                 return false;
             staged[type]=values;
+            stagedLevels[type]=levels;
         }
 
         var available=GetResolutionCandidates();
@@ -370,6 +565,69 @@ public sealed class CharacterSkillLoadoutRuntime
                 if(!string.IsNullOrEmpty(guid))ownedGuids.Add(guid);
             }
         }
+
+        // 보유 풀(사본 수) 구성 — 사본 목록이 있으면 그대로, 없으면(옛 저장) 보유 스킬마다 기본 단계 1장
+        var stagedCopies=new Dictionary<string,CopyEntry>(StringComparer.Ordinal);
+        bool hasCopyList=state.Copies!=null&&state.Copies.Count>0;
+        if(hasCopyList)
+        {
+            foreach(var rec in state.Copies)
+            {
+                if(rec==null||string.IsNullOrWhiteSpace(rec.SkillId)||rec.Count<=0)continue;
+                if(rec.Level<0||rec.Level>MaxSkillLevel)
+                {reason="저장된 사본 단계가 범위를 벗어났습니다: "+rec.SkillId;return false;}
+                bool dup=SkillIdentityContract.IsDuplicateId(rec.SkillId);
+                if(dup&&string.IsNullOrWhiteSpace(rec.Guid))
+                {reason="중복 SkillId 사본에 GUID가 없습니다: "+rec.SkillId;return false;}
+                string recKey=dup?"guid:"+rec.Guid.ToLowerInvariant():rec.SkillId;
+                if(!stagedCopies.TryGetValue(recKey,out var recEntry))
+                    stagedCopies[recKey]=recEntry=new CopyEntry
+                        {SkillId=rec.SkillId,Guid=dup?rec.Guid:string.Empty};
+                recEntry.Counts[rec.Level]+=rec.Count;
+            }
+        }
+        else
+        {
+            foreach(var id in ownedIds)
+            {
+                if(SkillIdentityContract.IsDuplicateId(id))continue;
+                var legacyEntry=new CopyEntry{SkillId=id,Guid=string.Empty};
+                legacyEntry.Counts[0]=1;
+                stagedCopies[id]=legacyEntry;
+            }
+            foreach(var guid in ownedGuids)
+            {
+                var match=available.FirstOrDefault(x=>x!=null&&
+                    SkillIdentityContract.IsDuplicateId(x.SkillId)&&
+                    string.Equals(SkillIdentityContract.GuidFor(x),guid,
+                        StringComparison.OrdinalIgnoreCase));
+                if(match==null)continue;
+                var legacyEntry=new CopyEntry{SkillId=match.SkillId,Guid=guid};
+                legacyEntry.Counts[0]=1;
+                stagedCopies["guid:"+guid.ToLowerInvariant()]=legacyEntry;
+            }
+        }
+        // 장착한 사본은 보유 풀에 있어야 한다(위세는 풀에 넣지 않는다)
+        foreach(var pair in staged)
+        {
+            if(pair.Key==ActionType.Prestige)continue;
+            for(int i=0;i<pair.Value.Count;i++)
+            {
+                var d=pair.Value[i];
+                int level=stagedLevels[pair.Key][i];
+                string dKey=KeyOf(d);
+                if(!stagedCopies.TryGetValue(dKey,out var dEntry))
+                    stagedCopies[dKey]=dEntry=new CopyEntry
+                        {SkillId=d.SkillId,Guid=SkillIdentityContract.GuidFor(d)};
+                if(dEntry.Counts[level]<=0)
+                {
+                    if(hasCopyList)
+                    {reason="장착한 사본이 보유 풀에 없습니다: "+d.name;return false;}
+                    dEntry.Counts[level]=1;
+                }
+            }
+        }
+
         // Transactional commit. No partially restored loadout on failures.
         foreach(var pair in staged)
         {
@@ -377,10 +635,12 @@ public sealed class CharacterSkillLoadoutRuntime
             dest.Clear();
             dest.AddRange(pair.Value);
         }
-        ownedSkillIds.Clear();
-        ownedSkillIds.UnionWith(ownedIds);
-        ownedCollisionGuids.Clear();
-        ownedCollisionGuids.UnionWith(ownedGuids);
+        copies.Clear();
+        foreach(var pair in stagedCopies)copies[pair.Key]=pair.Value;
+        equippedLevels.Clear();
+        foreach(var pair in staged)
+            for(int i=0;i<pair.Value.Count;i++)
+                equippedLevels[KeyOf(pair.Value[i])]=stagedLevels[pair.Key][i];
         prestigeLockedForRun=GetEquipped(ActionType.Prestige).Count>0;
         LoadoutChanged?.Invoke();
         return true;
@@ -388,11 +648,16 @@ public sealed class CharacterSkillLoadoutRuntime
 
     private bool TryResolveStateList(ActionType actionType,
         IReadOnlyList<string> ids,IReadOnlyList<string> guids,
-        out List<SkillDefinition> result,out string reason)
+        IReadOnlyList<int> levels,
+        out List<SkillDefinition> result,out List<int> resultLevels,
+        out string reason)
     {
         result=new List<SkillDefinition>();
+        resultLevels=new List<int>();
         reason=string.Empty;
         int count=ids?.Count??0;
+        if(levels!=null&&levels.Count!=0&&levels.Count!=count)
+        {reason="SkillId/사본 단계 배열 길이가 서로 다릅니다.";return false;}
         if(count>GetEquipLimit(actionType))
         {reason="저장된 장착 수가 허용 한도를 초과했습니다.";return false;}
         if(guids!=null&&guids.Count!=0&&guids.Count!=count)
@@ -407,7 +672,14 @@ public sealed class CharacterSkillLoadoutRuntime
             if(definition.ActionType!=actionType)
             {reason="저장 슬롯과 스킬 종류가 다릅니다: "+definition.name;return false;}
             if(!ValidateCandidate(definition,out reason))return false;
-            if(!result.Contains(definition))result.Add(definition);
+            int level=levels!=null&&levels.Count==count?levels[i]:0;
+            if(level<0||level>MaxSkillLevel)
+            {reason="저장된 장착 사본 단계가 범위를 벗어났습니다: "+definition.name;return false;}
+            if(!result.Contains(definition))
+            {
+                result.Add(definition);
+                resultLevels.Add(level);
+            }
         }
         return true;
     }
@@ -455,15 +727,17 @@ public sealed class CharacterSkillLoadoutRuntime
         return true;
     }
 
-    private void CaptureIds(ActionType actionType,List<string> ids,List<string> guids)
+    private void CaptureIds(ActionType actionType,List<string> ids,List<string> guids,List<int> levels)
     {
         ids.Clear();
         guids.Clear();
+        levels.Clear();
         foreach(SkillDefinition definition in GetEquipped(actionType))
         {
             if(definition==null)continue;
             ids.Add(definition.SkillId);
             guids.Add(SkillIdentityContract.GuidFor(definition));
+            levels.Add(GetEquippedLevel(definition));
         }
     }
 
@@ -512,6 +786,47 @@ public sealed class CharacterSkillLoadoutRuntime
         }
 
         return System.Math.Max(0, limit);
+    }
+
+    private static string KeyOf(SkillDefinition definition) =>
+        SkillIdentityContract.UniqueKey(definition);
+
+    /// <summary>같은 스킬(UniqueKey)이 이 칸 목록 어디에 끼워져 있는지. 없으면 −1.</summary>
+    private static int FindEquippedIndex(
+        List<SkillDefinition> values,SkillDefinition definition)
+    {
+        if(definition==null)return -1;
+        int index=values.IndexOf(definition);
+        if(index>=0)return index;
+        string key=KeyOf(definition);
+        if(string.IsNullOrEmpty(key))return -1;
+        return values.FindIndex(x=>x!=null&&KeyOf(x)==key);
+    }
+
+    /// <summary>단계를 따로 말하지 않을 때 끼울 사본 — 가진 사본 중 가장 높은 단계.</summary>
+    private int DefaultLevelFor(SkillDefinition definition)
+    {
+        for(int level=MaxSkillLevel;level>=0;level--)
+            if(GetCopyCount(definition,level)>0)return level;
+        return 0;
+    }
+
+    /// <summary>보유 풀에 사본을 더한다. add=false면 그 단계 사본이 없을 때만 1장 채운다.</summary>
+    private void EnsureCopy(SkillDefinition definition,int level,bool add=false)
+    {
+        string key=KeyOf(definition);
+        if(string.IsNullOrEmpty(key))return;
+        if(!copies.TryGetValue(key,out CopyEntry entry))
+        {
+            entry=new CopyEntry
+            {
+                SkillId=definition.SkillId,
+                Guid=SkillIdentityContract.GuidFor(definition)
+            };
+            copies[key]=entry;
+        }
+        if(add)entry.Counts[level]++;
+        else if(entry.Counts[level]<=0)entry.Counts[level]=1;
     }
 
     private List<SkillDefinition> GetMutableList(ActionType actionType)

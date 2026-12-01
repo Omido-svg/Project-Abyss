@@ -111,5 +111,5 @@ MonoBehaviour:
     BoldJudgmentBoneCost: 40
     BoldJudgmentBindOnFail: 1
     BoldJudgmentCompleteBlockAdvance: 40
-    MutualDestructionFixedDamage: 10
+    MutualDestructionFixedDamage: 15
   InitialResources: []

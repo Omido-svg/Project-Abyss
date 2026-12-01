@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.prestige.trick
-  SkillName: "\uC18D\uC784\uC218"
+  SkillName: "\uC18D\uC784\uC218(\u30A4\u30AB\u30B5\u30DE)"
   ActionType: 3
   Color: 0
   BasePowerRule: 3

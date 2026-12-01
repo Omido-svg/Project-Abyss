@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.no_retreat
-  SkillName: "\uBB3C\uB7EC\uC11C\uC9C0\uC54A\uAE30"
+  SkillName: "\uC774\uBC88\uC5D4 \uB3C4\uB9DD\uCE58\uC9C0 \uC54A\uC544"
   ActionType: 1
   Color: 1
   BasePowerRule: 3
@@ -58,8 +58,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 6
-    MaxPower: 19
+    MinPower: 8
+    MaxPower: 21
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -84,8 +84,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 7
-    MaxPower: 18
+    MinPower: 9
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

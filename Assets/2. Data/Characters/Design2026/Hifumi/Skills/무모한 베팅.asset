@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.duel.reckless_bet
-  SkillName: "\uBB34\uBAA8\uD55C \uBCA0\uD305"
+  SkillName: "\uBAA8 \uC544\uB2C8\uBA74 \uB3C4(\u4E00\u304B\u516B\u304B)"
   ActionType: 1
   Color: 0
   BasePowerRule: 1
-  BasePower: 7
+  BasePower: 9
   BasePowerFlatAdjustment: 1
   PhysicalType: 0
   CanBreakPart: 0

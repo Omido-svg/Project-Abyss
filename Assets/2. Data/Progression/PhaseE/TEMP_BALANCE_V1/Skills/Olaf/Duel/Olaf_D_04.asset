@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.mad_bite
-  SkillName: "\uBBF8\uCCD0\uBB3C\uC5B4\uB72F\uAE30"
+  SkillName: "\uAD11\uB780"
   ActionType: 1
   Color: 2
   BasePowerRule: 3
@@ -58,8 +58,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 11
-    MaxPower: 18
+    MinPower: 13
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -84,8 +84,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 11
-    MaxPower: 18
+    MinPower: 13
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -110,8 +110,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 11
-    MaxPower: 18
+    MinPower: 13
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

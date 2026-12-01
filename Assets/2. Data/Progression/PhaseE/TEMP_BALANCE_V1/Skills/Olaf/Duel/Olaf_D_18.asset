@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.honorable_fight
-  SkillName: "\uBA85\uC608\uB85C\uC6B4 \uC804\uD22C"
+  SkillName: "\uAE00\uB9AC\uB9C8"
   ActionType: 1
   Color: 1
   BasePowerRule: 3
@@ -66,8 +66,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 15
-    MaxPower: 21
+    MinPower: 17
+    MaxPower: 23
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

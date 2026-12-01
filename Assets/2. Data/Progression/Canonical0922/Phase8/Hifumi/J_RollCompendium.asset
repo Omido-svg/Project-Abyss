@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 0
   skillId: hifumi.duel.j.roll_compendium
-  SkillName: "\uAD74\uB9BC \uB3C4\uAC10"
+  SkillName: "\uB178\uB984\uAFBC\uC758 \uC148"
   ActionType: 1
   Color: 2
   BasePowerRule: 1
-  BasePower: -2
+  BasePower: 12
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0

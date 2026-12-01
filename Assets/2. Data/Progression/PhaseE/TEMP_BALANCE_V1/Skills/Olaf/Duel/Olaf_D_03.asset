@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.single_cut
-  SkillName: "\uB2E8\uCE7C"
+  SkillName: "\uBC30 \uAC00\uB974\uAE30"
   ActionType: 1
   Color: 1
   BasePowerRule: 3
@@ -65,8 +65,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 15
-    MaxPower: 20
+    MinPower: 17
+    MaxPower: 22
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

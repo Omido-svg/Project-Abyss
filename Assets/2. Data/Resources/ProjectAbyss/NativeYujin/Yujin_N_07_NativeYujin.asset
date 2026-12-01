@@ -31,7 +31,7 @@ MonoBehaviour:
     Condition: 0
     RestrictToRoll: 0
     RollNumber: 1
-    Amount: 10
+    Amount: 20
     AlternativeAmount: 6
     Duration: 1
     ProvisionalBalance: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: hifumi.preparation.poker_face
-  SkillName: "\uD3EC\uCEE4\uD398\uC774\uC2A4"
+  SkillName: "\uAC00\uC8FD \uD55C \uACB9(\u76AE\u4E00\u679A)"
   ActionType: 2
   Color: 0
   BasePowerRule: 3

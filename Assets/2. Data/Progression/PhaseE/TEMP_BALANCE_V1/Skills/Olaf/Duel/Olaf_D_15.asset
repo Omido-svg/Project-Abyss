@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.blood_price
-  SkillName: "\uD53C\uC758 \uB300\uAC00"
+  SkillName: "\uC0C1\uCC98\uAC00 \uAE4A\uC744\uC218\uB85D"
   ActionType: 1
   Color: 2
   BasePowerRule: 3
@@ -61,8 +61,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 9
-    MaxPower: 14
+    MinPower: 13
+    MaxPower: 18
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -87,8 +87,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 16
-    MaxPower: 23
+    MinPower: 14
+    MaxPower: 25
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

@@ -12,14 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ed324ccd3006ee4b8a7104d45275b92, type: 3}
   m_Name: common_preparation_crouch
   m_EditorClassIdentifier: 
+  Rules:
+    Snapshot: 0
+    OwnerScope: 0
+    ConditionPhase: 0
+    CausePolicy: 0
+    CardAuthored: 1
+    DamageConditionOrigin: 0
+    RequiresConfiguredValue: 0
+    PendingDesignReason: 
   SchemaVersion: 1
   StableId: common.preparation.crouch
   SourceAssetGuid: 89874fcdf7b691748b5601ff040d175b
   SourceAssetName: Common_Crouch
   Trigger: 1
   Operation: 0
-  Level0Amount: 8
-  Level1Amount: 10
-  Level2Amount: 12
+  Level0Amount: 12
+  Level1Amount: 15
+  Level2Amount: 18
   RestrictToRoll: 0
   RollNumber: 1

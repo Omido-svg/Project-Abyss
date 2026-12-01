@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.blood_charge
-  SkillName: "\uD53C\uC758\uB3CC\uC9C4"
+  SkillName: "\uC2A4\uBE48\uD4D4\uD0B9"
   ActionType: 1
   Color: 1
   BasePowerRule: 3
@@ -64,8 +64,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 2
     DiceMode: 0
-    MinPower: 11
-    MaxPower: 18
+    MinPower: 12
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -90,8 +90,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 7
-    MaxPower: 14
+    MinPower: 9
+    MaxPower: 17
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4

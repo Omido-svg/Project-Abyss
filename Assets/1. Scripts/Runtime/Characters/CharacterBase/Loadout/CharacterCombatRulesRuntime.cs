@@ -710,7 +710,7 @@ public sealed class CharacterCombatRulesRuntime
         if (loadoutRuntime?.HasSource == true)
         {
             return definition != null &&
-                   loadoutRuntime.IsEquipped(
+                   loadoutRuntime.IsAvailable(
                        definition);
         }
 

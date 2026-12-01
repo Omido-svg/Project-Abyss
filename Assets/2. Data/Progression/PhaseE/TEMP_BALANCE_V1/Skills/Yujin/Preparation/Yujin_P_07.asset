@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: yujin.preparation.sharpen
-  SkillName: "\uCE7C\uC744 \uAC08\uB2E4"
+  SkillName: "\uAD6C\uC0C1(\u69CB\u60F3)"
   ActionType: 2
   Color: 1
   BasePowerRule: 1

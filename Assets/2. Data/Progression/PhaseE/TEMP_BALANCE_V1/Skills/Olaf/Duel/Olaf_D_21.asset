@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.single_combat
-  SkillName: "\uC77C\uAE30\uD1A0"
+  SkillName: "\uC5D0\uC778\uBE44\uAE30"
   ActionType: 1
   Color: 1
   BasePowerRule: 3
@@ -61,8 +61,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 8
-    MaxPower: 15
+    MinPower: 10
+    MaxPower: 17
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -87,8 +87,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 9
-    MaxPower: 14
+    MinPower: 11
+    MaxPower: 16
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -113,8 +113,8 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 1
     DiceMode: 0
-    MinPower: 8
-    MaxPower: 15
+    MinPower: 10
+    MaxPower: 17
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
