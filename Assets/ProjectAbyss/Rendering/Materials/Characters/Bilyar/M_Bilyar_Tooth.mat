@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Bilyar_Tooth
-  m_Shader: {fileID: 4800000, guid: cfda892cec15e5b3a7721abda17928d0, type: 3}
+  m_Shader: {fileID: 4800000, guid: bda433f2a55836e4da7a476d6baa6091, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
