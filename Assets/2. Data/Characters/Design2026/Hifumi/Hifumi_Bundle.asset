@@ -19,7 +19,7 @@ MonoBehaviour:
   combatLoadout: {fileID: 11400000, guid: 0643553d88f15eb469a1716b5c6ab67c, type: 2}
   characterPrefab: {fileID: 7880117517003933912, guid: 12e08e754595419458f634cfb606665e, type: 3}
   presentationProfile: {fileID: 11400000, guid: 1edc335ea2b100d429b763275f3eaa42, type: 2}
-  animatorController: {fileID: 9100000, guid: d980188e9d21d0e45a2367a1982456c7, type: 2}
+  animatorController: {fileID: 9100000, guid: f2d8ca71ad0f554498eda48b4a4348bd, type: 2}
   avatar: {fileID: 0}
   overrideAnimatorController: 1
   overrideAvatar: 0
@@ -36,6 +36,7 @@ MonoBehaviour:
     CrouchingAttackSlotLimit: 2
     OffensiveAttackSlotLimit: 4
     ExpectedMomentumDriftPerTurn: 15
+  eliteBodyPartDefinitions: []
   includedAssets:
   - {fileID: 11400000, guid: bb6c6e3bc462df449b153038e6cdae7c, type: 2}
   - {fileID: 11400000, guid: 44cda1bf6e35a8b458d31a0314e67802, type: 2}

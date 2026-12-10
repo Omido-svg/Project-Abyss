@@ -48,6 +48,7 @@ TEXTURE2D(_PA_HairStrandWidthMap); SAMPLER(sampler_PA_HairStrandWidthMap);
 // =========================================================================
 // SRP Batcher Unified Material CBUFFER
 // =========================================================================
+#ifndef PA_EXTERNAL_MATERIAL_CBUFFER
 CBUFFER_START(UnityPerMaterial)
     float4 _BaseMap_ST;
     float4 _BaseColor;
@@ -157,6 +158,7 @@ CBUFFER_START(UnityPerMaterial)
     // Emission (optional future combat hit/skill flash hook)
     float4 _EmissionColor;
 CBUFFER_END
+#endif
 
 // =========================================================================
 // Helper: Sample Hair Strand Width (Vertex Color G primary, texture fallback)

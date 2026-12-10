@@ -21,7 +21,7 @@ MonoBehaviour:
   characterPrefab: {fileID: 8201016950708553361, guid: 118c7124273a79d40b501f3dd44f7ec1, type: 3}
   presentationProfile: {fileID: 11400000, guid: 8b73c2f992017504c92293dbe0f48bc3, type: 2}
   animatorController: {fileID: 9100000, guid: 8396239eabf98ac4787eb4682559e3e9, type: 2}
-  avatar: {fileID: 9000000, guid: 94efb0b38c24977489a9282dcf7b7068, type: 2}
+  avatar: {fileID: 9000000, guid: fa49e0c95bd3d0445b3554be651d290e, type: 2}
   overrideAnimatorController: 1
   overrideAvatar: 1
   overrideLoadout: 0
@@ -37,6 +37,7 @@ MonoBehaviour:
     CrouchingAttackSlotLimit: 2
     OffensiveAttackSlotLimit: 4
     ExpectedMomentumDriftPerTurn: 15
+  eliteBodyPartDefinitions: []
   includedAssets:
   - {fileID: 11400000, guid: e9bc03b760a7e094eb95540f97744572, type: 2}
   - {fileID: 0}

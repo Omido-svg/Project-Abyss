@@ -1,0 +1,95 @@
+// Generated from the compiled SG_PA_Environment forward pass.
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/DebugMipmapStreamingMacros.hlsl"
+
+CBUFFER_START(UnityPerMaterial)
+float4 _BaseMap_TexelSize;
+float4 _BaseMap_ST;
+float4 _BaseColor;
+float _AlphaClip;
+float _Cutoff;
+float _UseNormalMap;
+float4 _BumpMap_TexelSize;
+float _BumpScale;
+float4 _EmissionColor;
+float _PA_MaterialRole;
+float _PA_HasRegionMask;
+float4 _RegionMask_TexelSize;
+float _PA_UseDiffuseRampTex;
+float4 _PA_DiffuseRamp_TexelSize;
+float _PA_ShadowThreshold;
+float _PA_ShadowSoftness;
+float4 _PA_LitTint;
+float4 _PA_DefaultShadowTint;
+float _PA_IndirectStrength;
+float _PA_IndirectMinFloor;
+float _PA_ReceiveUrpShadows;
+float _PA_UseSpecularRampTex;
+float4 _PA_SpecularRamp_TexelSize;
+float _PA_SpecSoftness;
+float _PA_EnableRegionShadowTint;
+float _PA_EnableRegionSpecular;
+float4 _PA_RegionSpecStrength;
+float4 _PA_RegionSpecExponent;
+float4 _PA_RegionSpecThreshold;
+float4 _PA_DefaultSpecColor;
+float _PA_EnableOutline;
+float _PA_OutlineWidth;
+float _PA_EnableColoredOutline;
+float _PA_OutlineDarkness;
+float _PA_OutlineSaturation;
+float _PA_OutlineMinBrightness;
+float4 _PA_OutlineFallbackColor;
+float _PA_EnableOutlineCompensation;
+float _PA_OutlineRefDistance;
+float _PA_OutlineRefFovTan;
+float4 _PA_OutlineCompensationRange;
+float _PA_OutlineZOffset;
+float _PA_DebugMode;
+UNITY_TEXTURE_STREAMING_DEBUG_VARS;
+CBUFFER_END
+
+// Shared HLSL references features that are inactive in this tier.
+static const float _PA_HasHairWidth = 0;
+static const float _PA_UseHairWidthTexFallback = 0;
+static const float _PA_HasBangsMask = 0;
+static const float _PA_UseCharLightOverride = 0;
+static const float4 _PA_CharLightDirWS = 0;
+static const float4 _PA_CharLightColor = 0;
+static const float _PA_EnableEnvShadow = 0;
+static const float _PA_EnvironmentShadowStrength = 0;
+static const float4 _PA_ShadowStates = 0;
+static const float4 _PA_ShadowSampleHeights = 0;
+static const float4 _PA_SkinShadowTint = 0;
+static const float4 _PA_LeatherShadowTint = 0;
+static const float4 _PA_MetalShadowTint = 0;
+static const float4 _PA_SkinSpecColor = 0;
+static const float4 _PA_LeatherSpecColor = 0;
+static const float4 _PA_MetalSpecColor = 0;
+static const float _PA_EnableFaceNormalBend = 0;
+static const float _PA_FaceBendStrength = 0;
+static const float _PA_EnableBangsShadow = 0;
+static const float _PA_BangsShadowStrength = 0;
+static const float _PA_BangsAzimuthSign = 0;
+static const float4 _PA_BangsShadowTint = 0;
+static const float4 _PA_HeadForwardWS = 0;
+static const float4 _PA_HeadRightWS = 0;
+static const float4 _PA_HeadUpWS = 0;
+static const float _PA_EnableEyeOverlay = 0;
+static const float _PA_EyeOverlayOpacity = 0;
+static const float _PA_EyeMinDepthGap = 0;
+static const float _PA_EyeMaxDepthGap = 0;
+static const float _PA_HairSpecMode = 0;
+static const float _PA_HairSpecStrength = 0;
+static const float _PA_HairSpecExponent = 0;
+static const float _PA_HairSpecThreshold = 0;
+static const float _PA_HairSpecSoftness = 0;
+static const float _PA_HairShiftStrength = 0;
+static const float _PA_HairShiftBias = 0;
+static const float4 _PA_HairSpecColorPrimary = 0;
+static const float4 _PA_HairSpecColorSecondary = 0;
+static const float _PA_AngelRingVOffset = 0;
+static const float _PA_AngelRingVScale = 0;
+static const float _PA_EnableHairStrandWidth = 0;
+static const float _PA_HairWidthMin = 0;
+static const float _PA_CharacterID = 0;

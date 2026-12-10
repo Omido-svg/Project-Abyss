@@ -18,8 +18,7 @@ namespace ProjectAbyss.Rendering
         [SerializeField, Tooltip("0 = Auto-assign unique ID in [1..254].")]
         private int manualIdOverride = 0;
 
-        [SerializeField, HideInInspector]
-        private int assignedId = 0;
+        private int assignedId;
 
         public int CharacterId => assignedId > 0 ? assignedId : (manualIdOverride > 0 ? Mathf.Clamp(manualIdOverride, 1, 254) : 1);
 

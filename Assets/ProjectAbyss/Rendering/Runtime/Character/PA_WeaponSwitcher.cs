@@ -45,6 +45,16 @@ namespace ProjectAbyss.Rendering
             }
         }
 
+        public void SetWeaponSlot(int slot)
+        {
+            if (slot < (int)WeaponSlot.Baekwoo || slot > (int)WeaponSlot.Jeokseol)
+                return;
+
+            var weapon = (WeaponSlot)slot;
+            if (activeWeapon != weapon)
+                ActiveWeapon = weapon;
+        }
+
         public void ConfigureWeapons(GameObject[] baekwoo, GameObject[] nakil, GameObject[] jeokseol, WeaponSlot initial = WeaponSlot.Baekwoo)
         {
             baekwooObjects  = baekwoo;
