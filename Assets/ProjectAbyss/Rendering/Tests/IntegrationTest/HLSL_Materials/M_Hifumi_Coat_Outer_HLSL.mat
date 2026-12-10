@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Hifumi_Coat_Outer_HLSL
+  m_Shader: {fileID: 4800000, guid: bda433f2a55836e4da7a476d6baa6091, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _PA_ENABLEBANGSSHADOW_ON
+  - _PA_ENABLECOLOREDOUTLINE_ON
+  - _PA_ENABLEENVSHADOW_ON
+  - _PA_ENABLEEYEOVERLAY_ON
+  - _PA_ENABLEFACENORMALBEND_ON
+  - _PA_ENABLEHAIRSTRANDWIDTH_ON
+  - _PA_ENABLEOUTLINECOMPENSATION_ON
+  - _PA_ENABLEOUTLINE_ON
+  - _PA_ENABLEREGIONSHADOWTINT_ON
+  - _PA_ENABLEREGIONSPECULAR_ON
+  - _PA_USEDIFFUSERAMPTEX_ON
+  - _PA_USESPECULARRAMPTEX_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: b4fd0ec007598ec4295378474c51a41f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceCharacterMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceEffectMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PA_DiffuseRamp:
+        m_Texture: {fileID: 2800000, guid: 49385cd084f372b448082819e0191c84, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PA_HairAngelRing:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PA_HairAnisoShift:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PA_HairBangsMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PA_HairStrandWidthMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PA_SpecularRamp:
+        m_Texture: {fileID: 2800000, guid: c35ec82baaed2e34ab54478022c05b96, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RegionMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaClip: 0
+    - _BumpScale: 1
+    - _Cutoff: 0.5
+    - _PA_AngelRingVOffset: -0.1
+    - _PA_AngelRingVScale: 1.25
+    - _PA_BangsAzimuthSign: 1
+    - _PA_BangsShadowStrength: 0.72
+    - _PA_CharacterID: 1
+    - _PA_DebugMode: 0
+    - _PA_EnableBangsShadow: 1
+    - _PA_EnableColoredOutline: 1
+    - _PA_EnableEnvShadow: 1
+    - _PA_EnableEyeOverlay: 1
+    - _PA_EnableFaceNormalBend: 1
+    - _PA_EnableHairStrandWidth: 1
+    - _PA_EnableOutline: 1
+    - _PA_EnableOutlineCompensation: 1
+    - _PA_EnableRegionShadowTint: 1
+    - _PA_EnableRegionSpecular: 1
+    - _PA_EnvironmentShadowStrength: 0.65
+    - _PA_EyeMaxDepthGap: 0.25
+    - _PA_EyeMinDepthGap: 0.002
+    - _PA_EyeOverlayOpacity: 0.62
+    - _PA_FaceBendStrength: 0.88
+    - _PA_HairShiftBias: -0.1
+    - _PA_HairShiftStrength: 0.55
+    - _PA_HairSpecExponent: 36
+    - _PA_HairSpecMode: 1
+    - _PA_HairSpecSoftness: 0.1
+    - _PA_HairSpecStrength: 0.55
+    - _PA_HairSpecThreshold: 0.52
+    - _PA_HairWidthMin: 0.12
+    - _PA_HasBangsMask: 0
+    - _PA_HasHairWidth: 0
+    - _PA_HasRegionMask: 0
+    - _PA_IndirectMinFloor: 0.12
+    - _PA_IndirectStrength: 0.16
+    - _PA_MaterialRole: 0
+    - _PA_OutlineDarkness: 0.35
+    - _PA_OutlineMinBrightness: 0.025
+    - _PA_OutlineRefDistance: 2.5
+    - _PA_OutlineRefFovTan: 0.4663
+    - _PA_OutlineSaturation: 1.25
+    - _PA_OutlineWidth: 0.0016
+    - _PA_OutlineZOffset: 0.5
+    - _PA_ReceiveUrpShadows: 0
+    - _PA_ShadowSoftness: 0.035
+    - _PA_ShadowThreshold: 0.5
+    - _PA_SpecSoftness: 0.04
+    - _PA_UseCharLightOverride: 0
+    - _PA_UseDiffuseRampTex: 1
+    - _PA_UseHairWidthTexFallback: 0
+    - _PA_UseSpecularRampTex: 1
+    - _UseNormalMap: 0
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _PA_BangsShadowTint: {r: 0.72, g: 0.58, b: 0.58, a: 1}
+    - _PA_CharLightColor: {r: 1, g: 0.97999996, b: 0.96, a: 1}
+    - _PA_CharLightDirWS: {r: 0.35, g: 0.65, b: 0.67, a: 0}
+    - _PA_DefaultShadowTint: {r: 0.56, g: 0.54, b: 0.64, a: 1}
+    - _PA_DefaultSpecColor: {r: 0.84, g: 0.86, b: 0.92, a: 1}
+    - _PA_HairSpecColorPrimary: {r: 0.92, g: 0.94, b: 1, a: 1}
+    - _PA_HairSpecColorSecondary: {r: 0.65, g: 0.7, b: 0.85, a: 1}
+    - _PA_HeadForwardWS: {r: 0, g: 0, b: 1, a: 0}
+    - _PA_HeadRightWS: {r: 1, g: 0, b: 0, a: 0}
+    - _PA_HeadUpWS: {r: 0, g: 1, b: 0, a: 0}
+    - _PA_LeatherShadowTint: {r: 0.46, g: 0.44, b: 0.52, a: 1}
+    - _PA_LeatherSpecColor: {r: 0.95, g: 0.94, b: 0.98, a: 1}
+    - _PA_LitTint: {r: 0.98, g: 0.97, b: 0.96, a: 1}
+    - _PA_MetalShadowTint: {r: 0.4, g: 0.44, b: 0.54, a: 1}
+    - _PA_MetalSpecColor: {r: 1, g: 0.94, b: 0.78, a: 1}
+    - _PA_OutlineCompensationRange: {r: 0.35, g: 2.5, b: 0, a: 0}
+    - _PA_OutlineFallbackColor: {r: 0.079999976, g: 0.06999998, b: 0.09999997, a: 1}
+    - _PA_RegionSpecExponent: {r: 18, g: 28, b: 54, a: 12}
+    - _PA_RegionSpecStrength: {r: 0.05, g: 0.36, b: 0.92, a: 0.04}
+    - _PA_RegionSpecThreshold: {r: 0.88, g: 0.72, b: 0.56, a: 0.9}
+    - _PA_ShadowSampleHeights: {r: 0, g: 0, b: 0, a: 0}
+    - _PA_ShadowStates: {r: 0, g: 0, b: 0, a: 0}
+    - _PA_SkinShadowTint: {r: 0.84, g: 0.62, b: 0.6, a: 1}
+    - _PA_SkinSpecColor: {r: 1, g: 0.92, b: 0.88, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
