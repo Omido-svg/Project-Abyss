@@ -26,7 +26,11 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 7200000, guid: b9a23f869c4fd45f19c5ada54dd82176, type: 3}
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
-  m_RendererFeatureMap: ad6b866f10d7b46c
+  - {fileID: 1177131920708530314}
+  - {fileID: 2462134668473377277}
+  - {fileID: 857175605238349570}
+  - {fileID: 2590162695956939328}
+  m_RendererFeatureMap: ad6b866f10d7b46c8af09ac33e035610fda1879f6f422b2202bf5ce4ab4ce50b4042fbaa3f1bf223
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -52,6 +56,93 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
+--- !u!114 &857175605238349570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 296936bc82cc46347a2565191857cb7c, type: 3}
+  m_Name: PA_ScreenStylizationFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  settings:
+    PassEvent: 302
+    RenderInSceneView: 1
+    EnableInnerEdge: 1
+    EdgeIntensity: 0.34
+    EdgeThickness: 1
+    EdgeDepthThreshold: 0.45
+    EdgeNormalThreshold: 0.52
+    EdgeColor: {r: 0.28, g: 0.24, b: 0.32, a: 1}
+    EnableDepthRim: 1
+    RimIntensity: 0.24
+    RimPixelOffset: 1.6
+    RimDepthThreshold: 0.45
+    RimWidthScale: 1
+    RimColor: {r: 1, g: 0.95, b: 0.88, a: 1}
+    DebugMode: 0
+  stylizationShader: {fileID: 4800000, guid: 01c4dfe35ce6c5c4eb7607b31344b104, type: 3}
+--- !u!114 &1177131920708530314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddd05235caa68b249b8e096133d597bf, type: 3}
+  m_Name: PA_CharacterBufferFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  settings:
+    PassEvent: 300
+    RenderInSceneView: 1
+    LayerMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+--- !u!114 &2462134668473377277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bfe8899c312ac64cadae8205375a580, type: 3}
+  m_Name: PA_OutlineFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  settings:
+    PassEvent: 301
+    RenderInSceneView: 1
+    LayerMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+--- !u!114 &2590162695956939328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fb8c2709155b254a8d5486de33dddd7, type: 3}
+  m_Name: PA_EyeOverlayFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  settings:
+    PassEvent: 303
+    RenderInSceneView: 1
+    LayerMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0

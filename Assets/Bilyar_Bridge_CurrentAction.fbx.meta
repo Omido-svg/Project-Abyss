@@ -1,0 +1,2199 @@
+fileFormatVersion: 2
+guid: 276e4169d272f0142822834e29d5f4dc
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 0
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'Scene' has import animation warnings that might
+      lower retargeting quality:\nNote: Activate translation DOF on avatar to improve
+      retargeting quality.\n\t'SEC_Hair_Front_R_01' has scale animation that will
+      be discarded.\n\t'SEC_Hair_Front_R_02' has scale animation that will be discarded.\n\t'SEC_Hair_Side_R_01'
+      is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'SEC_Hair_Side_R_01'
+      has scale animation that will be discarded.\n\t'SEC_Hair_Side_R_02' has scale
+      animation that will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 0
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Bilyar_Bridge_CurrentAction
+      takeName: Scene
+      internalID: -623603649343465320
+      firstFrame: 1
+      lastFrame: 176
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase/mixamorig:LeftToe_End
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_01_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_01_01/SKIRT_01_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_02_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_02_01/SKIRT_02_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_03_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_03_01/SKIRT_03_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_04_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:LeftUpLeg/SKIRT_04_01/SKIRT_04_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase/mixamorig:RightToe_End
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_05_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_05_01/SKIRT_05_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_06_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_06_01/SKIRT_06_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_07_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_07_01/SKIRT_07_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_08_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:RightUpLeg/SKIRT_08_01/SKIRT_08_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2/mixamorig:LeftHandIndex3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2/mixamorig:LeftHandIndex3/mixamorig:LeftHandIndex4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandMiddle1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandMiddle1/mixamorig:LeftHandMiddle2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandMiddle1/mixamorig:LeftHandMiddle2/mixamorig:LeftHandMiddle3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandMiddle1/mixamorig:LeftHandMiddle2/mixamorig:LeftHandMiddle3/mixamorig:LeftHandMiddle4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandPinky1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandPinky1/mixamorig:LeftHandPinky2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandPinky1/mixamorig:LeftHandPinky2/mixamorig:LeftHandPinky3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandPinky1/mixamorig:LeftHandPinky2/mixamorig:LeftHandPinky3/mixamorig:LeftHandPinky4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandRing1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandRing1/mixamorig:LeftHandRing2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandRing1/mixamorig:LeftHandRing2/mixamorig:LeftHandRing3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandRing1/mixamorig:LeftHandRing2/mixamorig:LeftHandRing3/mixamorig:LeftHandRing4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1/mixamorig:LeftHandThumb2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1/mixamorig:LeftHandThumb2/mixamorig:LeftHandThumb3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1/mixamorig:LeftHandThumb2/mixamorig:LeftHandThumb3/mixamorig:LeftHandThumb4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Front_L_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Front_L_01/SEC_Fur_Front_L_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Front_L_01/SEC_Fur_Front_L_02/SEC_Fur_Front_L_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Front_L_01/SEC_Fur_Front_L_02/SEC_Fur_Front_L_03/SEC_Fur_Front_L_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Back_L_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Back_L_01/SEC_Fur_Back_L_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Back_L_01/SEC_Fur_Back_L_02/SEC_Fur_Back_L_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Back_L_01/SEC_Fur_Back_L_02/SEC_Fur_Back_L_03/SEC_Fur_Back_L_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_Fur_Back_L_01/SEC_Fur_Back_L_02/SEC_Fur_Back_L_03/SEC_Fur_Back_L_04/SEC_Fur_Back_L_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_ShoulderTie_L_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_ShoulderTie_L_01/SEC_ShoulderTie_L_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_ShoulderTie_L_01/SEC_ShoulderTie_L_02/SEC_ShoulderTie_L_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/SEC_ShoulderTie_L_01/SEC_ShoulderTie_L_02/SEC_ShoulderTie_L_03/SEC_ShoulderTie_L_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/mixamorig:HeadTop_End
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Front_R_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Front_R_01/SEC_Hair_Front_R_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Front_R_01/SEC_Hair_Front_R_02/SEC_Hair_Front_R_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Front_R_01/SEC_Hair_Front_R_02/SEC_Hair_Front_R_03/SEC_Hair_Front_R_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_L_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_L_01/SEC_Hair_Braid_L_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_L_01/SEC_Hair_Braid_L_02/SEC_Hair_Braid_L_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_L_01/SEC_Hair_Braid_L_02/SEC_Hair_Braid_L_03/SEC_Hair_Braid_L_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_R_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_R_01/SEC_Hair_Braid_R_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_R_01/SEC_Hair_Braid_R_02/SEC_Hair_Braid_R_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Braid_R_01/SEC_Hair_Braid_R_02/SEC_Hair_Braid_R_03/SEC_Hair_Braid_R_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Side_R_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Side_R_01/SEC_Hair_Side_R_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Side_R_01/SEC_Hair_Side_R_02/SEC_Hair_Side_R_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Side_R_01/SEC_Hair_Side_R_02/SEC_Hair_Side_R_03/SEC_Hair_Side_R_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_C_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_C_01/SEC_Hair_Back_C_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_C_01/SEC_Hair_Back_C_02/SEC_Hair_Back_C_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_C_01/SEC_Hair_Back_C_02/SEC_Hair_Back_C_03/SEC_Hair_Back_C_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_C_01/SEC_Hair_Back_C_02/SEC_Hair_Back_C_03/SEC_Hair_Back_C_04/SEC_Hair_Back_C_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_R_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_R_01/SEC_Hair_Back_R_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_R_01/SEC_Hair_Back_R_02/SEC_Hair_Back_R_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_R_01/SEC_Hair_Back_R_02/SEC_Hair_Back_R_03/SEC_Hair_Back_R_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_R_01/SEC_Hair_Back_R_02/SEC_Hair_Back_R_03/SEC_Hair_Back_R_04/SEC_Hair_Back_R_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_R_01/SEC_Hair_Back_R_02/SEC_Hair_Back_R_03/SEC_Hair_Back_R_04/SEC_Hair_Back_R_05/SEC_Hair_Back_R_06
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_L_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_L_01/SEC_Hair_Back_L_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_L_01/SEC_Hair_Back_L_02/SEC_Hair_Back_L_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_L_01/SEC_Hair_Back_L_02/SEC_Hair_Back_L_03/SEC_Hair_Back_L_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/SEC_Hair_Back_L_01/SEC_Hair_Back_L_02/SEC_Hair_Back_L_03/SEC_Hair_Back_L_04/SEC_Hair_Back_L_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2/mixamorig:RightHandIndex3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2/mixamorig:RightHandIndex3/mixamorig:RightHandIndex4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandMiddle1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandMiddle1/mixamorig:RightHandMiddle2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandMiddle1/mixamorig:RightHandMiddle2/mixamorig:RightHandMiddle3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandMiddle1/mixamorig:RightHandMiddle2/mixamorig:RightHandMiddle3/mixamorig:RightHandMiddle4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandPinky1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandPinky1/mixamorig:RightHandPinky2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandPinky1/mixamorig:RightHandPinky2/mixamorig:RightHandPinky3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandPinky1/mixamorig:RightHandPinky2/mixamorig:RightHandPinky3/mixamorig:RightHandPinky4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandRing1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandRing1/mixamorig:RightHandRing2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandRing1/mixamorig:RightHandRing2/mixamorig:RightHandRing3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandRing1/mixamorig:RightHandRing2/mixamorig:RightHandRing3/mixamorig:RightHandRing4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1/mixamorig:RightHandThumb2
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1/mixamorig:RightHandThumb2/mixamorig:RightHandThumb3
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1/mixamorig:RightHandThumb2/mixamorig:RightHandThumb3/mixamorig:RightHandThumb4
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/SEC_Fur_Back_R_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/SEC_Fur_Back_R_01/SEC_Fur_Back_R_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/SEC_Fur_Back_R_01/SEC_Fur_Back_R_02/SEC_Fur_Back_R_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/SEC_Fur_Back_R_01/SEC_Fur_Back_R_02/SEC_Fur_Back_R_03/SEC_Fur_Back_R_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_01_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_01_01/SEC_BeltPendant_01_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_01_01/SEC_BeltPendant_01_02/SEC_BeltPendant_01_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_01_01/SEC_BeltPendant_01_02/SEC_BeltPendant_01_03/SEC_BeltPendant_01_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_02_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_02_01/SEC_BeltPendant_02_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_02_01/SEC_BeltPendant_02_02/SEC_BeltPendant_02_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_02_01/SEC_BeltPendant_02_02/SEC_BeltPendant_02_03/SEC_BeltPendant_02_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_03_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_03_01/SEC_BeltPendant_03_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_03_01/SEC_BeltPendant_03_02/SEC_BeltPendant_03_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_03_01/SEC_BeltPendant_03_02/SEC_BeltPendant_03_03/SEC_BeltPendant_03_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_04_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_04_01/SEC_BeltPendant_04_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_04_01/SEC_BeltPendant_04_02/SEC_BeltPendant_04_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_04_01/SEC_BeltPendant_04_02/SEC_BeltPendant_04_03/SEC_BeltPendant_04_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_05_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_05_01/SEC_BeltPendant_05_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_05_01/SEC_BeltPendant_05_02/SEC_BeltPendant_05_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_05_01/SEC_BeltPendant_05_02/SEC_BeltPendant_05_03/SEC_BeltPendant_05_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_06_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_06_01/SEC_BeltPendant_06_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_06_01/SEC_BeltPendant_06_02/SEC_BeltPendant_06_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_06_01/SEC_BeltPendant_06_02/SEC_BeltPendant_06_03/SEC_BeltPendant_06_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_07_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_07_01/SEC_BeltPendant_07_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_07_01/SEC_BeltPendant_07_02/SEC_BeltPendant_07_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_07_01/SEC_BeltPendant_07_02/SEC_BeltPendant_07_03/SEC_BeltPendant_07_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_08_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_08_01/SEC_BeltPendant_08_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_08_01/SEC_BeltPendant_08_02/SEC_BeltPendant_08_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_08_01/SEC_BeltPendant_08_02/SEC_BeltPendant_08_03/SEC_BeltPendant_08_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_09_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_09_01/SEC_BeltPendant_09_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_09_01/SEC_BeltPendant_09_02/SEC_BeltPendant_09_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_BeltPendant_09_01/SEC_BeltPendant_09_02/SEC_BeltPendant_09_03/SEC_BeltPendant_09_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01/SEC_ClothPanel_01_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01/SEC_ClothPanel_01_02/SEC_ClothPanel_01_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01/SEC_ClothPanel_01_02/SEC_ClothPanel_01_03/SEC_ClothPanel_01_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01/SEC_ClothPanel_01_02/SEC_ClothPanel_01_03/SEC_ClothPanel_01_04/SEC_ClothPanel_01_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01/SEC_ClothPanel_01_02/SEC_ClothPanel_01_03/SEC_ClothPanel_01_04/SEC_ClothPanel_01_05/SEC_ClothPanel_01_06
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01/SEC_ClothPanel_01_02/SEC_ClothPanel_01_03/SEC_ClothPanel_01_04/SEC_ClothPanel_01_05/SEC_ClothPanel_01_06/SEC_ClothPanel_01_07
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_01_01/SEC_ClothPanel_01_02/SEC_ClothPanel_01_03/SEC_ClothPanel_01_04/SEC_ClothPanel_01_05/SEC_ClothPanel_01_06/SEC_ClothPanel_01_07/SEC_ClothPanel_01_08
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_02_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_02_01/SEC_ClothPanel_02_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_02_01/SEC_ClothPanel_02_02/SEC_ClothPanel_02_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_02_01/SEC_ClothPanel_02_02/SEC_ClothPanel_02_03/SEC_ClothPanel_02_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_02_01/SEC_ClothPanel_02_02/SEC_ClothPanel_02_03/SEC_ClothPanel_02_04/SEC_ClothPanel_02_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_02_01/SEC_ClothPanel_02_02/SEC_ClothPanel_02_03/SEC_ClothPanel_02_04/SEC_ClothPanel_02_05/SEC_ClothPanel_02_06
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_02_01/SEC_ClothPanel_02_02/SEC_ClothPanel_02_03/SEC_ClothPanel_02_04/SEC_ClothPanel_02_05/SEC_ClothPanel_02_06/SEC_ClothPanel_02_07
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_03_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_03_01/SEC_ClothPanel_03_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_03_01/SEC_ClothPanel_03_02/SEC_ClothPanel_03_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_03_01/SEC_ClothPanel_03_02/SEC_ClothPanel_03_03/SEC_ClothPanel_03_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_03_01/SEC_ClothPanel_03_02/SEC_ClothPanel_03_03/SEC_ClothPanel_03_04/SEC_ClothPanel_03_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_03_01/SEC_ClothPanel_03_02/SEC_ClothPanel_03_03/SEC_ClothPanel_03_04/SEC_ClothPanel_03_05/SEC_ClothPanel_03_06
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_04_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_04_01/SEC_ClothPanel_04_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_04_01/SEC_ClothPanel_04_02/SEC_ClothPanel_04_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_04_01/SEC_ClothPanel_04_02/SEC_ClothPanel_04_03/SEC_ClothPanel_04_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_04_01/SEC_ClothPanel_04_02/SEC_ClothPanel_04_03/SEC_ClothPanel_04_04/SEC_ClothPanel_04_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_05_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_05_01/SEC_ClothPanel_05_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_05_01/SEC_ClothPanel_05_02/SEC_ClothPanel_05_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_05_01/SEC_ClothPanel_05_02/SEC_ClothPanel_05_03/SEC_ClothPanel_05_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_05_01/SEC_ClothPanel_05_02/SEC_ClothPanel_05_03/SEC_ClothPanel_05_04/SEC_ClothPanel_05_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_06_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_06_01/SEC_ClothPanel_06_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_06_01/SEC_ClothPanel_06_02/SEC_ClothPanel_06_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_06_01/SEC_ClothPanel_06_02/SEC_ClothPanel_06_03/SEC_ClothPanel_06_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_06_01/SEC_ClothPanel_06_02/SEC_ClothPanel_06_03/SEC_ClothPanel_06_04/SEC_ClothPanel_06_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_06_01/SEC_ClothPanel_06_02/SEC_ClothPanel_06_03/SEC_ClothPanel_06_04/SEC_ClothPanel_06_05/SEC_ClothPanel_06_06
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_06_01/SEC_ClothPanel_06_02/SEC_ClothPanel_06_03/SEC_ClothPanel_06_04/SEC_ClothPanel_06_05/SEC_ClothPanel_06_06/SEC_ClothPanel_06_07
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_07_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_07_01/SEC_ClothPanel_07_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_07_01/SEC_ClothPanel_07_02/SEC_ClothPanel_07_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_07_01/SEC_ClothPanel_07_02/SEC_ClothPanel_07_03/SEC_ClothPanel_07_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_07_01/SEC_ClothPanel_07_02/SEC_ClothPanel_07_03/SEC_ClothPanel_07_04/SEC_ClothPanel_07_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_07_01/SEC_ClothPanel_07_02/SEC_ClothPanel_07_03/SEC_ClothPanel_07_04/SEC_ClothPanel_07_05/SEC_ClothPanel_07_06
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_08_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_08_01/SEC_ClothPanel_08_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_08_01/SEC_ClothPanel_08_02/SEC_ClothPanel_08_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_08_01/SEC_ClothPanel_08_02/SEC_ClothPanel_08_03/SEC_ClothPanel_08_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_08_01/SEC_ClothPanel_08_02/SEC_ClothPanel_08_03/SEC_ClothPanel_08_04/SEC_ClothPanel_08_05
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_08_01/SEC_ClothPanel_08_02/SEC_ClothPanel_08_03/SEC_ClothPanel_08_04/SEC_ClothPanel_08_05/SEC_ClothPanel_08_06
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_09_01
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_09_01/SEC_ClothPanel_09_02
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_09_01/SEC_ClothPanel_09_02/SEC_ClothPanel_09_03
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/mixamorig:Hips/SEC_ClothPanel_09_01/SEC_ClothPanel_09_02/SEC_ClothPanel_09_03/SEC_ClothPanel_09_04
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Hand_IK.L
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Elbow_Pole.L
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Hand_IK.R
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Elbow_Pole.R
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Foot_IK.L
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Knee_Pole.L
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Foot_IK.R
+        weight: 1
+      - path: Bilyar_BaseRig_UnityExport/CTRL_Root/CTRL_Knee_Pole.R
+        weight: 1
+      maskType: 0
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 0
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: mixamorig:Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftUpLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightUpLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:Spine1
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftForeArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightForeArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftToeBase
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightToeBase
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: SEC_Hair_Front_R_01
+      humanName: LeftEye
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: SEC_Hair_Front_R_02
+      humanName: RightEye
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: SEC_Hair_Side_R_02
+      humanName: Jaw
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandThumb1
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandThumb2
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandThumb3
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandIndex1
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandIndex2
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandIndex3
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandMiddle1
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandMiddle2
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandMiddle3
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandRing1
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandRing2
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandRing3
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandPinky1
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandPinky2
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:LeftHandPinky3
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandThumb1
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandThumb2
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandThumb3
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandIndex1
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandIndex2
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandIndex3
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandMiddle1
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandMiddle2
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandMiddle3
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandRing1
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandRing2
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandRing3
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandPinky1
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandPinky2
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:RightHandPinky3
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: mixamorig:Spine2
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Bilyar_Bridge_CurrentAction(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bilyar_BaseRig_UnityExport
+      parentName: Bilyar_Bridge_CurrentAction(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: CTRL_Root
+      parentName: Bilyar_BaseRig_UnityExport
+      position: {x: -0.0001610604, y: -0.0005733095, z: -2.5060154e-11}
+      rotation: {x: 0.054022595, y: 0.7050401, z: 0.7050402, w: 0.0540226}
+      scale: {x: 1, y: 1, z: 1}
+    - name: mixamorig:Hips
+      parentName: CTRL_Root
+      position: {x: -0.00011644779, y: 0.0052206432, z: 0.00030174712}
+      rotation: {x: 0.040904216, y: -0.70242804, z: -0.08340316, w: 0.70566684}
+      scale: {x: 1, y: 0.99999994, z: 1.0000002}
+    - name: mixamorig:LeftUpLeg
+      parentName: mixamorig:Hips
+      position: {x: 9.313225e-11, y: 4.842877e-10, z: -0.00054660783}
+      rotation: {x: 0.97019297, y: -0.008414342, z: 0.19582675, w: -0.14250177}
+      scale: {x: 1.0000002, y: 0.9999998, z: 1.0000004}
+    - name: mixamorig:LeftLeg
+      parentName: mixamorig:LeftUpLeg
+      position: {x: 3.352761e-10, y: 0.0025913203, z: 7.4505804e-11}
+      rotation: {x: -0.09853841, y: 0.1526481, z: -0.26676938, w: 0.94647914}
+      scale: {x: 1, y: 0.99999994, z: 0.9999998}
+    - name: mixamorig:LeftFoot
+      parentName: mixamorig:LeftLeg
+      position: {x: 2.4214386e-10, y: 0.0023639817, z: 1.8626451e-11}
+      rotation: {x: 0.22832665, y: -0.58728236, z: 0.5924028, w: 0.50202125}
+      scale: {x: 1, y: 0.9999997, z: 0.99999976}
+    - name: mixamorig:LeftToeBase
+      parentName: mixamorig:LeftFoot
+      position: {x: 1.4901161e-10, y: 0.00088861375, z: -7.4505804e-11}
+      rotation: {x: 0.18664801, y: -0.22596328, z: 0.22312811, w: 0.9296865}
+      scale: {x: 0.99999976, y: 0.9999999, z: 0.99999976}
+    - name: mixamorig:LeftToe_End
+      parentName: mixamorig:LeftToeBase
+      position: {x: 5.7742e-10, y: 0.00048978836, z: -2.4214386e-10}
+      rotation: {x: 0.0000002235174, y: -0.0000010095536, z: 0.00000018952416, w: 1}
+      scale: {x: 1, y: 0.99999994, z: 1.0000002}
+    - name: SKIRT_01_01
+      parentName: mixamorig:LeftUpLeg
+      position: {x: -0.0008378483, y: 0.00013949053, z: -0.00015418982}
+      rotation: {x: -0.06937313, y: 0.71042144, z: -0.0005819168, w: 0.7003488}
+      scale: {x: 0.9999995, y: 0.9999999, z: 0.9999999}
+    - name: SKIRT_01_02
+      parentName: SKIRT_01_01
+      position: {x: 1.3038516e-10, y: 0.0019877774, z: 3.5390257e-10}
+      rotation: {x: -0.008941777, y: -0.004753007, z: 0.0046532312, w: 0.99993795}
+      scale: {x: 0.99999976, y: 0.9999999, z: 0.99999976}
+    - name: SKIRT_02_01
+      parentName: mixamorig:LeftUpLeg
+      position: {x: -0.00033941324, y: 0.00020422797, z: 0.00038262637}
+      rotation: {x: 0.036023147, y: 0.6230569, z: 0.075582415, w: 0.7776823}
+      scale: {x: 0.99999976, y: 1, z: 0.9999999}
+    - name: SKIRT_02_02
+      parentName: SKIRT_02_01
+      position: {x: 1.4901161e-10, y: 0.0020440447, z: -6.705522e-10}
+      rotation: {x: 0.049849913, y: 0.118788876, z: -0.14328368, w: 0.98126143}
+      scale: {x: 1.0000002, y: 0.99999994, z: 1}
+    - name: SKIRT_03_01
+      parentName: mixamorig:LeftUpLeg
+      position: {x: 0.00045443512, y: 0.00014354217, z: 0.00038310446}
+      rotation: {x: 0.16239493, y: 0.6264131, z: -0.0644296, w: 0.75966}
+      scale: {x: 0.9999994, y: 0.99999994, z: 0.9999998}
+    - name: SKIRT_03_02
+      parentName: SKIRT_03_01
+      position: {x: 1.8626451e-11, y: 0.002029356, z: 0}
+      rotation: {x: -0.10488236, y: 0.07210705, z: -0.12015993, w: 0.98456174}
+      scale: {x: 0.9999999, y: 0.9999998, z: 0.9999998}
+    - name: SKIRT_04_01
+      parentName: mixamorig:LeftUpLeg
+      position: {x: 0.0009416324, y: -0.000013015738, z: -0.00023906269}
+      rotation: {x: 0.08243591, y: 0.6818686, z: -0.15640023, w: 0.7097876}
+      scale: {x: 0.9999997, y: 0.99999976, z: 0.99999976}
+    - name: SKIRT_04_02
+      parentName: SKIRT_04_01
+      position: {x: -9.313225e-11, y: 0.0020285444, z: 9.313225e-11}
+      rotation: {x: -0.07440696, y: 0.02533755, z: -0.024906272, w: 0.99659485}
+      scale: {x: 1, y: 0.9999998, z: 0.9999999}
+    - name: mixamorig:RightUpLeg
+      parentName: mixamorig:Hips
+      position: {x: 3.6903655e-10, y: -5.075708e-10, z: 0.00054660806}
+      rotation: {x: 0.971537, y: 0.03132612, z: -0.20252502, w: 0.11881964}
+      scale: {x: 1.0000004, y: 1.0000018, z: 1.0000023}
+    - name: mixamorig:RightLeg
+      parentName: mixamorig:RightUpLeg
+      position: {x: 2.933666e-10, y: 0.0025560763, z: -5.5879353e-11}
+      rotation: {x: 0.0832786, y: 0.12722795, z: -0.30184317, w: 0.9411528}
+      scale: {x: 0.9999998, y: 0.99999833, z: 0.99999803}
+    - name: mixamorig:RightFoot
+      parentName: mixamorig:RightLeg
+      position: {x: -9.080395e-11, y: 0.0024020486, z: 5.5879353e-11}
+      rotation: {x: 0.15220639, y: -0.29704785, z: 0.74061906, w: 0.58316314}
+      scale: {x: 0.9999995, y: 0.9999999, z: 0.99999946}
+    - name: mixamorig:RightToeBase
+      parentName: mixamorig:RightFoot
+      position: {x: 1.11758706e-10, y: 0.00087653025, z: -1.3969838e-11}
+      rotation: {x: 0.27893195, y: -0.33228165, z: -0.063867, w: 0.89872515}
+      scale: {x: 1.0000001, y: 1.0000001, z: 0.99999994}
+    - name: mixamorig:RightToe_End
+      parentName: mixamorig:RightToeBase
+      position: {x: -4.6566126e-11, y: 0.0004974548, z: -2.7939677e-11}
+      rotation: {x: -0.0000000018626458, y: -0.000006398186, z: 0.0000006868505, w: 1}
+      scale: {x: 0.9999999, y: 0.9999998, z: 1.0000001}
+    - name: SKIRT_05_01
+      parentName: mixamorig:RightUpLeg
+      position: {x: 0.0009737711, y: 0.0000027209287, z: 0.000060958006}
+      rotation: {x: 0.11722479, y: 0.7651237, z: -0.14467224, w: 0.61637163}
+      scale: {x: 0.99999756, y: 0.9999994, z: 0.99999994}
+    - name: SKIRT_05_02
+      parentName: SKIRT_05_01
+      position: {x: -1.9557773e-10, y: 0.002043857, z: -5.122274e-11}
+      rotation: {x: -0.10721455, y: -0.03680506, z: 0.036374494, w: 0.9928884}
+      scale: {x: 0.999999, y: 0.9999984, z: 0.9999998}
+    - name: SKIRT_06_01
+      parentName: mixamorig:RightUpLeg
+      position: {x: 0.00038882942, y: 0.00009984461, z: -0.000515766}
+      rotation: {x: 0.01298614, y: 0.81949437, z: -0.1459846, w: 0.55402964}
+      scale: {x: 0.99999654, y: 0.99999845, z: 0.9999999}
+    - name: SKIRT_06_02
+      parentName: SKIRT_06_01
+      position: {x: -2.9802322e-10, y: 0.0020459415, z: 3.4924594e-11}
+      rotation: {x: -0.043597013, y: -0.065923125, z: 0.06438971, w: 0.9947902}
+      scale: {x: 1.0000004, y: 0.9999996, z: 1.0000002}
+    - name: SKIRT_07_01
+      parentName: mixamorig:RightUpLeg
+      position: {x: -0.00044716234, y: 0.00017579687, z: -0.00041251385}
+      rotation: {x: -0.13946572, y: 0.7874938, z: -0.04527757, w: 0.5986257}
+      scale: {x: 0.99999684, y: 0.9999978, z: 1.0000002}
+    - name: SKIRT_07_02
+      parentName: SKIRT_07_01
+      position: {x: -1.3038516e-10, y: 0.0019781922, z: -2.0489097e-10}
+      rotation: {x: 0.07886001, y: -0.029143026, z: 0.12727235, w: 0.98829836}
+      scale: {x: 1, y: 1.0000001, z: 0.99999994}
+    - name: SKIRT_08_01
+      parentName: mixamorig:RightUpLeg
+      position: {x: -0.0007844256, y: 0.00016145999, z: 0.000292845}
+      rotation: {x: -0.015260075, y: 0.76103693, z: 0.025865205, w: 0.64801306}
+      scale: {x: 0.9999978, y: 0.9999984, z: 1.0000006}
+    - name: SKIRT_08_02
+      parentName: SKIRT_08_01
+      position: {x: 4.4703483e-10, y: 0.001976094, z: -2.6077032e-10}
+      rotation: {x: -0.024261741, y: 0.012633389, z: -0.01240939, w: 0.9995488}
+      scale: {x: 0.99999934, y: 0.99999964, z: 0.99999946}
+    - name: mixamorig:Spine
+      parentName: mixamorig:Hips
+      position: {x: 5.5879353e-11, y: 0.0005466074, z: 6.519258e-11}
+      rotation: {x: 0.008625488, y: 0.0058538984, z: 0.11858561, w: 0.99288917}
+      scale: {x: 1.0000001, y: 1.0000005, z: 1.0000004}
+    - name: mixamorig:Spine1
+      parentName: mixamorig:Spine
+      position: {x: -1.0244548e-10, y: 0.00078281865, z: -1.2107193e-10}
+      rotation: {x: 0.10559272, y: 0.022224905, z: 0.09718459, w: 0.98939955}
+      scale: {x: 0.9999999, y: 0.9999998, z: 0.9999998}
+    - name: mixamorig:Spine2
+      parentName: mixamorig:Spine1
+      position: {x: 1.6880221e-10, y: 0.0007459215, z: 1.9324943e-10}
+      rotation: {x: -0.06372187, y: 0.035383657, z: -0.13400245, w: 0.988297}
+      scale: {x: 1, y: 0.9999998, z: 0.99999946}
+    - name: mixamorig:LeftShoulder
+      parentName: mixamorig:Spine2
+      position: {x: 0.000023045428, y: 0.0007254271, z: -0.00032061376}
+      rotation: {x: -0.610346, y: -0.011389027, z: 0.027308684, w: 0.7915821}
+      scale: {x: 0.9999997, y: 0.99999946, z: 0.99999946}
+    - name: mixamorig:LeftArm
+      parentName: mixamorig:LeftShoulder
+      position: {x: -5.5879353e-11, y: 0.0007199247, z: 0.00000000230968}
+      rotation: {x: -0.16162242, y: 0.10135697, z: -0.01891504, w: 0.98145163}
+      scale: {x: 1.0000002, y: 1.0000001, z: 0.99999994}
+    - name: mixamorig:LeftForeArm
+      parentName: mixamorig:LeftArm
+      position: {x: -0, y: 0.0013908446, z: -7.4505804e-11}
+      rotation: {x: 0.022763984, y: 0.078574955, z: 0.0019063081, w: 0.99664646}
+      scale: {x: 0.9999995, y: 0.99999964, z: 0.9999996}
+    - name: mixamorig:LeftHand
+      parentName: mixamorig:LeftForeArm
+      position: {x: -2.9802322e-10, y: 0.0011072385, z: -4.5634804e-10}
+      rotation: {x: 0.039856862, y: -0.22635521, z: 0.1472703, w: 0.96202195}
+      scale: {x: 1.0000007, y: 1.0000006, z: 1.0000005}
+    - name: mixamorig:LeftHandIndex1
+      parentName: mixamorig:LeftHand
+      position: {x: -0.0001836266, y: 0.00069493026, z: 0.000023655835}
+      rotation: {x: -0.049455144, y: 0.06036026, z: 0.031867772, w: 0.99644136}
+      scale: {x: 0.9999997, y: 0.9999996, z: 0.99999976}
+    - name: mixamorig:LeftHandIndex2
+      parentName: mixamorig:LeftHandIndex1
+      position: {x: 9.3132255e-12, y: 0.0001322771, z: -3.282912e-10}
+      rotation: {x: 0.00000317767, y: -0.19911389, z: -0.000003200953, w: 0.97997636}
+      scale: {x: 1.0000002, y: 1.000001, z: 1.0000013}
+    - name: mixamorig:LeftHandIndex3
+      parentName: mixamorig:LeftHandIndex2
+      position: {x: 1.8626451e-11, y: 0.00013061633, z: -2.4214386e-10}
+      rotation: {x: -0.019490933, y: 0.07695364, z: 0.029914105, w: 0.9963952}
+      scale: {x: 1, y: 0.99999994, z: 0.9999999}
+    - name: mixamorig:LeftHandIndex4
+      parentName: mixamorig:LeftHandIndex3
+      position: {x: 1.6763806e-10, y: 0.00012717614, z: -2.0489097e-10}
+      rotation: {x: -0.000010959803, y: 0.000014938415, z: -0.0000007413328, w: 1}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: mixamorig:LeftHandMiddle1
+      parentName: mixamorig:LeftHand
+      position: {x: -0.00006403826, y: 0.00068399054, z: 0.000017140042}
+      rotation: {x: -0.04841459, y: 0.14206164, z: 0.039529737, w: 0.98788255}
+      scale: {x: 0.99999976, y: 1.0000001, z: 0.99999964}
+    - name: mixamorig:LeftHandMiddle2
+      parentName: mixamorig:LeftHandMiddle1
+      position: {x: -0, y: 0.00016058823, z: 5.0291415e-10}
+      rotation: {x: -0.011006024, y: -0.08018281, z: -0.00011424363, w: 0.9967194}
+      scale: {x: 1, y: 1.0000005, z: 1.0000004}
+    - name: mixamorig:LeftHandMiddle3
+      parentName: mixamorig:LeftHandMiddle2
+      position: {x: 1.8626451e-11, y: 0.00015559219, z: -7.4505804e-11}
+      rotation: {x: -0.025856538, y: -0.091374196, z: 0.011505679, w: 0.99541444}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: mixamorig:LeftHandMiddle4
+      parentName: mixamorig:LeftHandMiddle3
+      position: {x: 2.7939676e-10, y: 0.0001557448, z: -2.4214386e-10}
+      rotation: {x: 0.0000015813856, y: -0.0000018626453, z: 0.00000026822087, w: 1}
+      scale: {x: 0.9999998, y: 1.0000001, z: 1.0000001}
+    - name: mixamorig:LeftHandPinky1
+      parentName: mixamorig:LeftHand
+      position: {x: 0.00016174052, y: 0.00058535294, z: -0.000023562852}
+      rotation: {x: -0.051778078, y: 0.23766497, z: 0.053509947, w: 0.96848905}
+      scale: {x: 0.99999976, y: 1.0000002, z: 0.99999964}
+    - name: mixamorig:LeftHandPinky2
+      parentName: mixamorig:LeftHandPinky1
+      position: {x: 9.3132255e-12, y: 0.00012682099, z: -5.9604643e-10}
+      rotation: {x: -0.015347369, y: -0.13124605, z: 0.0074037993, w: 0.9912034}
+      scale: {x: 0.9999999, y: 1.0000001, z: 1}
+    - name: mixamorig:LeftHandPinky3
+      parentName: mixamorig:LeftHandPinky2
+      position: {x: -1.9324943e-10, y: 0.000110162866, z: 4.6566126e-11}
+      rotation: {x: -0.017397147, y: -0.13427013, z: 0.020165505, w: 0.9905869}
+      scale: {x: 0.9999999, y: 1.0000001, z: 1}
+    - name: mixamorig:LeftHandPinky4
+      parentName: mixamorig:LeftHandPinky3
+      position: {x: 1.4901161e-10, y: 0.00011150065, z: 3.7252902e-11}
+      rotation: {x: -0.000012340025, y: 0.000011349097, z: -0.00000017508867, w: 1}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: mixamorig:LeftHandRing1
+      parentName: mixamorig:LeftHand
+      position: {x: 0.00005886009, y: 0.0006736265, z: -0.000006096754}
+      rotation: {x: -0.048123028, y: 0.06949103, z: 0.054204255, w: 0.99494576}
+      scale: {x: 0.99999964, y: 0.9999997, z: 0.99999946}
+    - name: mixamorig:LeftHandRing2
+      parentName: mixamorig:LeftHandRing1
+      position: {x: 4.377216e-10, y: 0.00013864315, z: 1.6763806e-10}
+      rotation: {x: -0.010151882, y: 0.057308797, z: 0.0026228633, w: 0.99830145}
+      scale: {x: 1.0000005, y: 1.000001, z: 1.0000002}
+    - name: mixamorig:LeftHandRing3
+      parentName: mixamorig:LeftHandRing2
+      position: {x: -2.7939676e-10, y: 0.00014160768, z: 0}
+      rotation: {x: -0.02119816, y: -0.10096104, z: 0.012862125, w: 0.9945814}
+      scale: {x: 1.0000001, y: 1.0000002, z: 0.99999994}
+    - name: mixamorig:LeftHandRing4
+      parentName: mixamorig:LeftHandRing3
+      position: {x: -9.313225e-11, y: 0.00012693722, z: 4.2840836e-10}
+      rotation: {x: -0.000010699035, y: 0.0000117868185, z: 0.00000074319536, w: 1}
+      scale: {x: 1.0000001, y: 1, z: 0.9999998}
+    - name: mixamorig:LeftHandThumb1
+      parentName: mixamorig:LeftHand
+      position: {x: -0.00013762589, y: 0.00025490104, z: -0.00006444165}
+      rotation: {x: 0.014783745, y: 0.016519312, z: 0.3836643, w: 0.9232065}
+      scale: {x: 1, y: 0.99999964, z: 0.99999964}
+    - name: mixamorig:LeftHandThumb2
+      parentName: mixamorig:LeftHandThumb1
+      position: {x: -5.5879353e-11, y: 0.00022239036, z: -3.632158e-10}
+      rotation: {x: 0.032449167, y: -0.022523724, z: -0.0035790778, w: 0.9992132}
+      scale: {x: 0.99999964, y: 0.99999964, z: 0.9999999}
+    - name: mixamorig:LeftHandThumb3
+      parentName: mixamorig:LeftHandThumb2
+      position: {x: -4.6566126e-11, y: 0.00018427023, z: 4.703179e-10}
+      rotation: {x: -0.014375382, y: -0.016360762, z: -0.016942758, w: 0.9996193}
+      scale: {x: 1.0000001, y: 0.99999994, z: 0.99999994}
+    - name: mixamorig:LeftHandThumb4
+      parentName: mixamorig:LeftHandThumb3
+      position: {x: -1.8626451e-11, y: 0.00013910697, z: -0.0000000021185405}
+      rotation: {x: -0.0000018612486, y: 0.0000070388796, z: 0.000002716203, w: 1}
+      scale: {x: 0.9999998, y: 0.99999976, z: 0.9999998}
+    - name: SEC_Fur_Front_L_01
+      parentName: mixamorig:LeftShoulder
+      position: {x: -0.0009829213, y: 0.00060713186, z: -0.000023958939}
+      rotation: {x: 0.6655475, y: -0.5934836, z: 0.42283452, w: -0.16135271}
+      scale: {x: 1.0000008, y: 1.0000001, z: 1}
+    - name: SEC_Fur_Front_L_02
+      parentName: SEC_Fur_Front_L_01
+      position: {x: 2.7939677e-11, y: 0.00033633463, z: -3.3993272e-10}
+      rotation: {x: 0.24147561, y: -0.0031579423, z: 0.014889583, w: 0.97028756}
+      scale: {x: 0.99999976, y: 1.0000002, z: 1.0000001}
+    - name: SEC_Fur_Front_L_03
+      parentName: SEC_Fur_Front_L_02
+      position: {x: 5.5879353e-11, y: 0.0003356552, z: 3.306195e-10}
+      rotation: {x: 0.057127412, y: 0.04156813, z: -0.015061676, w: 0.99738747}
+      scale: {x: 1.0000002, y: 1, z: 0.9999998}
+    - name: SEC_Fur_Front_L_04
+      parentName: SEC_Fur_Front_L_03
+      position: {x: 7.4505804e-11, y: 0.000333047, z: 7.4505804e-11}
+      rotation: {x: -0.04194172, y: -0.29139355, z: 0.2983796, w: 0.90790987}
+      scale: {x: 0.99999976, y: 0.99999994, z: 0.9999989}
+    - name: SEC_Fur_Back_L_01
+      parentName: mixamorig:LeftShoulder
+      position: {x: 0.0006542305, y: 0.00066593266, z: 0.000032459582}
+      rotation: {x: -0.38942602, y: 0.51408786, z: -0.5310893, w: 0.54955}
+      scale: {x: 0.9999312, y: 0.9999618, z: 0.9999639}
+    - name: SEC_Fur_Back_L_02
+      parentName: SEC_Fur_Back_L_01
+      position: {x: -5.5879353e-11, y: 0.00042574253, z: -3.7252902e-11}
+      rotation: {x: -0.10079991, y: 0.01844803, z: -0.030448113, w: 0.99426955}
+      scale: {x: 0.9999432, y: 0.99997467, z: 0.99996275}
+    - name: SEC_Fur_Back_L_03
+      parentName: SEC_Fur_Back_L_02
+      position: {x: -1.8626451e-11, y: 0.00041835816, z: 1.3038516e-10}
+      rotation: {x: -0.063817285, y: 0.022660043, z: -0.03240997, w: 0.9971778}
+      scale: {x: 0.99995786, y: 0.9999843, z: 0.99997044}
+    - name: SEC_Fur_Back_L_04
+      parentName: SEC_Fur_Back_L_03
+      position: {x: 1.3038516e-10, y: 0.000424764, z: -3.72529e-10}
+      rotation: {x: 0.072746925, y: -0.00061966345, z: 0.012327999, w: 0.99727404}
+      scale: {x: 0.99997234, y: 0.99998784, z: 0.9999829}
+    - name: SEC_Fur_Back_L_05
+      parentName: SEC_Fur_Back_L_04
+      position: {x: -0, y: 0.0004244528, z: -3.7252902e-11}
+      rotation: {x: 0.020249492, y: -0.053546783, z: 0.053496078, w: 0.9969257}
+      scale: {x: 0.99998903, y: 0.9999944, z: 0.9999927}
+    - name: SEC_ShoulderTie_L_01
+      parentName: mixamorig:LeftShoulder
+      position: {x: -0.00086893124, y: 0.0008077031, z: -0.00031081977}
+      rotation: {x: 0.48202595, y: -0.5367072, z: 0.6229786, w: -0.30247974}
+      scale: {x: 1.0000004, y: 1.0000005, z: 1.0000006}
+    - name: SEC_ShoulderTie_L_02
+      parentName: SEC_ShoulderTie_L_01
+      position: {x: 7.4505804e-11, y: 0.00022436438, z: 4.377216e-10}
+      rotation: {x: -0.1643513, y: -0.07469507, z: -0.09617471, w: 0.9788564}
+      scale: {x: 1.0000011, y: 1.0000008, z: 1.0000015}
+    - name: SEC_ShoulderTie_L_03
+      parentName: SEC_ShoulderTie_L_02
+      position: {x: -3.5390257e-10, y: 0.00021238327, z: 3.7252902e-11}
+      rotation: {x: -0.15899746, y: -0.079043716, z: -0.08050262, w: 0.98081154}
+      scale: {x: 0.9999996, y: 0.99999946, z: 0.9999997}
+    - name: SEC_ShoulderTie_L_04
+      parentName: SEC_ShoulderTie_L_03
+      position: {x: -5.5879353e-11, y: 0.00022338501, z: 7.7765433e-10}
+      rotation: {x: 0.05450462, y: 0.017422687, z: -0.34625986, w: 0.93639195}
+      scale: {x: 1.0000005, y: 1.0000007, z: 1.0000004}
+    - name: mixamorig:Neck
+      parentName: mixamorig:Spine2
+      position: {x: -0.000026623706, y: 0.0008664845, z: 0.000004479154}
+      rotation: {x: -0.097793736, y: 0.04775902, z: 0.1176563, w: 0.9870727}
+      scale: {x: 0.9999999, y: 0.9999999, z: 0.9999999}
+    - name: mixamorig:Head
+      parentName: mixamorig:Neck
+      position: {x: 1.3737007e-10, y: 0.0005590178, z: 7.4505804e-11}
+      rotation: {x: 0.11640419, y: -0.25722316, z: -0.15943389, w: 0.9459742}
+      scale: {x: 1, y: 0.9999999, z: 1}
+    - name: mixamorig:HeadTop_End
+      parentName: mixamorig:Head
+      position: {x: 3.282912e-10, y: 0.001332741, z: 1.618173e-10}
+      rotation: {x: -0.000000007450581, y: 0.00000010896475, z: 0.000000040745366, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: SEC_Hair_Front_R_01
+      parentName: mixamorig:Head
+      position: {x: -0.0003845591, y: 0.00073158834, z: 0.0001803575}
+      rotation: {x: 0.4244516, y: 0.21991156, z: 0.832042, w: 0.28139985}
+      scale: {x: 0.9999928, y: 0.9999951, z: 0.9999941}
+    - name: SEC_Hair_Front_R_02
+      parentName: SEC_Hair_Front_R_01
+      position: {x: 1.6763806e-10, y: 0.00018617618, z: 0}
+      rotation: {x: 0.21048866, y: 0.100748554, z: 0.020986613, w: 0.9721645}
+      scale: {x: 0.9999948, y: 0.9999965, z: 0.99999875}
+    - name: SEC_Hair_Front_R_03
+      parentName: SEC_Hair_Front_R_02
+      position: {x: -1.8626451e-11, y: 0.00018209999, z: -4.4703483e-10}
+      rotation: {x: -0.37004283, y: -0.3016642, z: 0.30692875, w: 0.82332367}
+      scale: {x: 0.99999464, y: 0.9999985, z: 0.99999875}
+    - name: SEC_Hair_Front_R_04
+      parentName: SEC_Hair_Front_R_03
+      position: {x: -2.7939677e-11, y: 0.00017843721, z: -2.1420418e-10}
+      rotation: {x: 0.0058042393, y: -0.070110954, z: 0.07673058, w: 0.99456686}
+      scale: {x: 0.9999963, y: 0.9999978, z: 0.999999}
+    - name: SEC_Hair_Braid_L_01
+      parentName: mixamorig:Head
+      position: {x: 0.0001440077, y: -0.000112539674, z: -0.00039659574}
+      rotation: {x: 0.49538216, y: -0.4421786, z: 0.6335763, w: 0.3970588}
+      scale: {x: 0.9999898, y: 0.99999887, z: 0.9999903}
+    - name: SEC_Hair_Braid_L_02
+      parentName: SEC_Hair_Braid_L_01
+      position: {x: -6.984919e-12, y: 0.00033518343, z: 5.7130817e-10}
+      rotation: {x: -0.07731987, y: 0.13519767, z: -0.10943811, w: 0.98171616}
+      scale: {x: 0.9999325, y: 0.9999982, z: 0.99993414}
+    - name: SEC_Hair_Braid_L_03
+      parentName: SEC_Hair_Braid_L_02
+      position: {x: 2.6077032e-10, y: 0.0003409436, z: -5.0291415e-10}
+      rotation: {x: 0.14057851, y: 0.06876771, z: 0.020046404, w: 0.987475}
+      scale: {x: 0.99992234, y: 0.9999926, z: 0.9999293}
+    - name: SEC_Hair_Braid_L_04
+      parentName: SEC_Hair_Braid_L_03
+      position: {x: -1.862645e-10, y: 0.00034349522, z: 4.4237822e-10}
+      rotation: {x: 0.07245368, y: 0.070418365, z: -0.0050109113, w: 0.9948701}
+      scale: {x: 0.9999558, y: 0.9999962, z: 0.9999606}
+    - name: SEC_Hair_Braid_R_01
+      parentName: mixamorig:Head
+      position: {x: -0.00007742287, y: -0.0000036113918, z: 0.00041856704}
+      rotation: {x: 0.5432516, y: -0.30929494, z: 0.67136186, w: 0.39810503}
+      scale: {x: 0.999991, y: 0.9999995, z: 0.99999195}
+    - name: SEC_Hair_Braid_R_02
+      parentName: SEC_Hair_Braid_R_01
+      position: {x: -4.6566126e-11, y: 0.00035866164, z: 1.5599652e-10}
+      rotation: {x: -0.019330012, y: -0.13519661, z: 0.0678449, w: 0.98830426}
+      scale: {x: 0.99999964, y: 0.9999998, z: 0.9999995}
+    - name: SEC_Hair_Braid_R_03
+      parentName: SEC_Hair_Braid_R_02
+      position: {x: -2.7939677e-11, y: 0.00038085986, z: 2.6077032e-10}
+      rotation: {x: 0.18364477, y: -0.082666725, z: 0.09530848, w: 0.97486264}
+      scale: {x: 0.99999964, y: 1.0000018, z: 0.99999964}
+    - name: SEC_Hair_Braid_R_04
+      parentName: SEC_Hair_Braid_R_03
+      position: {x: -3.4924597e-10, y: 0.0003891441, z: -6.3329936e-10}
+      rotation: {x: 0.15157355, y: -0.10117503, z: 0.019927036, w: 0.9830524}
+      scale: {x: 0.99993217, y: 0.9999866, z: 0.99994475}
+    - name: SEC_Hair_Side_R_01
+      parentName: mixamorig:Head
+      position: {x: -0.00004742098, y: 0.00006746291, z: 0.00051066506}
+      rotation: {x: 0.5335419, y: -0.23202959, z: 0.6971481, w: 0.41890317}
+      scale: {x: 0.99998105, y: 0.9999963, z: 0.9999834}
+    - name: SEC_Hair_Side_R_02
+      parentName: SEC_Hair_Side_R_01
+      position: {x: 3.8184225e-10, y: 0.00037660002, z: 6.7986544e-10}
+      rotation: {x: -0.12293323, y: -0.1796523, z: 0.06209721, w: 0.9740413}
+      scale: {x: 0.9999385, y: 0.9999965, z: 0.9999429}
+    - name: SEC_Hair_Side_R_03
+      parentName: SEC_Hair_Side_R_02
+      position: {x: -1.8626451e-11, y: 0.00037537742, z: 8.381903e-11}
+      rotation: {x: 0.18103622, y: -0.009029262, z: 0.103063665, w: 0.9780196}
+      scale: {x: 0.9999596, y: 1.0000067, z: 0.9999588}
+    - name: SEC_Hair_Side_R_04
+      parentName: SEC_Hair_Side_R_03
+      position: {x: 1.6552804e-10, y: 0.00037701527, z: 4.377216e-10}
+      rotation: {x: 0.1346207, y: -0.062682696, z: 0.018255023, w: 0.9887441}
+      scale: {x: 0.99997604, y: 1.0000066, z: 0.9999678}
+    - name: SEC_Hair_Back_C_01
+      parentName: mixamorig:Head
+      position: {x: 0.0006660255, y: 0.00040095166, z: 0.00018321536}
+      rotation: {x: 0.61431503, y: 0.10535621, z: 0.76519966, w: -0.1612034}
+      scale: {x: 0.99999386, y: 0.9999956, z: 0.99999577}
+    - name: SEC_Hair_Back_C_02
+      parentName: SEC_Hair_Back_C_01
+      position: {x: 5.0058586e-11, y: 0.00044101538, z: 1.4755641e-10}
+      rotation: {x: 0.023691515, y: -0.0071647777, z: 0.115515195, w: 0.9929973}
+      scale: {x: 1.0000005, y: 0.9999999, z: 0.99999964}
+    - name: SEC_Hair_Back_C_03
+      parentName: SEC_Hair_Back_C_02
+      position: {x: -1.1641532e-10, y: 0.0004402246, z: -1.132139e-10}
+      rotation: {x: 0.014546849, y: -0.0048386366, z: -0.001658595, w: 0.99988115}
+      scale: {x: 1.0000011, y: 1.0000012, z: 1.0000004}
+    - name: SEC_Hair_Back_C_04
+      parentName: SEC_Hair_Back_C_03
+      position: {x: 4.9360094e-10, y: 0.00043880814, z: -5.1455573e-10}
+      rotation: {x: -0.1710002, y: 0.017453484, z: -0.15940018, w: 0.9721347}
+      scale: {x: 0.9999994, y: 0.99999994, z: 0.99999946}
+    - name: SEC_Hair_Back_C_05
+      parentName: SEC_Hair_Back_C_04
+      position: {x: -1.6298145e-11, y: 0.00043709791, z: -2.6193447e-11}
+      rotation: {x: -0.028474536, y: 0.039791346, z: -0.037724882, w: 0.99808955}
+      scale: {x: 1.0000005, y: 1.0000006, z: 1}
+    - name: SEC_Hair_Back_R_01
+      parentName: mixamorig:Head
+      position: {x: 0.0004840627, y: 0.00032654472, z: 0.00035586618}
+      rotation: {x: 0.5960937, y: 0.20480545, z: 0.76122916, w: -0.15250307}
+      scale: {x: 0.99997914, y: 0.99999547, z: 0.99999297}
+    - name: SEC_Hair_Back_R_02
+      parentName: SEC_Hair_Back_R_01
+      position: {x: -6.984919e-12, y: 0.00042183074, z: 4.3655746e-11}
+      rotation: {x: -0.01337092, y: 0.015769737, z: 0.114593856, w: 0.9931973}
+      scale: {x: 1, y: 1.0000019, z: 1.0000006}
+    - name: SEC_Hair_Back_R_03
+      parentName: SEC_Hair_Back_R_02
+      position: {x: -1.3038516e-10, y: 0.00042130038, z: -7.916242e-11}
+      rotation: {x: 0.05083224, y: -0.014892601, z: -0.005883704, w: 0.99857885}
+      scale: {x: 1.0000002, y: 1.0000001, z: 0.99999946}
+    - name: SEC_Hair_Back_R_04
+      parentName: SEC_Hair_Back_R_03
+      position: {x: -2.0023434e-10, y: 0.00042153164, z: 1.5133991e-10}
+      rotation: {x: -0.1362206, y: 0.027234646, z: -0.18676262, w: 0.97253376}
+      scale: {x: 0.99999994, y: 1.0000002, z: 0.9999997}
+    - name: SEC_Hair_Back_R_05
+      parentName: SEC_Hair_Back_R_04
+      position: {x: 1.2107193e-10, y: 0.00041755865, z: 5.0058586e-11}
+      rotation: {x: -0.09060287, y: -0.104671344, z: 0.120026916, w: 0.983071}
+      scale: {x: 1.0000008, y: 0.99999994, z: 1.0000002}
+    - name: SEC_Hair_Back_R_06
+      parentName: SEC_Hair_Back_R_05
+      position: {x: 1.6298145e-10, y: 0.00040849738, z: -5.820766e-11}
+      rotation: {x: -0.015257224, y: 0.035242934, z: -0.053948686, w: 0.99780494}
+      scale: {x: 0.9999999, y: 0.99999994, z: 1}
+    - name: SEC_Hair_Back_L_01
+      parentName: mixamorig:Head
+      position: {x: 0.00056199986, y: 0.00027539706, z: -0.000072583425}
+      rotation: {x: 0.6226372, y: 0.10853302, z: 0.7307577, w: -0.25794712}
+      scale: {x: 0.99998456, y: 0.9999916, z: 0.999993}
+    - name: SEC_Hair_Back_L_02
+      parentName: SEC_Hair_Back_L_01
+      position: {x: 2.0954757e-10, y: 0.0004889965, z: -3.259629e-11}
+      rotation: {x: -0.097669, y: 0.008006871, z: -0.110207416, w: 0.9890657}
+      scale: {x: 0.99999994, y: 1.0000008, z: 0.99999934}
+    - name: SEC_Hair_Back_L_03
+      parentName: SEC_Hair_Back_L_02
+      position: {x: -2.2118911e-11, y: 0.0004888032, z: 1.185981e-10}
+      rotation: {x: 0.06932356, y: -0.018703032, z: 0.07083348, w: 0.9949006}
+      scale: {x: 1, y: 1.0000001, z: 0.99999875}
+    - name: SEC_Hair_Back_L_04
+      parentName: SEC_Hair_Back_L_03
+      position: {x: 2.4214386e-10, y: 0.00048439726, z: -2.910383e-11}
+      rotation: {x: -0.16344368, y: 0.061153654, z: -0.11849098, w: 0.9775}
+      scale: {x: 0.99999964, y: 1.0000001, z: 0.99999964}
+    - name: SEC_Hair_Back_L_05
+      parentName: SEC_Hair_Back_L_04
+      position: {x: -6.984919e-12, y: 0.0004852155, z: 1.6298145e-11}
+      rotation: {x: 0.048598662, y: -0.055374656, z: 0.11208054, w: 0.99096406}
+      scale: {x: 1.0000017, y: 1.0000006, z: 1.0000006}
+    - name: mixamorig:RightShoulder
+      parentName: mixamorig:Spine2
+      position: {x: 0.00012668504, y: 0.00072542985, z: 0.0002954237}
+      rotation: {x: 0.58459973, y: 0.067819476, z: -0.019658584, w: 0.8082433}
+      scale: {x: 0.9999996, y: 0.9999988, z: 0.99999875}
+    - name: mixamorig:RightArm
+      parentName: mixamorig:RightShoulder
+      position: {x: 2.2351741e-10, y: 0.0007199244, z: -0.0000000021420419}
+      rotation: {x: 0.18196404, y: -0.41829407, z: -0.030247945, w: 0.88938427}
+      scale: {x: 1.000001, y: 1.0000021, z: 1.0000017}
+    - name: mixamorig:RightForeArm
+      parentName: mixamorig:RightArm
+      position: {x: -6.705522e-10, y: 0.0013908467, z: -0.0000000017881393}
+      rotation: {x: -0.0044406774, y: -0.36907962, z: 0.069906026, w: 0.9267544}
+      scale: {x: 0.99999833, y: 0.99999887, z: 0.9999996}
+    - name: mixamorig:RightHand
+      parentName: mixamorig:RightForeArm
+      position: {x: 8.1956386e-10, y: 0.0011332468, z: -7.4505804e-11}
+      rotation: {x: 0.021669481, y: 0.12449041, z: 0.050799835, w: 0.99068266}
+      scale: {x: 0.9999997, y: 0.9999998, z: 0.99999964}
+    - name: mixamorig:RightHandIndex1
+      parentName: mixamorig:RightHand
+      position: {x: -0.00014154635, y: 0.0006602503, z: 0.00010344773}
+      rotation: {x: 0.053996533, y: -0.22251226, z: -0.021426156, w: 0.9731976}
+      scale: {x: 1.0000004, y: 1.000001, z: 1.0000004}
+    - name: mixamorig:RightHandIndex2
+      parentName: mixamorig:RightHandIndex1
+      position: {x: -7.4505804e-11, y: 0.00014343185, z: -0.0000000017508864}
+      rotation: {x: -0.000005703415, y: 0.31806105, z: -0.0000014132809, w: 0.9480702}
+      scale: {x: 0.9999999, y: 1, z: 0.99999994}
+    - name: mixamorig:RightHandIndex3
+      parentName: mixamorig:RightHandIndex2
+      position: {x: -1.4901161e-10, y: 0.00013668246, z: 1.4901161e-10}
+      rotation: {x: 0.034044947, y: -0.05152332, z: 0.00048591604, w: 0.9980913}
+      scale: {x: 0.99999994, y: 0.9999996, z: 0.99999964}
+    - name: mixamorig:RightHandIndex4
+      parentName: mixamorig:RightHandIndex3
+      position: {x: -9.685754e-10, y: 0.00013294861, z: 5.998299e-10}
+      rotation: {x: 0.000006475748, y: -0.0000103179045, z: -0.000003177673, w: 1}
+      scale: {x: 1, y: 0.99999976, z: 1.0000001}
+    - name: mixamorig:RightHandMiddle1
+      parentName: mixamorig:RightHand
+      position: {x: -0.000052517054, y: 0.00065758586, z: 0.000027549788}
+      rotation: {x: 0.059190813, y: -0.096096, z: 0.00074075937, w: 0.9936104}
+      scale: {x: 1.0000005, y: 1.0000011, z: 1.000001}
+    - name: mixamorig:RightHandMiddle2
+      parentName: mixamorig:RightHandMiddle1
+      position: {x: 8.381903e-10, y: 0.00016543377, z: -1.6763806e-10}
+      rotation: {x: 0.008850759, y: 0.16630739, z: -0.004673615, w: 0.9860232}
+      scale: {x: 1.0000001, y: 0.99999976, z: 0.99999976}
+    - name: mixamorig:RightHandMiddle3
+      parentName: mixamorig:RightHandMiddle2
+      position: {x: -4.4703483e-10, y: 0.00016187693, z: 0.0000000020861626}
+      rotation: {x: 0.025422135, y: 0.086486295, z: -0.0018635943, w: 0.9959269}
+      scale: {x: 0.9999998, y: 0.9999999, z: 0.9999999}
+    - name: mixamorig:RightHandMiddle4
+      parentName: mixamorig:RightHandMiddle3
+      position: {x: 0.0000000010430813, y: 0.00016169176, z: -7.4505804e-11}
+      rotation: {x: -0.000000961125, y: 0.0000012218952, z: 0.00000061094755, w: 1}
+      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+    - name: mixamorig:RightHandPinky1
+      parentName: mixamorig:RightHand
+      position: {x: 0.00013467282, y: 0.00057466596, z: -0.00010369956}
+      rotation: {x: 0.06180945, y: 0.3990597, z: 0.030074697, w: 0.9143448}
+      scale: {x: 1.0000004, y: 1.0000007, z: 1.000001}
+    - name: mixamorig:RightHandPinky2
+      parentName: mixamorig:RightHandPinky1
+      position: {x: 1.11758706e-10, y: 0.00012682338, z: 3.7252902e-11}
+      rotation: {x: 0.009715886, y: -0.0147316335, z: 0.0071807825, w: 0.99981844}
+      scale: {x: 0.9999997, y: 1, z: 0.9999999}
+    - name: mixamorig:RightHandPinky3
+      parentName: mixamorig:RightHandPinky2
+      position: {x: 2.9802322e-10, y: 0.000113232956, z: 2.7474015e-10}
+      rotation: {x: 0.008798712, y: 0.25155047, z: 0.020067351, w: 0.9675961}
+      scale: {x: 1.0000006, y: 0.9999999, z: 1.0000004}
+    - name: mixamorig:RightHandPinky4
+      parentName: mixamorig:RightHandPinky3
+      position: {x: 2.9802322e-10, y: 0.000114084185, z: 5.2154064e-10}
+      rotation: {x: -0.0000010468065, y: 0.0000008977949, z: 0.0000005476177, w: 1}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: mixamorig:RightHandRing1
+      parentName: mixamorig:RightHand
+      position: {x: 0.000051105468, y: 0.0006423649, z: -0.000032438933}
+      rotation: {x: 0.0622505, y: 0.32600808, z: 0.02897459, w: 0.94287014}
+      scale: {x: 1.0000004, y: 1.000001, z: 1.0000013}
+    - name: mixamorig:RightHandRing2
+      parentName: mixamorig:RightHandRing1
+      position: {x: -1.862645e-10, y: 0.00014601658, z: 3.72529e-10}
+      rotation: {x: 0.0075356, y: -0.109684214, z: 0.0015804587, w: 0.9939367}
+      scale: {x: 0.99999976, y: 0.99999934, z: 0.9999999}
+    - name: mixamorig:RightHandRing3
+      parentName: mixamorig:RightHandRing2
+      position: {x: -1.4901161e-10, y: 0.00015431824, z: 1.8626451e-11}
+      rotation: {x: 0.02000431, y: 0.09896527, z: 0.008336781, w: 0.9948549}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000004}
+    - name: mixamorig:RightHandRing4
+      parentName: mixamorig:RightHandRing3
+      position: {x: -5.9604643e-10, y: 0.00014092043, z: -4.4703483e-10}
+      rotation: {x: -0.00000024866313, y: -0.0000017005947, z: 0.00000036135316, w: 1}
+      scale: {x: 1.0000002, y: 0.99999994, z: 1}
+    - name: mixamorig:RightHandThumb1
+      parentName: mixamorig:RightHand
+      position: {x: -0.00005889047, y: 0.0002538982, z: 0.00013939201}
+      rotation: {x: 0.34569493, y: -0.39050922, z: -0.09962214, w: 0.84739184}
+      scale: {x: 1.000001, y: 1.0000007, z: 1.0000006}
+    - name: mixamorig:RightHandThumb2
+      parentName: mixamorig:RightHandThumb1
+      position: {x: 4.4703483e-10, y: 0.00021642457, z: 3.259629e-10}
+      rotation: {x: -0.020811662, y: 0.06468667, z: 0.028589467, w: 0.9972789}
+      scale: {x: 1, y: 0.9999999, z: 0.9999998}
+    - name: mixamorig:RightHandThumb3
+      parentName: mixamorig:RightHandThumb2
+      position: {x: -1.4901161e-10, y: 0.0001825691, z: -3.72529e-10}
+      rotation: {x: -0.016860187, y: 0.007774056, z: -0.012622407, w: 0.999748}
+      scale: {x: 1.0000002, y: 1.0000007, z: 1.0000005}
+    - name: mixamorig:RightHandThumb4
+      parentName: mixamorig:RightHandThumb3
+      position: {x: 7.0780515e-10, y: 0.00013761029, z: 0}
+      rotation: {x: -0.0000011883677, y: 0.0000029653313, z: -0.0000017248096, w: 1}
+      scale: {x: 0.9999999, y: 0.99999994, z: 0.99999994}
+    - name: SEC_Fur_Back_R_01
+      parentName: mixamorig:RightShoulder
+      position: {x: 0.00072295376, y: 0.0005372474, z: 0.0005211115}
+      rotation: {x: 0.45603797, y: 0.56330365, z: 0.4398275, w: 0.5303492}
+      scale: {x: 0.9999557, y: 0.9999789, z: 0.9999685}
+    - name: SEC_Fur_Back_R_02
+      parentName: SEC_Fur_Back_R_01
+      position: {x: -3.9115547e-10, y: 0.00024172587, z: -1.0244548e-10}
+      rotation: {x: -0.03874308, y: 0.005335672, z: -0.0011281951, w: 0.9992343}
+      scale: {x: 0.9999706, y: 0.9999882, z: 0.9999782}
+    - name: SEC_Fur_Back_R_03
+      parentName: SEC_Fur_Back_R_02
+      position: {x: 7.4505804e-11, y: 0.00024142397, z: 1.3969838e-10}
+      rotation: {x: -0.012672176, y: 0.0032634973, z: 0.0054119355, w: 0.99989974}
+      scale: {x: 0.99997526, y: 0.9999893, z: 0.9999813}
+    - name: SEC_Fur_Back_R_04
+      parentName: SEC_Fur_Back_R_03
+      position: {x: 1.862645e-10, y: 0.00024172635, z: 2.3283063e-11}
+      rotation: {x: 0.0011698533, y: 0.0011139581, z: 0.0037764458, w: 0.9999916}
+      scale: {x: 0.99998665, y: 0.999995, z: 0.9999898}
+    - name: SEC_BeltPendant_01_01
+      parentName: mixamorig:Hips
+      position: {x: -0.00081598497, y: -0.00010107586, z: -0.00072140136}
+      rotation: {x: 0.70688564, y: -0.13598223, z: 0.66762865, w: 0.1899829}
+      scale: {x: 0.9999946, y: 1.0000004, z: 1.0000012}
+    - name: SEC_BeltPendant_01_02
+      parentName: SEC_BeltPendant_01_01
+      position: {x: 2.7939677e-11, y: 0.0002628436, z: -2.7008354e-10}
+      rotation: {x: -0.09223177, y: -0.08153113, z: -0.037126955, w: 0.99169934}
+      scale: {x: 0.99999857, y: 0.99999934, z: 0.9999986}
+    - name: SEC_BeltPendant_01_03
+      parentName: SEC_BeltPendant_01_02
+      position: {x: 3.1395758e-11, y: 0.00026261585, z: 3.9523002e-10}
+      rotation: {x: -0.050850455, y: -0.020845393, z: -0.038840815, w: 0.997733}
+      scale: {x: 0.9999999, y: 1.0000004, z: 0.99999976}
+    - name: SEC_BeltPendant_01_04
+      parentName: SEC_BeltPendant_01_03
+      position: {x: 4.6566128e-12, y: 0.00026284336, z: -2.2351741e-10}
+      rotation: {x: -0.031226728, y: -0.010501313, z: -0.023568945, w: 0.99917924}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000011}
+    - name: SEC_BeltPendant_02_01
+      parentName: mixamorig:Hips
+      position: {x: -0.00079754763, y: 0.00028517123, z: -0.00028866125}
+      rotation: {x: 0.6868845, y: -0.11690878, z: 0.7059695, w: 0.12700066}
+      scale: {x: 0.9999934, y: 0.99999833, z: 0.9999953}
+    - name: SEC_BeltPendant_02_02
+      parentName: SEC_BeltPendant_02_01
+      position: {x: 9.313225e-11, y: 0.00015753396, z: -9.546056e-11}
+      rotation: {x: 0.012944458, y: -0.0014800254, z: 0.00320507, w: 0.99991}
+      scale: {x: 0.99999976, y: 0.9999997, z: 0.9999994}
+    - name: SEC_BeltPendant_02_03
+      parentName: SEC_BeltPendant_02_02
+      position: {x: -2.7939677e-11, y: 0.00015749453, z: 1.862645e-10}
+      rotation: {x: -0.00027069653, y: -0.00036426148, z: 0.0011715973, w: 0.9999992}
+      scale: {x: 0.9999999, y: 1.0000001, z: 1.0000005}
+    - name: SEC_BeltPendant_02_04
+      parentName: SEC_BeltPendant_02_03
+      position: {x: -3.7252902e-11, y: 0.00015753404, z: -5.075708e-10}
+      rotation: {x: 0.008204622, y: 0.00034380512, z: 0.0007012022, w: 0.9999661}
+      scale: {x: 1.0000012, y: 1.0000006, z: 0.99999964}
+    - name: SEC_BeltPendant_03_01
+      parentName: mixamorig:Hips
+      position: {x: -0.00083379686, y: 0.00026325672, z: 0.00019317935}
+      rotation: {x: 0.69119126, y: -0.15319158, z: 0.69106615, w: 0.14565219}
+      scale: {x: 0.99999535, y: 0.9999983, z: 0.9999962}
+    - name: SEC_BeltPendant_03_02
+      parentName: SEC_BeltPendant_03_01
+      position: {x: -8.381903e-11, y: 0.00026355896, z: 0}
+      rotation: {x: 0.0115462225, y: 0.008366501, z: -0.0066464967, w: 0.99987626}
+      scale: {x: 0.9999764, y: 0.9999913, z: 0.99998385}
+    - name: SEC_BeltPendant_03_03
+      parentName: SEC_BeltPendant_03_02
+      position: {x: -1.8626451e-11, y: 0.00026360305, z: -1.3038516e-10}
+      rotation: {x: -0.03355779, y: 0.01101065, z: -0.008323664, w: 0.9993415}
+      scale: {x: 0.99998313, y: 0.9999951, z: 0.9999883}
+    - name: SEC_BeltPendant_03_04
+      parentName: SEC_BeltPendant_03_03
+      position: {x: -1.4901161e-10, y: 0.00026335992, z: 0}
+      rotation: {x: 0.06350487, y: 0.0060852026, z: -0.0022676461, w: 0.9979604}
+      scale: {x: 0.9999883, y: 0.99999505, z: 0.999992}
+    - name: SEC_BeltPendant_04_01
+      parentName: mixamorig:Hips
+      position: {x: -0.00081249326, y: 0.00017436522, z: 0.00051550375}
+      rotation: {x: 0.7145467, y: -0.08917217, z: 0.6913635, w: 0.059058122}
+      scale: {x: 0.9999995, y: 0.99999905, z: 0.99999666}
+    - name: SEC_BeltPendant_04_02
+      parentName: SEC_BeltPendant_04_01
+      position: {x: 1.11758706e-10, y: 0.00023246933, z: 0}
+      rotation: {x: -0.012389897, y: 0.066756584, z: -0.052505806, w: 0.9963098}
+      scale: {x: 0.9999763, y: 0.99999166, z: 0.9999849}
+    - name: SEC_BeltPendant_04_03
+      parentName: SEC_BeltPendant_04_02
+      position: {x: -1.11758706e-10, y: 0.00023399167, z: 1.11758706e-10}
+      rotation: {x: 0.0041342634, y: 0.00016330683, z: 0.000971033, w: 0.999991}
+      scale: {x: 0.9999808, y: 0.99999404, z: 0.9999875}
+    - name: SEC_BeltPendant_04_04
+      parentName: SEC_BeltPendant_04_03
+      position: {x: -1.11758706e-10, y: 0.00023399226, z: -7.4505804e-11}
+      rotation: {x: 0.0018539008, y: 0.00012222923, z: 0.0005623683, w: 0.99999815}
+      scale: {x: 0.9999877, y: 0.99999565, z: 0.9999919}
+    - name: SEC_BeltPendant_05_01
+      parentName: mixamorig:Hips
+      position: {x: 0.00069225766, y: 0.000056880166, z: -0.00084591564}
+      rotation: {x: 0.76912963, y: 0.010744588, z: 0.6157216, w: -0.17091249}
+      scale: {x: 0.9999924, y: 0.9999954, z: 0.9999982}
+    - name: SEC_BeltPendant_05_02
+      parentName: SEC_BeltPendant_05_01
+      position: {x: 7.4505804e-11, y: 0.00024283165, z: -1.8626451e-11}
+      rotation: {x: 0.056042783, y: -0.033582967, z: 0.01644144, w: 0.99772793}
+      scale: {x: 0.999962, y: 0.9999752, z: 0.99998736}
+    - name: SEC_BeltPendant_05_03
+      parentName: SEC_BeltPendant_05_02
+      position: {x: 5.5879353e-11, y: 0.0002425584, z: 2.3283064e-10}
+      rotation: {x: 0.0032425409, y: -0.0034946299, z: -0.00068555836, w: 0.99998844}
+      scale: {x: 0.9999495, y: 0.99996614, z: 0.9999834}
+    - name: SEC_BeltPendant_05_04
+      parentName: SEC_BeltPendant_05_03
+      position: {x: 1.2107193e-10, y: 0.00024283126, z: -3.7252902e-11}
+      rotation: {x: -0.0022341018, y: 0.000061695944, z: -0.0014282329, w: 0.9999965}
+      scale: {x: 0.9999701, y: 0.99997956, z: 0.9999905}
+    - name: SEC_BeltPendant_06_01
+      parentName: mixamorig:Hips
+      position: {x: 0.0009025437, y: 0.00025941577, z: -0.00046411058}
+      rotation: {x: 0.7247808, y: 0.06271661, z: 0.6756715, w: -0.11927946}
+      scale: {x: 0.99999356, y: 0.9999947, z: 0.9999968}
+    - name: SEC_BeltPendant_06_02
+      parentName: SEC_BeltPendant_06_01
+      position: {x: 1.8626451e-11, y: 0.00025488442, z: -4.5401974e-11}
+      rotation: {x: 0.047148705, y: 0.0067459485, z: -0.011774757, w: 0.99879575}
+      scale: {x: 0.9999797, y: 0.9999863, z: 0.99999267}
+    - name: SEC_BeltPendant_06_03
+      parentName: SEC_BeltPendant_06_02
+      position: {x: 1.8626451e-11, y: 0.00025545395, z: -3.7252902e-11}
+      rotation: {x: -0.0025223473, y: 0.0006693407, z: -0.00034325576, w: 0.99999654}
+      scale: {x: 0.9999777, y: 0.99998564, z: 0.9999921}
+    - name: SEC_BeltPendant_06_04
+      parentName: SEC_BeltPendant_06_03
+      position: {x: -3.7252902e-11, y: 0.00025545416, z: 5.5879353e-11}
+      rotation: {x: -0.002431669, y: 0.00047311015, z: -0.00014022176, w: 0.99999696}
+      scale: {x: 0.9999875, y: 0.99999297, z: 0.99999696}
+    - name: SEC_BeltPendant_07_01
+      parentName: mixamorig:Hips
+      position: {x: 0.0008302102, y: 0.00034222653, z: -0.00015863492}
+      rotation: {x: 0.6833243, y: 0.19126405, z: 0.6990557, w: -0.08835809}
+      scale: {x: 0.9999926, y: 0.9999942, z: 0.9999969}
+    - name: SEC_BeltPendant_07_02
+      parentName: SEC_BeltPendant_07_01
+      position: {x: -1.4901161e-10, y: 0.00029346088, z: -1.4901161e-10}
+      rotation: {x: -0.015804166, y: -0.0025093816, z: 0.006692682, w: 0.9998496}
+      scale: {x: 0.9999863, y: 0.9999911, z: 0.9999958}
+    - name: SEC_BeltPendant_07_03
+      parentName: SEC_BeltPendant_07_02
+      position: {x: -1.8626451e-11, y: 0.0002935893, z: 1.11758706e-10}
+      rotation: {x: 0.005855696, y: 0.0022792344, z: -0.00035118024, w: 0.9999802}
+      scale: {x: 0.9999828, y: 0.9999883, z: 0.9999939}
+    - name: SEC_BeltPendant_07_04
+      parentName: SEC_BeltPendant_07_03
+      position: {x: -5.5879353e-11, y: 0.0002932173, z: 0}
+      rotation: {x: -0.038374033, y: 0.005039036, z: -0.0062220655, w: 0.9992314}
+      scale: {x: 0.99999046, y: 0.99999374, z: 0.9999976}
+    - name: SEC_BeltPendant_08_01
+      parentName: mixamorig:Hips
+      position: {x: 0.0008127815, y: 0.00043764702, z: 0.00030804353}
+      rotation: {x: 0.686912, y: 0.13779093, z: 0.7016465, w: -0.1298374}
+      scale: {x: 0.9999812, y: 0.99998814, z: 0.999994}
+    - name: SEC_BeltPendant_08_02
+      parentName: SEC_BeltPendant_08_01
+      position: {x: -1.8626451e-11, y: 0.00018503705, z: -5.5879353e-11}
+      rotation: {x: 0.024787495, y: -0.009763664, z: 0.018775133, w: 0.99946874}
+      scale: {x: 0.9999653, y: 0.9999772, z: 0.99998975}
+    - name: SEC_BeltPendant_08_03
+      parentName: SEC_BeltPendant_08_02
+      position: {x: -4.6566126e-11, y: 0.00018513948, z: -1.11758706e-10}
+      rotation: {x: 0.015385936, y: 0.013121045, z: -0.01957146, w: 0.999604}
+      scale: {x: 0.9999631, y: 0.99997413, z: 0.999989}
+    - name: SEC_BeltPendant_08_04
+      parentName: SEC_BeltPendant_08_03
+      position: {x: 3.7252902e-11, y: 0.00018517926, z: 0}
+      rotation: {x: -0.0021893072, y: 0.00046233137, z: -0.00011012955, w: 0.9999975}
+      scale: {x: 0.9999761, y: 0.9999835, z: 0.9999938}
+    - name: SEC_BeltPendant_09_01
+      parentName: mixamorig:Hips
+      position: {x: 0.00085725635, y: -0.000009712095, z: 0.0007533544}
+      rotation: {x: 0.71778995, y: 0.057160676, z: 0.6872546, w: -0.09587149}
+      scale: {x: 0.99998456, y: 0.99999154, z: 0.99999386}
+    - name: SEC_BeltPendant_09_02
+      parentName: SEC_BeltPendant_09_01
+      position: {x: 7.4505804e-11, y: 0.00028125077, z: 0}
+      rotation: {x: 0.074599646, y: 0.017804243, z: -0.023518492, w: 0.99677724}
+      scale: {x: 0.99997234, y: 0.99998176, z: 0.99999034}
+    - name: SEC_BeltPendant_09_03
+      parentName: SEC_BeltPendant_09_02
+      position: {x: -1.3969838e-11, y: 0.0002793546, z: 5.5879353e-11}
+      rotation: {x: 0.036774762, y: 0.0081549175, z: -0.011232811, w: 0.99922717}
+      scale: {x: 0.99997896, y: 0.9999852, z: 0.9999935}
+    - name: SEC_BeltPendant_09_04
+      parentName: SEC_BeltPendant_09_03
+      position: {x: -9.313225e-11, y: 0.0002812515, z: 1.6763806e-10}
+      rotation: {x: -0.0016482349, y: 0.00060303306, z: -0.0002958178, w: 0.99999845}
+      scale: {x: 0.99998736, y: 0.99999166, z: 0.9999962}
+    - name: SEC_ClothPanel_01_01
+      parentName: mixamorig:Hips
+      position: {x: 0.0007741716, y: 0.00033447167, z: 0.00008581742}
+      rotation: {x: 0.70788795, y: 0.06634333, z: 0.6982034, w: -0.08369758}
+      scale: {x: 0.9999965, y: 0.9999948, z: 0.9999965}
+    - name: SEC_ClothPanel_01_02
+      parentName: SEC_ClothPanel_01_01
+      position: {x: 4.6566128e-12, y: 0.0005340958, z: 0}
+      rotation: {x: 0.08913715, y: 0.009993192, z: -0.005984849, w: 0.9959513}
+      scale: {x: 0.9999619, y: 0.9999745, z: 0.9999872}
+    - name: SEC_ClothPanel_01_03
+      parentName: SEC_ClothPanel_01_02
+      position: {x: 2.7939677e-11, y: 0.0005377942, z: 1.11758706e-10}
+      rotation: {x: 0.0039892965, y: 0.016895829, z: -0.011636609, w: 0.9997816}
+      scale: {x: 0.9999224, y: 0.99994665, z: 0.9999749}
+    - name: SEC_ClothPanel_01_04
+      parentName: SEC_ClothPanel_01_03
+      position: {x: -2.9103829e-12, y: 0.00053709, z: -1.8626451e-11}
+      rotation: {x: -0.0000883284, y: 0.004237931, z: 0.0014557097, w: 0.99999}
+      scale: {x: 0.999936, y: 0.9999564, z: 0.9999804}
+    - name: SEC_ClothPanel_01_05
+      parentName: SEC_ClothPanel_01_04
+      position: {x: -3.958121e-11, y: 0.0005368863, z: 1.11758706e-10}
+      rotation: {x: -0.026595121, y: -0.020024098, z: 0.03327402, w: 0.99889165}
+      scale: {x: 0.9999753, y: 0.9999836, z: 0.99999183}
+    - name: SEC_ClothPanel_01_06
+      parentName: SEC_ClothPanel_01_05
+      position: {x: 2.7939677e-11, y: 0.00053764717, z: 0}
+      rotation: {x: -0.23839532, y: 0.014490636, z: -0.008821553, w: 0.97102004}
+      scale: {x: 0.99999404, y: 0.9999979, z: 0.99999595}
+    - name: SEC_ClothPanel_01_07
+      parentName: SEC_ClothPanel_01_06
+      position: {x: 3.7252902e-11, y: 0.00050150475, z: -3.7252902e-11}
+      rotation: {x: -0.051027305, y: 0.02813918, z: -0.024474265, w: 0.99800074}
+      scale: {x: 0.9999964, y: 0.9999987, z: 0.999998}
+    - name: SEC_ClothPanel_01_08
+      parentName: SEC_ClothPanel_01_07
+      position: {x: -1.2805685e-11, y: 0.00051507197, z: -3.7252902e-11}
+      rotation: {x: 0.22459958, y: 0.025500743, z: -0.011078408, w: 0.97405446}
+      scale: {x: 0.999997, y: 0.9999987, z: 0.99999946}
+    - name: SEC_ClothPanel_02_01
+      parentName: mixamorig:Hips
+      position: {x: 0.0006104539, y: 0.000067404595, z: -0.00057222234}
+      rotation: {x: 0.7640136, y: 0.038903214, z: 0.61348695, w: -0.19596823}
+      scale: {x: 0.99998593, y: 0.999991, z: 0.99999416}
+    - name: SEC_ClothPanel_02_02
+      parentName: SEC_ClothPanel_02_01
+      position: {x: -2.933666e-10, y: 0.0004316724, z: -5.5879353e-11}
+      rotation: {x: 0.08380353, y: -0.004610994, z: -0.023713194, w: 0.9961894}
+      scale: {x: 0.99996126, y: 0.99997145, z: 0.9999884}
+    - name: SEC_ClothPanel_02_03
+      parentName: SEC_ClothPanel_02_02
+      position: {x: 4.6566128e-12, y: 0.00043226453, z: 1.5832484e-10}
+      rotation: {x: -0.12463407, y: 0.020123236, z: -0.0011082987, w: 0.99199814}
+      scale: {x: 1.0000011, y: 1.0000006, z: 1.0000013}
+    - name: SEC_ClothPanel_02_04
+      parentName: SEC_ClothPanel_02_03
+      position: {x: -1.2107193e-10, y: 0.00042718984, z: 1.4551915e-10}
+      rotation: {x: -0.045414954, y: 0.012053501, z: -0.0073780515, w: 0.9988683}
+      scale: {x: 0.9999403, y: 0.9999661, z: 0.99997467}
+    - name: SEC_ClothPanel_02_05
+      parentName: SEC_ClothPanel_02_04
+      position: {x: -1.2107193e-10, y: 0.0004314264, z: -2.7939677e-11}
+      rotation: {x: 0.084092654, y: 0.019638242, z: -0.043613467, w: 0.99530935}
+      scale: {x: 0.999954, y: 0.9999691, z: 0.9999842}
+    - name: SEC_ClothPanel_02_06
+      parentName: SEC_ClothPanel_02_05
+      position: {x: 3.7252902e-11, y: 0.0004322653, z: -4.6566126e-11}
+      rotation: {x: -0.030765695, y: -0.021491282, z: 0.034396492, w: 0.9987034}
+      scale: {x: 0.99997175, y: 0.99998224, z: 0.99998987}
+    - name: SEC_ClothPanel_02_07
+      parentName: SEC_ClothPanel_02_06
+      position: {x: -4.6566126e-11, y: 0.0004321474, z: -2.7939677e-11}
+      rotation: {x: -0.039834213, y: -0.033679456, z: 0.05476672, w: 0.9971357}
+      scale: {x: 0.99998623, y: 0.9999923, z: 0.9999948}
+    - name: SEC_ClothPanel_03_01
+      parentName: mixamorig:Hips
+      position: {x: 0.0006073321, y: 0.0001786419, z: 0.0009509522}
+      rotation: {x: 0.6547568, y: 0.101879574, z: 0.74878573, w: -0.015296975}
+      scale: {x: 0.9999934, y: 0.9999958, z: 0.99999774}
+    - name: SEC_ClothPanel_03_02
+      parentName: SEC_ClothPanel_03_01
+      position: {x: -7.4505804e-11, y: 0.00047413088, z: 5.122274e-11}
+      rotation: {x: -0.04730301, y: -0.08420928, z: 0.093348876, w: 0.99093753}
+      scale: {x: 0.999987, y: 0.9999938, z: 0.9999936}
+    - name: SEC_ClothPanel_03_03
+      parentName: SEC_ClothPanel_03_02
+      position: {x: -2.7939677e-11, y: 0.00047629533, z: 1.11758706e-10}
+      rotation: {x: 0.11515071, y: 0.072886534, z: -0.079336494, w: 0.98748857}
+      scale: {x: 0.99998426, y: 0.99999, z: 0.9999941}
+    - name: SEC_ClothPanel_03_04
+      parentName: SEC_ClothPanel_03_03
+      position: {x: 1.4901161e-10, y: 0.00046994755, z: -9.313225e-11}
+      rotation: {x: -0.017191881, y: 0.016196743, z: -0.02298616, w: 0.99945676}
+      scale: {x: 0.9999895, y: 0.99999464, z: 0.9999962}
+    - name: SEC_ClothPanel_03_05
+      parentName: SEC_ClothPanel_03_04
+      position: {x: -3.7252902e-11, y: 0.00046988195, z: -1.3504177e-10}
+      rotation: {x: -0.059017994, y: -0.07160166, z: 0.08682178, w: 0.9918932}
+      scale: {x: 0.999991, y: 0.99999547, z: 0.99999666}
+    - name: SEC_ClothPanel_03_06
+      parentName: SEC_ClothPanel_03_05
+      position: {x: -1.21654e-10, y: 0.0004651692, z: -9.3132255e-12}
+      rotation: {x: 0.09716433, y: 0.0523397, z: -0.06281997, w: 0.9919039}
+      scale: {x: 0.99999535, y: 0.99999726, z: 0.9999982}
+    - name: SEC_ClothPanel_04_01
+      parentName: mixamorig:Hips
+      position: {x: 0.0004967509, y: -0.00038565023, z: -0.0010445678}
+      rotation: {x: 0.78799754, y: -0.012778837, z: 0.5821496, w: -0.19999601}
+      scale: {x: 0.9999935, y: 0.99999607, z: 0.99999654}
+    - name: SEC_ClothPanel_04_02
+      parentName: SEC_ClothPanel_04_01
+      position: {x: 3.7252902e-11, y: 0.0004832416, z: 3.7252902e-11}
+      rotation: {x: -0.08418748, y: 0.1159482, z: -0.12182811, w: 0.98215395}
+      scale: {x: 0.99999374, y: 0.99999666, z: 0.99999684}
+    - name: SEC_ClothPanel_04_03
+      parentName: SEC_ClothPanel_04_02
+      position: {x: 7.4505804e-11, y: 0.000477784, z: 1.11758706e-10}
+      rotation: {x: 0.019249499, y: -0.049733628, z: 0.052203692, w: 0.9972115}
+      scale: {x: 0.9999949, y: 0.9999978, z: 0.9999978}
+    - name: SEC_ClothPanel_04_04
+      parentName: SEC_ClothPanel_04_03
+      position: {x: -2.6077032e-10, y: 0.00048320828, z: -9.313225e-11}
+      rotation: {x: -0.031749617, y: 0.02305757, z: -0.02102724, w: 0.9990086}
+      scale: {x: 0.99999607, y: 0.9999982, z: 0.99999803}
+    - name: SEC_ClothPanel_04_05
+      parentName: SEC_ClothPanel_04_04
+      position: {x: 1.4901161e-10, y: 0.0004829999, z: 3.7252902e-11}
+      rotation: {x: 0.08292244, y: -0.069579765, z: 0.063437134, w: 0.9920979}
+      scale: {x: 0.99999696, y: 0.99999756, z: 0.99999785}
+    - name: SEC_ClothPanel_05_01
+      parentName: mixamorig:Hips
+      position: {x: 0.00012996767, y: -0.0005535933, z: -0.0013396412}
+      rotation: {x: 0.7894262, y: -0.05946407, z: 0.57582253, w: -0.20420264}
+      scale: {x: 0.9999925, y: 0.99999756, z: 0.99999833}
+    - name: SEC_ClothPanel_05_02
+      parentName: SEC_ClothPanel_05_01
+      position: {x: -7.4505804e-11, y: 0.00041095712, z: -2.0954757e-11}
+      rotation: {x: 0.019898351, y: 0.14392534, z: -0.1547994, w: 0.97720355}
+      scale: {x: 0.99997246, y: 0.99998665, z: 0.9999865}
+    - name: SEC_ClothPanel_05_03
+      parentName: SEC_ClothPanel_05_02
+      position: {x: 2.2351741e-10, y: 0.0004110724, z: 3.7252902e-11}
+      rotation: {x: 0.04294916, y: -0.12107073, z: 0.12303005, w: 0.9840533}
+      scale: {x: 0.9999694, y: 0.99998266, z: 0.9999863}
+    - name: SEC_ClothPanel_05_04
+      parentName: SEC_ClothPanel_05_03
+      position: {x: -2.2351741e-10, y: 0.00041172182, z: 3.7252902e-11}
+      rotation: {x: 0.00911516, y: -0.030093607, z: 0.03639767, w: 0.9988426}
+      scale: {x: 0.9999522, y: 0.99997413, z: 0.999978}
+    - name: SEC_ClothPanel_05_05
+      parentName: SEC_ClothPanel_05_04
+      position: {x: -7.4505804e-11, y: 0.0004121497, z: -3.7252902e-11}
+      rotation: {x: 0.013058645, y: -0.080340974, z: 0.08434064, w: 0.993107}
+      scale: {x: 0.9999521, y: 0.9999739, z: 0.999978}
+    - name: SEC_ClothPanel_06_01
+      parentName: mixamorig:Hips
+      position: {x: -0.00037611008, y: -0.0004193609, z: -0.0009366857}
+      rotation: {x: 0.7327421, y: -0.53850776, z: 0.41551983, w: 0.02102041}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000002}
+    - name: SEC_ClothPanel_06_02
+      parentName: SEC_ClothPanel_06_01
+      position: {x: 4.842877e-10, y: 0.00046525995, z: 4.4703483e-10}
+      rotation: {x: 0.017823124, y: -0.09397986, z: 0.18351834, w: 0.97835124}
+      scale: {x: 0.9999994, y: 1, z: 0.999999}
+    - name: SEC_ClothPanel_06_03
+      parentName: SEC_ClothPanel_06_02
+      position: {x: -3.72529e-10, y: 0.00046438607, z: 9.313225e-11}
+      rotation: {x: -0.061708055, y: 0.06053815, z: -0.03804546, w: 0.99552995}
+      scale: {x: 0.9999998, y: 0.99999934, z: 0.9999994}
+    - name: SEC_ClothPanel_06_04
+      parentName: SEC_ClothPanel_06_03
+      position: {x: 7.4505804e-11, y: 0.00046198815, z: 3.4458936e-10}
+      rotation: {x: 0.12634939, y: 0.054082327, z: -0.13528812, w: 0.9812279}
+      scale: {x: 0.99999934, y: 1.0000004, z: 1.0000001}
+    - name: SEC_ClothPanel_06_05
+      parentName: SEC_ClothPanel_06_04
+      position: {x: -2.9802322e-10, y: 0.00046298563, z: 3.7252902e-11}
+      rotation: {x: -0.08412634, y: 0.18603462, z: -0.21464051, w: 0.95511436}
+      scale: {x: 0.9999998, y: 0.9999995, z: 0.9999998}
+    - name: SEC_ClothPanel_06_06
+      parentName: SEC_ClothPanel_06_05
+      position: {x: -1.4901161e-10, y: 0.00046526024, z: -1.4901161e-10}
+      rotation: {x: 0.05256656, y: -0.04389086, z: 0.011174165, w: 0.9975899}
+      scale: {x: 0.9999985, y: 0.99999905, z: 0.9999994}
+    - name: SEC_ClothPanel_06_07
+      parentName: SEC_ClothPanel_06_06
+      position: {x: 6.705522e-10, y: 0.0004632863, z: -5.5879353e-11}
+      rotation: {x: 0.036764435, y: -0.05438893, z: 0.030407522, w: 0.9973794}
+      scale: {x: 0.99999994, y: 1, z: 1.0000004}
+    - name: SEC_ClothPanel_07_01
+      parentName: mixamorig:Hips
+      position: {x: -0.00068165717, y: 0.00015720635, z: -0.00007881997}
+      rotation: {x: 0.71025604, y: -0.14396016, z: 0.68091756, w: 0.105655715}
+      scale: {x: 0.99999374, y: 0.99999774, z: 0.9999957}
+    - name: SEC_ClothPanel_07_02
+      parentName: SEC_ClothPanel_07_01
+      position: {x: -5.5879353e-11, y: 0.00048382787, z: -2.6077032e-10}
+      rotation: {x: 0.05902089, y: 0.018683612, z: -0.016565403, w: 0.9979444}
+      scale: {x: 0.99998444, y: 0.9999943, z: 0.99998957}
+    - name: SEC_ClothPanel_07_03
+      parentName: SEC_ClothPanel_07_02
+      position: {x: 6.984919e-11, y: 0.00048300347, z: -3.5390257e-10}
+      rotation: {x: 0.029011855, y: -0.003935255, z: 0.0019279219, w: 0.9995695}
+      scale: {x: 0.99995106, y: 0.99998295, z: 0.9999694}
+    - name: SEC_ClothPanel_07_04
+      parentName: SEC_ClothPanel_07_03
+      position: {x: -6.170012e-11, y: 0.0004837907, z: -2.2351741e-10}
+      rotation: {x: -0.012520506, y: 0.008908562, z: -0.006745512, w: 0.9998592}
+      scale: {x: 0.99995655, y: 0.99998534, z: 0.99997157}
+    - name: SEC_ClothPanel_07_05
+      parentName: SEC_ClothPanel_07_04
+      position: {x: 4.6566126e-11, y: 0.0004830325, z: -3.7252902e-11}
+      rotation: {x: 0.03696603, y: 0.02612168, z: -0.019864403, w: 0.99877757}
+      scale: {x: 0.999971, y: 0.99998903, z: 0.99998206}
+    - name: SEC_ClothPanel_07_06
+      parentName: SEC_ClothPanel_07_05
+      position: {x: -5.5879353e-11, y: 0.00047386505, z: 3.1664968e-10}
+      rotation: {x: 0.16137008, y: 0.0005049288, z: 0.0064363745, w: 0.98687285}
+      scale: {x: 0.9999892, y: 0.99999386, z: 0.9999949}
+    - name: SEC_ClothPanel_08_01
+      parentName: mixamorig:Hips
+      position: {x: -0.0006360857, y: -0.00007600121, z: 0.000917629}
+      rotation: {x: 0.5728015, y: -0.026553508, z: 0.79352564, w: 0.20374116}
+      scale: {x: 0.9999929, y: 0.9999967, z: 0.9999967}
+    - name: SEC_ClothPanel_08_02
+      parentName: SEC_ClothPanel_08_01
+      position: {x: -9.313225e-11, y: 0.00045603016, z: 1.11758706e-10}
+      rotation: {x: 0.07884625, y: -0.18562102, z: 0.17534985, w: 0.9636289}
+      scale: {x: 0.999959, y: 0.99998206, z: 0.99997693}
+    - name: SEC_ClothPanel_08_03
+      parentName: SEC_ClothPanel_08_02
+      position: {x: -0, y: 0.00044135604, z: -7.4505804e-11}
+      rotation: {x: -0.053214, y: 0.12941141, z: -0.11883588, w: 0.9830051}
+      scale: {x: 0.9999665, y: 0.999987, z: 0.99997914}
+    - name: SEC_ClothPanel_08_04
+      parentName: SEC_ClothPanel_08_03
+      position: {x: 7.4505804e-11, y: 0.0004483665, z: 7.4505804e-11}
+      rotation: {x: -0.029227491, y: 0.00027662358, z: -0.003967008, w: 0.9995649}
+      scale: {x: 0.99995935, y: 0.999986, z: 0.9999737}
+    - name: SEC_ClothPanel_08_05
+      parentName: SEC_ClothPanel_08_04
+      position: {x: -3.7252902e-11, y: 0.00045549727, z: -2.6077032e-10}
+      rotation: {x: 0.04193748, y: 0.043240756, z: -0.025374468, w: 0.9978615}
+      scale: {x: 0.99997604, y: 0.99999106, z: 0.9999862}
+    - name: SEC_ClothPanel_08_06
+      parentName: SEC_ClothPanel_08_05
+      position: {x: 1.862645e-10, y: 0.00045501525, z: 1.4901161e-10}
+      rotation: {x: -0.008701879, y: -0.084566824, z: 0.07110212, w: 0.9938397}
+      scale: {x: 0.9999879, y: 0.99999636, z: 0.9999926}
+    - name: SEC_ClothPanel_09_01
+      parentName: mixamorig:Hips
+      position: {x: 0.00009252064, y: -0.0006403444, z: 0.0011956514}
+      rotation: {x: 0.5059537, y: 0.17717695, z: 0.8362788, w: 0.11513873}
+      scale: {x: 1.0000002, y: 0.9999999, z: 0.99999744}
+    - name: SEC_ClothPanel_09_02
+      parentName: SEC_ClothPanel_09_01
+      position: {x: 1.5366822e-10, y: 0.00031543645, z: 2.3283063e-11}
+      rotation: {x: 0.13359746, y: 0.016817098, z: -0.1462539, w: 0.9800402}
+      scale: {x: 1.0000004, y: 1.000001, z: 1.0000001}
+    - name: SEC_ClothPanel_09_03
+      parentName: SEC_ClothPanel_09_02
+      position: {x: 6.4610504e-11, y: 0.00030735496, z: -5.5879353e-11}
+      rotation: {x: -0.16044797, y: 0.02994938, z: -0.16951105, w: 0.97191846}
+      scale: {x: 0.9999997, y: 1.0000006, z: 1.0000005}
+    - name: SEC_ClothPanel_09_04
+      parentName: SEC_ClothPanel_09_03
+      position: {x: 4.0046869e-10, y: 0.00031524524, z: 2.7939677e-11}
+      rotation: {x: -0.058309995, y: -0.064443804, z: -0.084133744, w: 0.9926573}
+      scale: {x: 1.0000001, y: 1.0000004, z: 1.0000002}
+    - name: CTRL_Hand_IK.L
+      parentName: CTRL_Root
+      position: {x: -0.0027943174, y: 0.0065498557, z: 0.0012280947}
+      rotation: {x: -0.5648793, y: 0.36821634, z: 0.7010609, w: 0.23203833}
+      scale: {x: 1, y: 0.9999998, z: 0.99999994}
+    - name: CTRL_Elbow_Pole.L
+      parentName: CTRL_Root
+      position: {x: -0.0017985197, y: 0.006608812, z: -0.0015828895}
+      rotation: {x: 1.7763568e-15, y: -1.323489e-23, z: -2.220446e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CTRL_Hand_IK.R
+      parentName: CTRL_Root
+      position: {x: 0.0030230428, y: 0.0067653577, z: 0.00026087702}
+      rotation: {x: -0.43756786, y: -0.082498565, z: 0.7852726, w: -0.4302038}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: CTRL_Elbow_Pole.R
+      parentName: CTRL_Root
+      position: {x: 0.0017451184, y: 0.006574779, z: -0.0015634468}
+      rotation: {x: 1.7763568e-15, y: -1.323489e-23, z: -2.220446e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CTRL_Foot_IK.L
+      parentName: CTRL_Root
+      position: {x: -0.0013860421, y: 0.0007613461, z: 0.000097608274}
+      rotation: {x: -0.320134, y: 0.46079162, z: 0.8265034, w: -0.045579243}
+      scale: {x: 0.99999994, y: 0.9999995, z: 0.9999997}
+    - name: CTRL_Knee_Pole.L
+      parentName: CTRL_Root
+      position: {x: -0.0014588429, y: 0.0030396958, z: 0.0026929635}
+      rotation: {x: 1.7763568e-15, y: -1.323489e-23, z: -2.220446e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CTRL_Foot_IK.R
+      parentName: CTRL_Root
+      position: {x: 0.0009956083, y: 0.0007223011, z: 0.00009760111}
+      rotation: {x: -0.1922628, y: 0.41302913, z: 0.8545724, w: -0.24929494}
+      scale: {x: 1, y: 1.0000002, z: 1.0000002}
+    - name: CTRL_Knee_Pole.R
+      parentName: CTRL_Root
+      position: {x: 0.00025497595, y: 0.0029342074, z: 0.0026810335}
+      rotation: {x: 1.7763568e-15, y: -1.323489e-23, z: -2.220446e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

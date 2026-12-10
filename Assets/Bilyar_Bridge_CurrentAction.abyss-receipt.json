@@ -1,0 +1,12 @@
+{
+    "exportId": "ee43d7f422d94374a7b90363bd9e88a9",
+    "asset": "Assets/Bilyar_Bridge_CurrentAction.fbx",
+    "message": "Unity 클립 임포트 완료",
+    "success": true,
+    "humanoid": true,
+    "avatarValid": true,
+    "clips": [
+        "Bilyar_Bridge_CurrentAction"
+    ],
+    "transformCurves": 1720
+}

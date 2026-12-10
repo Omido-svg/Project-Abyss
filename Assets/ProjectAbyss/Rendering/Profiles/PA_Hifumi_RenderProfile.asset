@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30521e0f1e8e11a4fa3091e73306908c, type: 3}
+  m_Name: PA_Hifumi_RenderProfile
+  m_EditorClassIdentifier: 
+  CharacterName: Hifumi
+  HeadBoneNameHint: Head
+  HeadLocalForward: {x: -0.9811517, y: 0.16351774, z: -0.10297232}
+  HeadLocalRight: {x: -0.11684362, y: -0.07758782, z: 0.990115}
+  HeadLocalUp: {x: 0.15391195, y: 0.9834847, z: 0.09523146}
+  BangsAzimuthSign: 1
+  FaceBendStrength: 0.88
+  BangsShadowStrength: 0.48
+  BangsShadowTint: {r: 0.82, g: 0.72, b: 0.74, a: 1}
+  EyeOverlayOpacity: 0.4
+  EyeMinDepthGap: 0.002
+  EyeMaxDepthGap: 0.25
+  HairSpecMode: 1
+  HairSpecStrength: 0.34
+  OutlineBaseWidth: 0.0016
+  OutlineDarkness: 0.35
+  LightingProfile: {fileID: 11400000, guid: 8e56243a7c6293e4a853bc776d05212a, type: 2}
+  RegionProfile: {fileID: 11400000, guid: fcd86275488cd7e47afe421b88c360d6, type: 2}
