@@ -16,6 +16,7 @@ namespace ProjectAbyss.Rendering.Editor
         private bool foldFace     = true;
         private bool foldHair     = true;
         private bool foldOutline  = true;
+        private bool foldEnvStyle = true;
         private bool foldRuntime  = false;
         private bool foldDebug    = false;
 
@@ -40,12 +41,41 @@ namespace ProjectAbyss.Rendering.Editor
             {
                 DrawIfFound(materialEditor, props, "_BaseMap", "Base Map (UV0)");
                 DrawIfFound(materialEditor, props, "_BaseColor", "Base Color");
+                DrawIfFound(materialEditor, props, "_Cull", "Cull Mode");
                 DrawIfFound(materialEditor, props, "_AlphaClip", "Alpha Clip");
                 DrawIfFound(materialEditor, props, "_Cutoff", "Alpha Cutoff");
+                DrawIfFound(materialEditor, props, "_PA_SkipShadowCaster", "Skip Shadow Caster (Skylight Glass)");
                 DrawIfFound(materialEditor, props, "_UseNormalMap", "Use Normal Map");
                 DrawIfFound(materialEditor, props, "_BumpMap", "Normal Map");
                 DrawIfFound(materialEditor, props, "_BumpScale", "Normal Scale");
-                DrawIfFound(materialEditor, props, "_EmissionColor", "Emission");
+                if (role == (int)PA_MaterialRole.Environment)
+                {
+                    DrawIfFound(materialEditor, props, "_Metallic", "Metallic");
+                    DrawIfFound(materialEditor, props, "_Smoothness", "Smoothness");
+                    DrawIfFound(materialEditor, props, "_UseRoughnessMap", "Use Roughness Map");
+                    DrawIfFound(materialEditor, props, "_RoughnessMap", "Roughness Map (Linear)");
+                    DrawIfFound(materialEditor, props, "_RoughnessRemapMin", "Roughness Remap Min");
+                    DrawIfFound(materialEditor, props, "_RoughnessRemapMax", "Roughness Remap Max");
+                    DrawIfFound(materialEditor, props, "_UseOcclusionMap", "Use Occlusion Map");
+                    DrawIfFound(materialEditor, props, "_OcclusionMap", "Occlusion Map");
+                    DrawIfFound(materialEditor, props, "_OcclusionStrength", "Occlusion Strength");
+                    DrawIfFound(materialEditor, props, "_UseEmissionMap", "Use Emission Map");
+                    DrawIfFound(materialEditor, props, "_EmissionMap", "Emission Map");
+                    DrawIfFound(materialEditor, props, "_EmissionColor", "Emission Color");
+                    DrawIfFound(materialEditor, props, "_EmissionStrength", "Emission Strength");
+                    DrawIfFound(materialEditor, props, "_PA_UnlitBlend", "Unlit Backdrop Blend");
+                    DrawIfFound(materialEditor, props, "_BaseUVSet", "Base UV Set");
+                    DrawIfFound(materialEditor, props, "_BumpUVSet", "Normal UV Set");
+                    DrawIfFound(materialEditor, props, "_RoughnessUVSet", "Roughness UV Set");
+                    DrawIfFound(materialEditor, props, "_EmissionUVSet", "Emission UV Set");
+                    DrawIfFound(materialEditor, props, "_UseDetailMap", "Use Detail Albedo");
+                    DrawIfFound(materialEditor, props, "_DetailAlbedoMap", "Detail Albedo Map");
+                    DrawIfFound(materialEditor, props, "_DetailStrength", "Detail Strength");
+                }
+                else
+                {
+                    DrawIfFound(materialEditor, props, "_EmissionColor", "Emission");
+                }
 
                 EditorGUILayout.Space(4);
                 if (role == (int)PA_MaterialRole.Face)
@@ -184,6 +214,43 @@ namespace ProjectAbyss.Rendering.Editor
                 DrawIfFound(materialEditor, props, "_PA_OutlineZOffset", "Depth Pullback");
             }
             EditorGUILayout.EndFoldoutHeaderGroup();
+
+            // 7b. Environment Stylized Variation, Rim, Wind & Water
+            if (role == (int)PA_MaterialRole.Environment && FindProperty("_PA_EnableWorldNoise", props, false) != null)
+            {
+                foldEnvStyle = EditorGUILayout.BeginFoldoutHeaderGroup(foldEnvStyle, "7b. Environment Stylized Variation, Rim & Water");
+                if (foldEnvStyle)
+                {
+                    DrawIfFound(materialEditor, props, "_PA_VertexColorMode", "Vertex Color Mode");
+                    DrawIfFound(materialEditor, props, "_PA_VertexColorStrength", "Vertex Color Strength");
+                    EditorGUILayout.Space(4);
+                    DrawIfFound(materialEditor, props, "_PA_EnableWorldNoise", "Enable World Noise Variation");
+                    DrawIfFound(materialEditor, props, "_PA_NoiseScale", "World Noise Scale (XYZ)");
+                    DrawIfFound(materialEditor, props, "_PA_NoiseStrength", "World Noise Strength");
+                    DrawIfFound(materialEditor, props, "_PA_NoiseColorA", "World Noise Dark Tint");
+                    DrawIfFound(materialEditor, props, "_PA_NoiseColorB", "World Noise Light Tint");
+                    EditorGUILayout.Space(4);
+                    DrawIfFound(materialEditor, props, "_PA_EnableHeightHaze", "Enable Height Haze");
+                    DrawIfFound(materialEditor, props, "_PA_HeightHazeMinY", "Height Haze Min Y");
+                    DrawIfFound(materialEditor, props, "_PA_HeightHazeMaxY", "Height Haze Max Y");
+                    DrawIfFound(materialEditor, props, "_PA_HeightHazeStrength", "Height Haze Strength");
+                    DrawIfFound(materialEditor, props, "_PA_HeightHazeColor", "Height Haze Color");
+                    EditorGUILayout.Space(4);
+                    DrawIfFound(materialEditor, props, "_PA_RimStrength", "Fresnel Rim Strength");
+                    DrawIfFound(materialEditor, props, "_PA_RimPower", "Fresnel Rim Power");
+                    DrawIfFound(materialEditor, props, "_PA_RimColor", "Fresnel Rim Color");
+                    DrawIfFound(materialEditor, props, "_PA_EnvReflectStrength", "Env Reflection Strength");
+                    EditorGUILayout.Space(4);
+                    DrawIfFound(materialEditor, props, "_PA_EnableWind", "Enable Vegetation Wind Sway");
+                    DrawIfFound(materialEditor, props, "_PA_WindSpeed", "Wind Speed");
+                    DrawIfFound(materialEditor, props, "_PA_WindAmplitude", "Wind Amplitude (m)");
+                    DrawIfFound(materialEditor, props, "_PA_WindFrequency", "Wind Spatial Frequency");
+                    DrawIfFound(materialEditor, props, "_PA_EnableWaterFlow", "Enable Water Dual-Scroll Normals");
+                    DrawIfFound(materialEditor, props, "_PA_WaterFlowSpeed", "Water Flow Speed (XY, ZW)");
+                    DrawIfFound(materialEditor, props, "_PA_WaterFresnelColor", "Water Sky Fresnel Color");
+                }
+                EditorGUILayout.EndFoldoutHeaderGroup();
+            }
 
             // 8. Character Light (#03) & Env Shadow (#04)
             if (role != (int)PA_MaterialRole.Environment)
