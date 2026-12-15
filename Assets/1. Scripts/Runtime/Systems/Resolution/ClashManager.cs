@@ -1721,7 +1721,8 @@ public partial class ClashManager
             action.Skill == null ||
             action.CurrentRollType !=
                 CombatRollType.Attack ||
-            action.Skill.AttackWeight <= 1)
+            (action.Skill.AttackWeight <= 1 &&
+             YujinJeokseolAim.ResolveSecondary(action) == null))
         {
             return results;
         }
@@ -1757,8 +1758,11 @@ public partial class ClashManager
                         action,
                         target,
                         rawPower,
-                        action.Skill
-                            .SecondaryTargetDamageMultiplier,
+                        target.TargetPart != null &&
+                        target.TargetPart == YujinJeokseolAim.ResolveSecondary(action)
+                            ? YujinJeokseolAim.SecondaryDamageRate
+                            : action.Skill
+                                .SecondaryTargetDamageMultiplier,
                         applyMomentum);
 
             if (context == null)

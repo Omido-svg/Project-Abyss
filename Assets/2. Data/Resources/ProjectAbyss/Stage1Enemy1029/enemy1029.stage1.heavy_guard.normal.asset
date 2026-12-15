@@ -48,13 +48,10 @@ MonoBehaviour:
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
-  Description: "11-23 \uC784\uC2DC \uCE74\uB4DC \u2014 \uADDC\uCE59\uC11C 12.3\uC774
-    \uAD74\uB9BC \uC218\uB97C \uC801\uC9C0 \uC54A\uC740 \uCE78((\uBBF8\uC815)). \uC784\uC2DC
-    3\uAD74\uB9BC \xB7 \uD45C\uC900 \uACE1\uC120 + \uC5ED\uD560 \uBCF4\uC815, \uBD80\uAC00\uD6A8\uACFC
-    \uC5C6\uC74C."
+  Description: "11-24 \uaddc\uce59\uc11c 12.3 \ud655\uc815 \u2014 \ud0f1\ucee4 \uc804 \ud589\ub3d9 2\uad74\ub9bc \u00b7 \uc704\ub825 = \ud45c\uc900 \uace1\uc120 \u2212 1(\ud0f1\ucee4)."
   Keywords: []
   Rolls: []
-  ExchangeRollCount: 3
+  ExchangeRollCount: 2
   RollReusePolicy: 0
   MultiRollPenalty:
     Enabled: 0

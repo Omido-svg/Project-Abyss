@@ -60,7 +60,7 @@ public static class BattleSkillDescriptionFormatter
         ["yujin.preparation.read"] = "이번 턴 코인이 앞면으로 나올 확률을 높이는 도사림입니다(포착 계열).",
         ["yujin.preparation.advance_pay"] = "이번 턴 코인의 뒷면 판정값을 높이는 도사림입니다(양형 계열).",
         ["yujin.prestige.prep_work"] = "표식을 먼저 부여해 이후 공격을 준비합니다. 현재 무기의 표식 규칙이 적용됩니다.",
-        ["yujin.prestige.certain_execution"] = "확정 앞면 효과를 활용해 공격을 이어갑니다. 처치·부위 파괴·표식 발화에 따라 연장될 수 있습니다.",
+        ["yujin.prestige.certain_execution"] = "발동할 때 1~4곳을 순서대로 조준합니다. 확정 크리 한 방을 첫 순번에 치고, 처치·부위 파괴·표식 발화가 일어나면 다음 순번을 칩니다.",
         ["yujin.prestige.flexible_response"] = "이번 턴 코인의 뒷면을 다시 굴리는 효과입니다. 같은 코인의 재굴림은 한 번만 적용됩니다.",
         
 ["yujin.duel.all_targets"] = "사용 시 모든 적에게 지정 2를 3턴 부여합니다.",

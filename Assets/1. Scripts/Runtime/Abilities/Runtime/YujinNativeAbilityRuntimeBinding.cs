@@ -145,8 +145,18 @@ namespace ProjectAbyss.Abilities
         }
         private static bool Defer(SkillEffectContext c,Character to,
             BodyPart part,StatusEffectId id,int amount,int duration=1)=>
-            amount>0&&ApplyStatus(c,to,part,
-                new DeferredStatusEffect(id,amount,Mathf.Max(1,duration)));
+            amount>0&&ApplyAimed(c,to,part,
+                ()=>new DeferredStatusEffect(id,amount,Mathf.Max(1,duration)));
+
+        /// <summary>첫 번째 조준에 거는 상태 — 적설 두 번째 조준이 있으면 거기에도 똑같이(18.2).</summary>
+        private static bool ApplyAimed(SkillEffectContext c,Character to,
+            BodyPart part,Func<StatusEffect> make)
+        {
+            bool applied=ApplyStatus(c,to,part,make());
+            var second=YujinJeokseolAim.MirrorTarget(c.Action,to,part);
+            if(second!=null)applied|=ApplyStatus(c,second.Owner,second,make());
+            return applied;
+        }
 
         private static bool Apply(YujinNativeEntry op,
             SkillEffectContext c)
@@ -209,7 +219,7 @@ namespace ProjectAbyss.Abilities
                         added|=Defer(c,enemy,null,kind,Mathf.Max(1,amount));
                     return added;
                 case YujinNativeOperation.ApplyDesignation:
-                    return ApplyStatus(c,target,part,new YujinDesignationStatus(
+                    return ApplyAimed(c,target,part,()=>new YujinDesignationStatus(
                         Math.Max(1,amount),Math.Max(1,op.Duration)));
                 case YujinNativeOperation.GainSense:
                     if(amount<=0)return false;
@@ -290,8 +300,20 @@ namespace ProjectAbyss.Abilities
                     int bundle=Math.Max(1,y.CurrentWeaponProfile.CoinCount);
                     int groups=y.Sense/bundle;
                     if(groups<=0||!y.TrySpendSense(groups*bundle))return false;
-                    c.Action.RulebreakerFlatPowerBonus+=groups*2;
-                    return true;
+                    // 12-16 천부 무기별 효과(18.4) — 백우 묶음당 위력 / 적설 사슬 / 낙일 사형 선고
+                    int giftLevel=c.Action?.Skill?.Definition!=null
+                        ?c.BattleContext?.SkillUpgrades?.GetLevel(c.Action.Skill.Definition)??0:0;
+                    switch(y.CurrentWeapon)
+                    {
+                        case YujinWeaponType.Baeku:
+                            c.Action.RulebreakerFlatPowerBonus+=YujinCheonbu.BaekuPower(groups,giftLevel);
+                            return true;
+                        case YujinWeaponType.Jeokseol:
+                            return y.BindCheonbuChain(c.Action,YujinCheonbu.ChainRate(groups,giftLevel));
+                        default:
+                            return y.ApplyDeathSentence(c.Action?.TargetPart,
+                                YujinCheonbu.SentenceThreshold(groups,giftLevel));
+                    }
                 // ── 11-20 천명 9장 규칙서 반영(18.3 · 18.4 · 18.5) ──
                 case YujinNativeOperation.WantedPerRollRider:
                     return ApplyWanted(op,c,y);

@@ -9,8 +9,8 @@ using UnityEngine.UI;
 /// 선택지가 있는 위세(히후미 속임수 — 시고로 / 대실패)는 BattlePlanningChoiceOverlay로 고른다.
 ///
 /// 임시 UI — 모양 · 위치 · 연출은 코더 작업으로 대체한다.
-/// 조준이 필요한 위세(빌야르 룬 새기기 등)의 대상 선택 UI는 아직 없다 —
-/// 지금은 살아 있는 첫 적의 첫 생존 부위를 대상으로 넘긴다.
+/// 조준이 필요한 위세(9.2 · 12-16 S4)는 버튼을 누르면 조준 상태가 된다 — 적 부위를 클릭해 고르고,
+/// 규격 상한에 닿으면 바로 발동 · 그 전엔 버튼을 다시 눌러 발동 · 우클릭 = 취소(PrestigeAimPolicy).
 /// </summary>
 public sealed class BattlePrestigeButtonUI : MonoBehaviour
 {
@@ -62,7 +62,10 @@ public sealed class BattlePrestigeButtonUI : MonoBehaviour
             skill.CanUseByResource(player) &&
             !(skill.PrestigeUsePolicy == PrestigeUsePolicy.OncePerTurn && skill.UseCountThisTurn > 0);
 
-        button.interactable = usable && (overlay == null || !overlay.IsOpen);
+        bool aiming = ui.IsPrestigeAiming;
+        button.interactable = aiming
+            ? ui.CanConfirmPrestigeAim
+            : usable && (overlay == null || !overlay.IsOpen);
         buttonImage.color = usable
             ? new Color(0.62f, 0.40f, 0.08f, 0.95f)
             : new Color(0.18f, 0.18f, 0.20f, 0.85f);
@@ -72,7 +75,14 @@ public sealed class BattlePrestigeButtonUI : MonoBehaviour
             ? "위세 없음"
             : $"위세 · {skill.SkillName}\n게이지 {gauge}" + (usable ? " · 발동 가능" : string.Empty);
 
-        if (Time.unscaledTime < messageUntil && !string.IsNullOrEmpty(lastMessage))
+        if (aiming)
+        {
+            PrestigeAimSpec spec = ui.CurrentPrestigeAimSpec;
+            int n = ui.PrestigeAimPoints.Count;
+            text = $"조준 {n}/{spec.Max} — 적 부위 클릭\n" +
+                   (ui.CanConfirmPrestigeAim ? "여기 눌러 발동 · 우클릭 취소" : "우클릭 취소");
+        }
+        else if (Time.unscaledTime < messageUntil && !string.IsNullOrEmpty(lastMessage))
             text = lastMessage;
 
         label.text = text;
@@ -86,6 +96,14 @@ public sealed class BattlePrestigeButtonUI : MonoBehaviour
 
     private void OnClick()
     {
+        // 조준 중 다시 누르면 고른 곳까지로 발동
+        if (ui.IsPrestigeAiming)
+        {
+            if (ui.CanConfirmPrestigeAim)
+                ui.ConfirmPrestigeAim();
+            return;
+        }
+
         Skill skill = FirstPrestige();
         Character player = battle?.BattleContext?.Player;
         if (skill == null || player == null)
@@ -117,6 +135,15 @@ public sealed class BattlePrestigeButtonUI : MonoBehaviour
 
     private void Execute(Skill skill, string choiceId)
     {
+        Character player = battle?.BattleContext?.Player;
+        PrestigeAimSpec spec = PrestigeAimPolicy.Get(player, skill);
+        if (spec.RequiresAim)
+        {
+            ui.BeginPrestigeAim(skill, choiceId, spec, result => Report(skill, choiceId, result));
+            return;
+        }
+
+        // 조준 없는 위세 — 대상은 효과에 쓰이지 않는다(기존 호출 형태 유지)
         Character enemy = null;
         BodyPart part = null;
         if (battle?.BattleContext?.Enemies != null)
@@ -141,9 +168,11 @@ public sealed class BattlePrestigeButtonUI : MonoBehaviour
             }
         }
 
-        PrestigePlanningExecutionResult result =
-            ui.TryExecutePrestigePlanning(skill, enemy, part, choiceId);
+        Report(skill, choiceId, ui.TryExecutePrestigePlanning(skill, enemy, part, choiceId));
+    }
 
+    private void Report(Skill skill, string choiceId, PrestigePlanningExecutionResult result)
+    {
         if (result != null && result.Success)
         {
             ShowMessage($"{skill.SkillName} 발동" + (string.IsNullOrEmpty(choiceId) ? string.Empty : " · " + ChoiceLabel(choiceId)));

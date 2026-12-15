@@ -58,7 +58,8 @@ public partial class BattleUIManager : MonoBehaviour
         Skill skill,
         Character target = null,
         BodyPart targetPart = null,
-        string planningChoiceId = null)
+        string planningChoiceId = null,
+        IReadOnlyList<TargetPoint> aimPoints = null)
     {
         Character owner = battleManager?.BattleContext?.Player;
         BattleActionPlanCommandService commands = PlanCommands;
@@ -71,7 +72,113 @@ public partial class BattleUIManager : MonoBehaviour
             };
         }
         return commands.TryExecutePrestige(
-            owner, skill, target, targetPart, planningChoiceId);
+            owner, skill, target, targetPart, planningChoiceId, aimPoints);
+    }
+
+    //---------------------------------------
+    // 위세 조준(규칙서 9.2 · 18.6 — 12-16 S4)
+    // 위세 버튼 → 적 부위 클릭으로 조준. 규격 상한에 닿으면 바로 발동,
+    // 그 전엔 위세 버튼을 다시 눌러 발동. 우클릭 = 조준 취소.
+    //---------------------------------------
+
+    private Skill prestigeAimSkill;
+    private string prestigeAimChoiceId;
+    private PrestigeAimSpec prestigeAimSpec;
+    private readonly List<TargetPoint> prestigeAimPoints = new();
+    private System.Action<PrestigePlanningExecutionResult> prestigeAimDone;
+
+    public bool IsPrestigeAiming => prestigeAimSkill != null;
+    public IReadOnlyList<TargetPoint> PrestigeAimPoints => prestigeAimPoints;
+    public PrestigeAimSpec CurrentPrestigeAimSpec => prestigeAimSpec;
+    public bool CanConfirmPrestigeAim =>
+        IsPrestigeAiming && prestigeAimPoints.Count >= prestigeAimSpec.Min;
+
+    public void BeginPrestigeAim(
+        Skill skill,
+        string planningChoiceId,
+        PrestigeAimSpec spec,
+        System.Action<PrestigePlanningExecutionResult> done)
+    {
+        if (skill == null || !spec.RequiresAim)
+            return;
+
+        pendingSecondaryAimSlot = null;
+        if (skillSelectPanel != null)
+            skillSelectPanel.Hide();
+        ClearSelection();
+
+        prestigeAimSkill = skill;
+        prestigeAimChoiceId = planningChoiceId;
+        prestigeAimSpec = spec;
+        prestigeAimPoints.Clear();
+        prestigeAimDone = done;
+
+        BattleDebugLog.UIInput(
+            $"[Prestige Aim] {skill.SkillName} — 적 부위를 {spec.Min}~{spec.Max}곳 클릭(우클릭 = 취소)");
+        RefreshAllBodyPartButtons();
+    }
+
+    public void ConfirmPrestigeAim()
+    {
+        if (!CanConfirmPrestigeAim)
+            return;
+
+        Skill skill = prestigeAimSkill;
+        string choiceId = prestigeAimChoiceId;
+        var points = new List<TargetPoint>(prestigeAimPoints);
+        var done = prestigeAimDone;
+        EndPrestigeAim();
+
+        PrestigePlanningExecutionResult result =
+            TryExecutePrestigePlanning(skill, null, null, choiceId, points);
+        done?.Invoke(result);
+        RefreshAllBodyPartButtons();
+    }
+
+    public void CancelPrestigeAim()
+    {
+        if (!IsPrestigeAiming)
+            return;
+        BattleDebugLog.UIInput($"[Prestige Aim] {prestigeAimSkill.SkillName} 조준 취소");
+        EndPrestigeAim();
+        RefreshAllBodyPartButtons();
+    }
+
+    private void EndPrestigeAim()
+    {
+        prestigeAimSkill = null;
+        prestigeAimChoiceId = null;
+        prestigeAimSpec = PrestigeAimSpec.None;
+        prestigeAimPoints.Clear();
+        prestigeAimDone = null;
+    }
+
+    private void HandlePrestigeAimClick(Character owner, BodyPart part)
+    {
+        Character player = battleManager?.BattleContext?.Player;
+        var point = new TargetPoint(owner, part);
+
+        if (IsPlayer(owner) || !PrestigeAimPolicy.IsValidPoint(player, point))
+        {
+            BattleDebugLog.UIInput("[Prestige Aim] 조준할 수 없는 곳 — 적의 생존 부위를 고르세요.");
+            return;
+        }
+
+        if (prestigeAimSpec.Distinct &&
+            prestigeAimPoints.Exists(p => p.Character == owner && p.Part == part))
+        {
+            BattleDebugLog.UIInput("[Prestige Aim] 이미 고른 곳입니다.");
+            return;
+        }
+
+        prestigeAimPoints.Add(point);
+        BattleDebugLog.UIInput(
+            $"[Prestige Aim] {prestigeAimPoints.Count}번째 조준 → {point}");
+
+        if (prestigeAimPoints.Count >= prestigeAimSpec.Max)
+            ConfirmPrestigeAim();
+        else
+            RefreshAllBodyPartButtons();
     }
 
     // 기존 내부 코드의 이름을 유지하되 실제 state storage는 별도 객체가 소유한다.
@@ -413,6 +520,8 @@ public partial class BattleUIManager : MonoBehaviour
             skillSelectPanel.Hide();
 
         ClearSelection();
+        pendingSecondaryAimSlot = null;
+        EndPrestigeAim();
 
         ClearLines();
     }
@@ -427,6 +536,18 @@ public partial class BattleUIManager : MonoBehaviour
     {
         if (!IsManagerReady() ||
             owner == null)
+        {
+            return;
+        }
+
+        if (IsPrestigeAiming)
+        {
+            HandlePrestigeAimClick(owner, part);
+            return;
+        }
+
+        if (pendingSecondaryAimSlot != null &&
+            ResolveSecondaryAimClick(owner, part))
         {
             return;
         }
@@ -489,10 +610,17 @@ public partial class BattleUIManager : MonoBehaviour
             if (!CreateSlot(selectedSkill))
                 return;
 
+            ActionSlot createdForAim =
+                battleManager.ActionManager.FindSlot(
+                    selectedOwner,
+                    selectedOwnerPart,
+                    selectedActionIndex);
+
             if (skillSelectPanel != null)
                 skillSelectPanel.Hide();
 
             ClearSelection();
+            BeginSecondaryAim(createdForAim);
             RefreshAllBodyPartButtons();
             return;
         }
@@ -519,6 +647,20 @@ public partial class BattleUIManager : MonoBehaviour
 
         if (!IsManagerReady())
             return;
+
+        if (IsPrestigeAiming)
+        {
+            CancelPrestigeAim();
+            return;
+        }
+
+        if (pendingSecondaryAimSlot != null)
+        {
+            BattleDebugLog.UIInput("[Secondary Aim] 두 번째 조준 없이 끝냄(우클릭)");
+            pendingSecondaryAimSlot = null;
+            RefreshAllBodyPartButtons();
+            return;
+        }
 
         // 우클릭은 상세 보기로 사용하지 않는다.
         // 아군 부위에서는 해당 부위의 가장 최근/현재 행동 슬롯을 취소하고,
@@ -1060,6 +1202,7 @@ public partial class BattleUIManager : MonoBehaviour
             $"TargetSlot={targetSlot.ActionId} / Clash=ResolveLater");
 
         ClearSelection();
+        BeginSecondaryAim(created);
         RefreshAllBodyPartButtons();
         return true;
     }
@@ -1386,6 +1529,7 @@ public partial class BattleUIManager : MonoBehaviour
 
         PlanCommands?.ResetOwner(
             battleManager.BattleContext?.Player);
+        pendingSecondaryAimSlot = null;
 
         if (skillSelectPanel != null)
             skillSelectPanel.Hide();
@@ -1402,6 +1546,59 @@ public partial class BattleUIManager : MonoBehaviour
     //---------------------------------------
     // 우클릭 취소
     //---------------------------------------
+
+    //---------------------------------------
+    // 천명 적설 두 번째 조준(규칙서 18.2 · 12-16)
+    // 첫 조준으로 슬롯을 놓으면 이어서 적 부위를 한 번 더 클릭해 두 번째 조준을 건다.
+    // 우클릭 · 첫 조준과 같은 곳 · 아군 클릭 = 두 번째 조준 없이 끝.
+    //---------------------------------------
+
+    private ActionSlot pendingSecondaryAimSlot;
+
+    /// <summary>두 번째 조준을 기다리는 슬롯(없으면 null) — 표시용.</summary>
+    public ActionSlot PendingSecondaryAimSlot => pendingSecondaryAimSlot;
+
+    private void BeginSecondaryAim(ActionSlot created)
+    {
+        pendingSecondaryAimSlot =
+            YujinJeokseolAim.CanTakeSecondaryAim(created) ? created : null;
+
+        if (pendingSecondaryAimSlot != null)
+        {
+            BattleDebugLog.UIInput(
+                $"[Secondary Aim] {created.Skill?.SkillName} — 적설: 두 번째 조준할 적 부위를 클릭(우클릭 = 없이 끝)");
+        }
+    }
+
+    /// <summary>true = 이 클릭을 두 번째 조준으로 썼다. 아군 부위 클릭은 두 번째 조준 없이 끝내고 평소 입력으로 넘긴다.</summary>
+    private bool ResolveSecondaryAimClick(Character owner, BodyPart part)
+    {
+        ActionSlot slot = pendingSecondaryAimSlot;
+        pendingSecondaryAimSlot = null;
+
+        if (IsPlayer(owner))
+        {
+            BattleDebugLog.UIInput("[Secondary Aim] 두 번째 조준 없이 끝냄(아군 부위 클릭)");
+            return false;
+        }
+
+        if (part == null || part == slot.TargetPart)
+        {
+            BattleDebugLog.UIInput("[Secondary Aim] 두 번째 조준 없이 끝냄");
+            RefreshAllBodyPartButtons();
+            return true;
+        }
+
+        bool ok = PlanCommands != null &&
+                  PlanCommands.TrySetSecondaryTarget(slot, part, out _);
+
+        BattleDebugLog.UIInput(ok
+            ? $"[Secondary Aim] {slot.Skill?.SkillName} 두 번째 조준 → {GetCharacterName(owner)} {part.Type}"
+            : $"[Secondary Aim] 두 번째 조준으로 쓸 수 없는 곳 — {GetCharacterName(owner)} {part.Type}");
+
+        RefreshAllBodyPartButtons();
+        return true;
+    }
 
     public void CancelCurrentSelection()
     {

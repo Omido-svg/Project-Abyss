@@ -17,6 +17,9 @@ public class ActionSlot
     public BodyPart SecondaryTargetPart;
     public ActionSlot TargetSlot;
 
+    // 위세 조준(9.2 · 18.6) — 발동할 때 플레이어가 고른 곳들(순서 그대로). 일사천리 연쇄 순번 등.
+    public System.Collections.Generic.List<TargetPoint> PrestigeAimSequence;
+
     // 유진 결투 스킬처럼 캐릭터 고유 재굴림 자원을 자동 사용한다.
     public bool UseCharacterRerollResource;
 

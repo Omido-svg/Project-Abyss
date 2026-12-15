@@ -297,6 +297,11 @@ public class TargetArrowUI : MonoBehaviour
                 DrawCurrentVisualHighlights();
         }
 
+        usedHighlightCount =
+            DrawCheonbuSentenceHighlights(
+                player,
+                usedHighlightCount);
+
         HideUnusedHighlights(
             usedHighlightCount);
 
@@ -346,6 +351,11 @@ public class TargetArrowUI : MonoBehaviour
                 usedArrowCount,
                 hasCurrentVisual);
 
+        usedArrowCount =
+            DrawCheonbuChainArrow(
+                player,
+                usedArrowCount);
+
         if (hasCurrentVisual &&
             drawCurrentActionArrow)
         {
@@ -366,6 +376,20 @@ public class TargetArrowUI : MonoBehaviour
     {
         if (slots == null)
             return arrowIndex;
+
+        // 천명 적설 두 번째 조준(18.2) — 첫 조준 → 두 번째 조준 연한 화살표(합 슬롯 포함)
+        foreach (ActionSlot slot in slots)
+        {
+            if (slot?.Owner == player &&
+                slot.SecondaryTargetPart != null &&
+                !(hasCurrentVisual && IsCurrentVisualSlot(slot)))
+            {
+                arrowIndex =
+                    DrawSecondaryAimArrow(
+                        arrowIndex,
+                        slot);
+            }
+        }
 
         foreach (ActionSlot slot in slots)
         {
@@ -785,6 +809,90 @@ public class TargetArrowUI : MonoBehaviour
         return arrowIndex + 1;
     }
     
+    private int DrawSecondaryAimArrow(
+        int arrowIndex,
+        ActionSlot slot)
+    {
+        if (!YujinJeokseolAim.CanTakeSecondaryAim(slot) ||
+            slot.SecondaryTargetPart.IsBroken)
+        {
+            return arrowIndex;
+        }
+
+        BodyPartButton fromButton =
+            FindButton(
+                slot.TargetCharacter,
+                slot.TargetPart);
+
+        BodyPartButton toButton =
+            FindButton(
+                slot.SecondaryTargetPart.Owner,
+                slot.SecondaryTargetPart);
+
+        if (fromButton == null ||
+            toButton == null ||
+            fromButton == toButton)
+        {
+            return arrowIndex;
+        }
+
+        // 천부 슬롯 = 사슬 미리보기 색(18.4) · 그 밖 = 연한 두 번째 조준
+        bool cheonbuPreview =
+            slot.Skill?.Definition?.SkillId == YujinSkillIds.FinishIt;
+        Color color = cheonbuPreview ? CheonbuChainColor : playerArrowColor;
+        color.a *= 0.5f;
+
+        DrawArrow(
+            GetArrow(arrowIndex),
+            GetLocalCenter(fromButton.RectTransform),
+            GetLocalCenter(toButton.RectTransform),
+            color);
+
+        return arrowIndex + 1;
+    }
+
+    // 천부(18.4) 표시 — 걸린 사슬 · 사형 선고 부위
+    private static readonly Color CheonbuChainColor = new(0.55f, 0.85f, 1f, 0.95f);
+    private static readonly Color CheonbuSentenceColor = new(0.85f, 0.10f, 0.10f, 0.55f);
+
+    private int DrawCheonbuChainArrow(Character player, int arrowIndex)
+    {
+        YujinCheonbu cheonbu = player?.GetMechanic<YujinMechanic>()?.Cheonbu;
+        if (cheonbu == null || !cheonbu.HasChain)
+            return arrowIndex;
+
+        BodyPartButton a = FindButton(cheonbu.ChainA.Character, cheonbu.ChainA.Part);
+        BodyPartButton b = FindButton(cheonbu.ChainB.Character, cheonbu.ChainB.Part);
+        if (a == null || b == null || a == b)
+            return arrowIndex;
+
+        Vector2 from = GetLocalCenter(a.RectTransform);
+        Vector2 to = GetLocalCenter(b.RectTransform);
+        DrawArrow(GetArrow(arrowIndex), from, to, CheonbuChainColor);
+        DrawArrow(GetArrow(arrowIndex + 1), to, from, CheonbuChainColor);   // 양쪽으로 묶임
+        return arrowIndex + 2;
+    }
+
+    private int DrawCheonbuSentenceHighlights(Character player, int usedCount)
+    {
+        YujinCheonbu cheonbu = player?.GetMechanic<YujinMechanic>()?.Cheonbu;
+        if (cheonbu == null || cheonbu.Sentences.Count == 0)
+            return usedCount;
+
+        foreach (var pair in cheonbu.Sentences)
+        {
+            BodyPart part = pair.Key;
+            if (part == null || part.IsBroken)
+                continue;
+            BodyPartButton button = FindButton(part.Owner, part);
+            if (button == null)
+                continue;
+            DrawHighlight(GetHighlight(usedCount), button.RectTransform, CheonbuSentenceColor);
+            usedCount++;
+        }
+        return usedCount;
+    }
+
     private int DrawSelfTargetArrow(
         int arrowIndex,
         BodyPartButton button,

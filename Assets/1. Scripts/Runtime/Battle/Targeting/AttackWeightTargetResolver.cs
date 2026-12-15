@@ -57,6 +57,22 @@ public sealed class AttackWeightTargetResolver
                 action.TargetPart,
                 isPrimary: true));
 
+        // 천명 적설 두 곳 조준(18.2) — 플레이어가 고른 두 번째 조준을 그대로 쓴다(AttackWeight와 별개).
+        BodyPart jeokseolSecondary =
+            YujinJeokseolAim.ResolveSecondary(action);
+        if (jeokseolSecondary != null)
+        {
+            resolved.Add(
+                new AttackWeightTarget(
+                    resolved.Count,
+                    jeokseolSecondary.Owner,
+                    jeokseolSecondary,
+                    isPrimary: false));
+            action.SetAttackWeightTargets(
+                resolved);
+            return action.AttackWeightTargets;
+        }
+
         int requestedWeight =
             Mathf.Max(
                 1,

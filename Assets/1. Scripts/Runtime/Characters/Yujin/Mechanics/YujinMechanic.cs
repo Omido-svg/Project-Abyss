@@ -144,7 +144,8 @@ public sealed partial class YujinMechanic : CombatMechanic,
     private bool retrialActive;
 
     private int forcedFrontCharges;
-    private int jointLiabilityGranted;
+    // 일사천리 연쇄 판정 — 처치 · 파괴 · 발화가 일어날 때마다 1씩(타격 전후 비교)
+    private int chainTriggerCount;
     private bool weaponSwitchUsedThisTurn;
     private bool weaponChangedThisTurn;
     private int hwanhyeongAttackBonus;
@@ -252,6 +253,74 @@ public sealed partial class YujinMechanic : CombatMechanic,
             () => battleEvent.OnBattleEnded += OnBattleEnded,
             () => battleEvent.OnBattleEnded -= OnBattleEnded,
             "OnBattleEnded");
+
+        SubscribeToBattleEvent(
+            () => battleEvent.OnDamageResolved += OnCheonbuDamageResolved,
+            () => battleEvent.OnDamageResolved -= OnCheonbuDamageResolved,
+            "OnDamageResolved");
+    }
+
+    // ── 천부(18.4) 지속 효과 — 적설 사슬 · 낙일 사형 선고 ──
+    private readonly YujinCheonbu cheonbu = new();
+    public YujinCheonbu Cheonbu => cheonbu;
+
+    /// <summary>천부 · 적설 — 이 스킬의 첫 번째 · 두 번째 조준을 사슬로 묶는다(두 번째 조준이 없으면 안 걸림).</summary>
+    public bool BindCheonbuChain(BattleAction action, float rate)
+    {
+        BodyPart second = YujinJeokseolAim.ResolveSecondary(action);
+        if (action?.Target == null || second == null)
+            return false;
+        cheonbu.SetChain(
+            new TargetPoint(action.Target, action.TargetPart),
+            new TargetPoint(second.Owner, second),
+            rate);
+        return cheonbu.HasChain;
+    }
+
+    /// <summary>천부 · 낙일 — 조준 부위에 사형 선고.</summary>
+    public bool ApplyDeathSentence(BodyPart part, float threshold) =>
+        cheonbu.SetSentence(part, threshold);
+
+    private void OnCheonbuDamageResolved(DamageContext context)
+    {
+        if (context?.Target == null || !context.WasApplied)
+            return;
+
+        // 사슬 — 한쪽 체력 피해 × 공유 비율(버림) → 다른 쪽 고정 피해(왕복 없음)
+        if (cheonbu.TryGetChainTransfer(context.Target, context.TargetPart,
+                context.AppliedHpDamage, out TargetPoint other, out int amount))
+        {
+            cheonbu.BeginTransfer();
+            try
+            {
+                battleContext?.ResolveDamageManager()?.ApplyDamageContext(
+                    DamageRequest.Fixed(owner, other.Character, other.Part, amount, context.Action));
+            }
+            finally
+            {
+                cheonbu.EndTransfer();
+            }
+        }
+
+        // 사형 선고 — 피해 처리 직후, 문턱 이하면 누구의 피해였든 즉시 처형(정상 → 약화 → 파괴)
+        BodyPart condemned = cheonbu.FindSentenceToExecute(context.TargetPart);
+        if (condemned != null && !condemned.Owner.IsDead)
+        {
+            cheonbu.BeginExecution();
+            try
+            {
+                DamageRequest execute = DamageRequest.Fixed(
+                    owner, condemned.Owner, condemned,
+                    Mathf.Max(1, Mathf.CeilToInt(condemned.PartHP)), context.Action);
+                execute.CanBreakPart = true;
+                execute.BreakMode = PartBreakMode.IgnoreWeakenedPrerequisite;
+                battleContext?.ResolveDamageManager()?.ApplyDamageContext(execute);
+            }
+            finally
+            {
+                cheonbu.EndExecution();
+            }
+        }
     }
 
     public override void OnUnregister()
@@ -1037,8 +1106,7 @@ public sealed partial class YujinMechanic : CombatMechanic,
                 break;
 
             case YujinSkillIds.JointLiability:
-                forcedFrontCharges++;
-                jointLiabilityGranted = 1;
+                ExecuteCertainExecution(action);
                 break;
 
             case YujinSkillIds.Retrial:
@@ -1131,6 +1199,7 @@ public sealed partial class YujinMechanic : CombatMechanic,
         freeRetrialRerolls.Clear();
         hasPendingWeapon = false;
         pendingWeaponEnergyPaid = 0;
+        cheonbu.Reset();
         ClearTurnBuffs();
     }
 
@@ -1143,7 +1212,6 @@ public sealed partial class YujinMechanic : CombatMechanic,
         brandActive = false;
         retrialActive = false;
         forcedFrontCharges = 0;
-        jointLiabilityGranted = 0;
         hwanhyeongAttackBonus = 0;
     }
 
@@ -1801,6 +1869,7 @@ public sealed partial class YujinMechanic : CombatMechanic,
         CaptureRemovedMarks(context.Target, context.Part, context.SourceAction);
         // Y-07 common cleanup: a rider/mark anchored to a destroyed part cannot fire later.
         RemoveAnchoredState(context.Target, context.Part);
+        cheonbu.OnPartBroken(context.Part);   // 사슬 끊김 · 사형 선고 소멸
 
         // 살수의 감 재충전은 적 부위 파괴만 인정한다.
         // 자신의 부위 파괴는 명시적으로 제외한다.
@@ -1818,6 +1887,7 @@ public sealed partial class YujinMechanic : CombatMechanic,
             return;
 
         CaptureRemovedMarks(context.Victim, null, context.SourceAction);
+        cheonbu.OnKilled(context.Victim);
         // Y-07 common cleanup: dead targets cannot retain delayed riders or marks.
         RemoveAnchoredState(context.Victim);
 
@@ -1942,14 +2012,83 @@ public sealed partial class YujinMechanic : CombatMechanic,
 
     private void TriggerJointLiability()
     {
-        if (jointLiabilityGranted <= 0 ||
-            jointLiabilityGranted >= 4)
-        {
+        chainTriggerCount++;
+    }
+
+    /// <summary>일사천리 ① 강화 — 첫 타 위력 +3(18.6).</summary>
+    public const int CertainExecutionFirstHitBonus = 3;
+
+    /// <summary>
+    /// 일사천리(18.6 · 12-16 S4 ④) — 위세 발동 즉시 확정 크리 한 방(1굴림)을 조준 순번 1번에.
+    /// 그 타격에서 처치 · 파괴 · 발화가 일어났으면 다음 순번을 친다(상한 = 조준 순번 수, 4 · ② 5).
+    /// 차례가 온 순번의 대상이 죽었거나 그 부위가 파괴됐으면 건너뛰고 다음 순번.
+    /// </summary>
+    private void ExecuteCertainExecution(BattleAction action)
+    {
+        if (action?.Owner != owner)
             return;
+
+        IReadOnlyList<TargetPoint> sequence =
+            action.Slot?.PrestigeAimSequence != null && action.Slot.PrestigeAimSequence.Count > 0
+                ? action.Slot.PrestigeAimSequence
+                : action.Target != null
+                    ? new[] { new TargetPoint(action.Target, action.TargetPart) }
+                    : Array.Empty<TargetPoint>();
+
+        int level = action.Skill?.Definition != null
+            ? battleContext?.SkillUpgrades?.GetLevel(action.Skill.Definition) ?? 0
+            : 0;
+
+        ResolveCertainExecutionCore(sequence, level, (point, firstHit) =>
+        {
+            int before = chainTriggerCount;
+            int power = GetSkillPower(action.Skill, true) +
+                        (firstHit && level >= 1 ? CertainExecutionFirstHitBonus : 0);
+            var request = DamageRequest.Custom(
+                point.Part == null ? DamageType.Direct : DamageType.SkillPart,
+                owner, point.Character, point.Part, Mathf.Max(0, power), 1f,
+                canBreakPart: CurrentWeapon == YujinWeaponType.Nakil, applyMomentum: false,
+                applyGuard: true, sourceAction: action);
+            request.WasCritical = true;
+            if (CurrentWeapon == YujinWeaponType.Nakil)
+                request.BreakMode = PartBreakMode.IgnoreWeakenedPrerequisite;
+            battleContext?.ResolveDamageManager()?.ApplyDamageContext(request);
+            battleContext?.Abilities?.DrainEffects();
+            return chainTriggerCount > before;
+        });
+    }
+
+    /// <summary>일사천리 순번 진행 — hit(대상, 첫 타인가) = 그 타격에서 처치 · 파괴 · 발화가 일어났는가. 친 횟수를 돌려준다.</summary>
+    public static int ResolveCertainExecutionCore(
+        IReadOnlyList<TargetPoint> sequence,
+        int upgradeLevel,
+        Func<TargetPoint, bool, bool> hit)
+    {
+        if (sequence == null || hit == null)
+            return 0;
+
+        int limit = upgradeLevel >= 2
+            ? PrestigeAimPolicy.CertainExecutionMaxTargetsUpgraded
+            : PrestigeAimPolicy.CertainExecutionMaxTargets;
+        int hits = 0;
+
+        for (int i = 0; i < sequence.Count && i < limit; i++)
+        {
+            TargetPoint point = sequence[i];
+            if (point.Character == null ||
+                point.Character.IsDead ||
+                point.Part?.IsBroken == true)
+            {
+                continue;   // 죽은 대상 · 파괴된 부위 순번은 건너뛴다
+            }
+
+            bool triggered = hit(point, hits == 0);
+            hits++;
+            if (!triggered)
+                break;
         }
 
-        forcedFrontCharges++;
-        jointLiabilityGranted++;
+        return hits;
     }
 
     /// <summary>

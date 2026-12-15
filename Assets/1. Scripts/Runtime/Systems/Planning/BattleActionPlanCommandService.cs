@@ -177,13 +177,26 @@ public sealed class BattleActionPlanCommandService
         Skill skill,
         Character target = null,
         BodyPart targetPart = null,
-        string planningChoiceId = null)
+        string planningChoiceId = null,
+        System.Collections.Generic.IReadOnlyList<TargetPoint> aimPoints = null)
     {
         PrestigePlanningExecutionResult result = new();
         if (owner == null || skill == null || skill.ActionType != ActionType.Prestige)
         {
             result.FailureReason = "슬롯리스 위세 계획 정보가 올바르지 않습니다.";
             return result;
+        }
+
+        // 위세 조준(9.2) — 플레이어가 고른 곳이 있으면 그 규격을 검사하고 첫 곳을 대상으로 쓴다.
+        if (aimPoints != null && aimPoints.Count > 0)
+        {
+            if (!PrestigeAimPolicy.TryValidate(owner, skill, aimPoints, out string aimReason))
+            {
+                result.FailureReason = aimReason;
+                return result;
+            }
+            target = aimPoints[0].Character;
+            targetPart = aimPoints[0].Part;
         }
 
         CharacterCombatRulesRuntime rules = owner.CombatRulesRuntime;
@@ -215,6 +228,11 @@ public sealed class BattleActionPlanCommandService
             Phase = ActionPhase.PRETURN,
             TargetCharacter = target ?? owner,
             TargetPart = targetPart,
+            // 포석 적설 두 곳 — 두 번째 조준(18.6)
+            SecondaryTargetPart = aimPoints != null && aimPoints.Count > 1 ? aimPoints[1].Part : null,
+            PrestigeAimSequence = aimPoints != null && aimPoints.Count > 0
+                ? new System.Collections.Generic.List<TargetPoint>(aimPoints)
+                : null,
             PlanningChoiceId = planningChoiceId,
             SkipResolution = true
         };
@@ -309,6 +327,41 @@ public sealed class BattleActionPlanCommandService
         liveSource.SecondaryTargetPart = null;
         OlafSingleCombatAimLock.ApplyExclusiveAssignment(
             actionManager,liveSource);
+        return true;
+    }
+
+    /// <summary>
+    /// 천명 적설 두 번째 조준(규칙서 18.2) — 배치된 공격 슬롯에 두 번째 조준을 건다.
+    /// 지금 적설일 때만 받는다. part가 null이면 두 번째 조준을 지운다.
+    /// </summary>
+    public bool TrySetSecondaryTarget(
+        ActionSlot sourceSlot,
+        BodyPart part,
+        out ActionSlot liveSource)
+    {
+        liveSource = actionManager?.FindSlot(
+            sourceSlot?.Owner,
+            sourceSlot?.Part,
+            sourceSlot?.ActionIndex ?? 0);
+
+        if (liveSource == null ||
+            liveSource.ActionId != sourceSlot.ActionId ||
+            !YujinJeokseolAim.CanTakeSecondaryAim(liveSource))
+        {
+            liveSource = null;
+            return false;
+        }
+
+        if (part == null)
+        {
+            liveSource.SecondaryTargetPart = null;
+            return true;
+        }
+
+        if (!YujinJeokseolAim.IsValidSecondary(liveSource, part))
+            return false;
+
+        liveSource.SecondaryTargetPart = part;
         return true;
     }
 

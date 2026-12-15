@@ -14,8 +14,8 @@ public static class EnemyStageOneEffect
     public const string Prefix="enemy1029.stage1.";
     public const string TankCoverHeavy=Prefix+"heavy_guard.cover";
     public const string TankCoverCounter=Prefix+"counter_guard.cover";
-    public const string TankAttackHeavy=Prefix+"heavy_guard.attack_duel";
-    public const string TankAttackCounter=Prefix+"counter_guard.attack_duel";
+    public const string TankAttackHeavy=Prefix+"heavy_guard.strong_duel";   // 공격 결투 = 탱커의 빛 2 행동(StableId StrongDuel)
+    public const string TankAttackCounter=Prefix+"counter_guard.strong_duel";
     public const string HealerHeal=Prefix+"healer.heal_preparation";
     public const string CommanderSupply=Prefix+"commander.supply_preparation";
     public const string HealerNormal=Prefix+"healer.normal";

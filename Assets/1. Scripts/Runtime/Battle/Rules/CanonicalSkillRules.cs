@@ -58,12 +58,29 @@ public static class PowerFormulaService
         };
     }
 
+    /// <summary>1스테이지 잡몹 결투 = 같은 굴림 수 일반 + 3 — 빛 비용과 무관(규칙서 12.3 「빛 2 공통 가산 없음」 · sim_py 기준, 12-16 사용자).</summary>
+    public const int StageOneMobDuelPowerBonus = 3;
+
+    public static bool IsStageOneMobDuel(SkillDefinition definition) =>
+        definition != null &&
+        definition.ActionType == ActionType.Duel &&
+        definition.SkillId != null &&
+        definition.SkillId.StartsWith(EnemyStageOneEffect.Prefix, System.StringComparison.Ordinal);
+
+    /// <summary>기본위력에 더하는 빛 몫 — 보통은 빛 비용 × 2, 1스테이지 잡몹 결투는 고정 +3.</summary>
+    public static int GetEnergyPowerBonus(SkillDefinition definition)
+    {
+        if (IsStageOneMobDuel(definition))
+            return StageOneMobDuelPowerBonus;
+        return GetEffectiveEnergyCost(definition) * EnergyPowerPerPoint;
+    }
+
     public static int ResolveBasePower(SkillDefinition definition)
     {
         if (definition == null)
             return 0;
 
-        int energyBonus = GetEffectiveEnergyCost(definition) * EnergyPowerPerPoint;
+        int energyBonus = GetEnergyPowerBonus(definition);
         int explicitBase = definition.BasePower;
 
         switch (definition.BasePowerRule)

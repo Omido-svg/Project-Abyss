@@ -1364,51 +1364,59 @@ public static class CharacterBehaviorCoverageCatalog
             context.BattleContext._battleEvent.RaiseTurnEnd(920);
         }
 
-        BattleAction joint = CreateNamedAction(
-            context,
-            YujinSkillIds.JointLiability,
-            939201);
-        if (joint == null)
+        // 12-16 일사천리(18.6) — 확정 크리 한 방 + 처치 · 파괴 · 발화면 다음 순번 · 죽은 대상 / 파괴 부위 순번은 건너뜀 · 상한 4(② 5)
         {
-            failures.Add("천명 연대책임 RuntimeSkill이 없습니다.");
-        }
-        else
-        {
-            context.BattleContext._battleEvent.RaiseTurnEnd(921);
-            joint.Skill.Execute(joint);
+            Character enemyA = target;
+            BodyPart partA = targetPart;
+            var seq = new System.Collections.Generic.List<TargetPoint>
+            {
+                new TargetPoint(enemyA, partA),
+                new TargetPoint(enemyA, partA),
+                new TargetPoint(enemyA, partA),
+                new TargetPoint(enemyA, partA),
+                new TargetPoint(enemyA, partA)
+            };
+            int calls = 0;
+            int stopAtSecond = YujinMechanic.ResolveCertainExecutionCore(
+                seq, 0, (point, first) => { calls++; return calls < 2; });
+            int allTrigger = YujinMechanic.ResolveCertainExecutionCore(
+                seq, 0, (point, first) => true);
+            int allTriggerUpgraded = YujinMechanic.ResolveCertainExecutionCore(
+                seq, 2, (point, first) => true);
+            int firstFlags = 0;
+            YujinMechanic.ResolveCertainExecutionCore(
+                seq, 0, (point, first) => { if (first) firstFlags++; return true; });
+            var deadSeq = new System.Collections.Generic.List<TargetPoint>
+            {
+                new TargetPoint(null, null),
+                new TargetPoint(enemyA, partA)
+            };
+            int skipped = YujinMechanic.ResolveCertainExecutionCore(
+                deadSeq, 0, (point, first) => false);
 
-            BodyPartBreakEventContext breakContext =
-                BodyPartBreakEventContext.External(
-                    owner,
-                    target,
-                    targetPart,
-                    joint);
-
-            context.BattleContext._battleEvent.RaiseBodyPartDestroyed(
-                breakContext);
-            context.BattleContext._battleEvent.RaiseKill(
-                KillEventContext.External(
-                    owner,
-                    target,
-                    joint));
-            context.BattleContext._battleEvent.RaiseBodyPartDestroyed(
-                breakContext);
-            context.BattleContext._battleEvent.RaiseKill(
-                KillEventContext.External(
-                    owner,
-                    target,
-                    joint));
-
-            int charges = 0;
-            while (charges < 10 && mechanic.TryConsumeForcedFront())
-                charges++;
-
-            if (charges != 4)
-                failures.Add($"천명 연대책임 강제 앞면 최대치 불일치: {charges}/4");
+            if (stopAtSecond != 2 || allTrigger != 4 || allTriggerUpgraded != 5 ||
+                firstFlags != 1 || skipped != 1)
+                failures.Add($"천명 일사천리 연쇄 불일치: 중단 {stopAtSecond}/2 · 상한 {allTrigger}/4 · ② {allTriggerUpgraded}/5 · 첫 타 {firstFlags}/1 · 건너뜀 {skipped}/1");
             else
-                observations.Add("천명 연대책임 최초1+파괴/처치 연계 최대4 PASS");
+                observations.Add("천명 일사천리 순번 연쇄 · 건너뜀 · 상한 4(② 5) PASS");
+        }
 
-            context.BattleContext._battleEvent.RaiseTurnEnd(922);
+        // 12-16 천부(18.4) 묶음 환산 — 백우 2(② 3) / 적설 20%(② 25%) 상한 60% / 낙일 10%(② 12%) 상한 40%
+        {
+            bool ok =
+                YujinCheonbu.BaekuPower(2, 0) == 4 &&
+                YujinCheonbu.BaekuPower(2, 2) == 6 &&
+                Mathf.Approximately(YujinCheonbu.ChainRate(2, 0), 0.40f) &&
+                Mathf.Approximately(YujinCheonbu.ChainRate(4, 0), 0.60f) &&
+                Mathf.Approximately(YujinCheonbu.ChainRate(2, 2), 0.50f) &&
+                Mathf.Approximately(YujinCheonbu.SentenceThreshold(3, 0), 0.30f) &&
+                Mathf.Approximately(YujinCheonbu.SentenceThreshold(5, 0), 0.40f) &&
+                Mathf.Approximately(YujinCheonbu.SentenceThreshold(3, 2), 0.36f) &&
+                YujinJeokseolAim.SecondaryDamageRate == 0.5f;
+            if (!ok)
+                failures.Add("천명 천부 묶음 환산 · 적설 두 번째 조준 비율 불일치");
+            else
+                observations.Add("천명 천부 백우 위력 · 적설 사슬 비율 · 낙일 사형 문턱 환산 PASS");
         }
 
         BattleAction retrial = CreateNamedAction(

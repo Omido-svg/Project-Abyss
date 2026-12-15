@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85a262093fed2b45a6f05cb3a256be9, type: 3}
+  m_Name: enemy1029.stage1.counter_guard.strong_duel
+  m_EditorClassIdentifier: 
+  phaseASchemaVersion: 0
+  skillId: enemy1029.stage1.counter_guard.strong_duel
+  SkillName: "\ubc18\uaca9\ubcd1 \uacf5\uaca9 \uacb0\ud22c"
+  ActionType: 1
+  Color: 1
+  BasePowerRule: 2
+  BasePower: 0
+  BasePowerFlatAdjustment: -1
+  PhysicalType: 0
+  CanBreakPart: 0
+  BreakMode: 0
+  GainPrestige: 1
+  Rulebreaker:
+    Enabled: 0
+    EnergyCostReductionPerCommittedUse: 0
+    MinimumEnergyCost: 0
+    MirrorThisSkillToOpponentOnDuelMatch: 0
+    IgnoreOwnerRollModifiers: 0
+    ExplodeBleedingOncePerAction: 0
+    BleedingExplosionMultiplier: 0
+    SuppressFriendlyOneSidedHitsOnSameTargetSlot: 0
+    ConsumeAllOwnerBleedingOnExecute: 0
+    BreakAuthorityBleedingThreshold: 0
+    IgnoreWeakenPrerequisiteBleedingThreshold: 0
+    RequirePreviousTurnLastStand: 0
+    ApplyCurrentLastStandPowerBonus: 0
+    CurrentLastStandPowerBonus: 0
+    ApplyCurrentDisadvantageOrWorsePowerBonus: 0
+    CurrentDisadvantageOrWorsePowerBonus: 0
+    GrantInfiniteAttackSlotSpeedThisTurn: 0
+  AttackWeight:
+    Weight: 1
+    TargetingModel: 0
+    SecondaryPartMode: 0
+    SecondaryDamageMultiplier: 1
+    AllowBrokenSecondaryParts: 1
+  Description: "11-24 \uaddc\uce59\uc11c 12.3 \ud655\uc815 \u2014 \ud0f1\ucee4 \uc804 \ud589\ub3d9 3\uad74\ub9bc \u00b7 \uc704\ub825 = \uac19\uc740 \uad74\ub9bc \uc77c\ubc18 + 3 \u2212 1(\ud0f1\ucee4). \uc5c4\ud638 \u00b7 \ubcf4\ud638 \u00b7 \ubc18\uaca9 \ud0dc\uadf8\ub294 \uc885\ubcc4 \ub124\uc774\ud2f0\ube0c \ud6a8\uacfc."
+  Keywords: []
+  Rolls: []
+  ExchangeRollCount: 3
+  RollReusePolicy: 0
+  MultiRollPenalty:
+    Enabled: 0
+    PreviewText: 
+    Timing: 2
+    TriggerAfterRollIndex: 0
+    EffectEntries: []
+    Effects: []
+  ResolvePrestigeInCombat: 0
+  OverrideCanClash: 0
+  CanClashValue: 1
+  PreparationTier: 0
+  ResolverType: 0
+  DiceMin: 1
+  DiceMax: 8
+  CoinCount: 1
+  CoinFrontChance: 0.5
+  CoinFrontValue: 1
+  CoinBackValue: 0
+  CoinFrontIsCritical: 0
+  ChinchiroArashiBonus: 6
+  ChinchiroShigoroBonus: 6
+  ChinchiroHifumiPenalty: 1
+  ChinchiroHifumiSelfDamage: 1
+  EffectEntries: []
+  Effects: []
+  OverrideEnergyCost: 1
+  EnergyCost: 2
+  UpgradeProfile: {fileID: 0}
+  OverrideResourceRules: 0
+  RequireFullPrestige: 0
+  PrestigeCost: 0
+  ConsumeAllPrestige: 0
+  CustomResourceKey: 
+  CustomResourceCost: 0
+  ConsumeAllCustomResource: 0
+  OverridePrestigeUsePolicy: 0
+  PrestigeUsePolicy: 1
+  presentationAsset: {fileID: 11400000, guid: ae90c4582da484748bf9643b2e148179, type: 2}
