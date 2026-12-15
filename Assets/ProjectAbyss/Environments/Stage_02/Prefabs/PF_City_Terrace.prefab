@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2381591123531549138}
   - component: {fileID: 4270422124393597763}
   - component: {fileID: 3194163070048613090}
-  - component: {fileID: 3439937002083525597}
   m_Layer: 0
   m_Name: PF_City_Terrace
   m_TagString: Untagged
@@ -87,24 +86,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3439937002083525597
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3041325123359130756}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 150.00034, y: 0.31032807, z: 170.00034}
-  m_Center: {x: 0, y: -0.225, z: 12}

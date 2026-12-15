@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 721485586911978901}
   - component: {fileID: 6222679454630850287}
   - component: {fileID: 4552806626213020860}
-  - component: {fileID: 4287746907060302161}
   m_Layer: 0
   m_Name: PF_Plinth_Mouldings
   m_TagString: Untagged
@@ -88,24 +87,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4287746907060302161
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3818633432194610398}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.8240004, y: 0.27545407, z: 4.824009}
-  m_Center: {x: -0.0000042915344, y: 0.23586604, z: 0}

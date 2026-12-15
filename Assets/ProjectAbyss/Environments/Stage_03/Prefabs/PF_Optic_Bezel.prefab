@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2715370304008204108}
   - component: {fileID: 5478288947418200663}
   - component: {fileID: 7873526484210206644}
-  - component: {fileID: 6832084933658912067}
   m_Layer: 0
   m_Name: PF_Optic_Bezel
   m_TagString: Untagged
@@ -90,24 +89,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &6832084933658912067
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5978320262828264337}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5252075, y: 1.5252074, z: 0.32200754}
-  m_Center: {x: 0, y: 1.76, z: -1.26}

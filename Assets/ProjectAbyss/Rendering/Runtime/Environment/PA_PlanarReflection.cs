@@ -5,32 +5,47 @@ using UnityEngine.Rendering.Universal;
 namespace ProjectAbyss.Rendering
 {
     /// <summary>
-    /// Lightweight URP Planar Reflection controller for Stage 1 shallow creek water.
-    /// Renders a mirrored camera view into an off-screen RenderTexture and binds
-    /// _PA_PlanarReflectionTex / _PA_HasPlanarReflection globally for ProjectAbyss/Toon/Water.
-    /// Safe in both Edit Mode and Play Mode; falls back cleanly to Skybox/Probe if disabled.
+    /// High-performance URP Planar Reflection controller for Stage 1 shallow creek water.
+    /// Optimizations for fixed-arena / battle 3D backgrounds:
+    /// - Excludes Water (Layer 4) and Instanced Scatter grass/trees/stones (Layer 2)
+    /// - Renders at 512x288 with shadows off
+    /// - Dirty-check caching: skips re-render completely (0.00ms) when camera and sun are stationary
+    /// - Distance cutoff & configurable frame throttling while moving
     /// </summary>
     [ExecuteAlways]
     [DisallowMultipleComponent]
     public sealed class PA_PlanarReflection : MonoBehaviour
     {
         [Header("Reflection Settings")]
-        [SerializeField] private int textureWidth = 768;
-        [SerializeField] private int textureHeight = 432;
+        [SerializeField] private int textureWidth = 512;
+        [SerializeField] private int textureHeight = 288;
         [SerializeField] private float clipPlaneOffset = 0.04f;
-        [SerializeField] private LayerMask reflectLayers = ~0;
+        [SerializeField] private LayerMask reflectLayers = ~((1 << 2) | (1 << 4)); // Exclude IgnoreRaycast(Scatter) & Water
         [SerializeField] private bool renderShadows = false;
-        [SerializeField] private float maxRenderDistance = 420f;
+        [SerializeField] private float maxRenderDistance = 320f;
+
+        [Header("Performance Controls")]
+        [SerializeField] private float maxCameraDistanceToWater = 35f;
+        [SerializeField] private bool cacheWhenStationary = true;
+        [SerializeField] private int updateIntervalFrames = 2;
 
         private Camera reflectionCamera;
         private RenderTexture reflectionRT;
         private static bool isRenderingReflection;
+
+        private bool hasCachedFrame;
+        private Vector3 lastCamPos;
+        private Quaternion lastCamRot;
+        private float lastCamFov;
+        private Quaternion lastSunRot;
+        private int frameCounter;
 
         private static readonly int PlanarTexId = Shader.PropertyToID("_PA_PlanarReflectionTex");
         private static readonly int HasPlanarId = Shader.PropertyToID("_PA_HasPlanarReflection");
 
         private void OnEnable()
         {
+            hasCachedFrame = false;
             RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
         }
 
@@ -46,8 +61,11 @@ namespace ProjectAbyss.Rendering
             Cleanup();
         }
 
+        public void InvalidateCache() => hasCachedFrame = false;
+
         private void Cleanup()
         {
+            hasCachedFrame = false;
             if (reflectionCamera != null)
             {
                 reflectionCamera.targetTexture = null;
@@ -86,6 +104,7 @@ namespace ProjectAbyss.Rendering
                     filterMode = FilterMode.Bilinear
                 };
                 reflectionRT.Create();
+                hasCachedFrame = false;
             }
 
             if (reflectionCamera == null)
@@ -105,16 +124,54 @@ namespace ProjectAbyss.Rendering
         }
 
         /// <summary>
-        /// Explicit render entry point usable both by RenderPipelineManager and Editor offline captures.
+        /// Renders the planar reflection if dirty or forced. Returns true if an actual render occurred.
         /// </summary>
-        public void RenderForCamera(Camera srcCam)
+        public bool RenderForCamera(Camera srcCam, bool forceRender = false)
         {
-            if (isRenderingReflection || srcCam == null) return;
-            if (srcCam.cameraType == CameraType.Reflection || srcCam.cameraType == CameraType.Preview) return;
-            if (srcCam == reflectionCamera) return;
+            if (isRenderingReflection || srcCam == null) return false;
+            if (srcCam.cameraType == CameraType.Reflection || srcCam.cameraType == CameraType.Preview) return false;
+            if (srcCam == reflectionCamera) return false;
 
             EnsureResources();
-            if (reflectionCamera == null || reflectionRT == null) return;
+            if (reflectionCamera == null || reflectionRT == null) return false;
+
+            Vector3 camPos = srcCam.transform.position;
+            if (!forceRender && maxCameraDistanceToWater > 0f)
+            {
+                float distToWater = Vector3.Distance(camPos, transform.position);
+                if (distToWater > maxCameraDistanceToWater && hasCachedFrame)
+                {
+                    Shader.SetGlobalTexture(PlanarTexId, reflectionRT);
+                    Shader.SetGlobalFloat(HasPlanarId, 1f);
+                    return false;
+                }
+            }
+
+            Quaternion camRot = srcCam.transform.rotation;
+            float camFov = srcCam.fieldOfView;
+            Quaternion sunRot = RenderSettings.sun != null ? RenderSettings.sun.transform.rotation : Quaternion.identity;
+
+            if (!forceRender && cacheWhenStationary && hasCachedFrame)
+            {
+                bool camStatic = (camPos - lastCamPos).sqrMagnitude < 1e-5f
+                                 && Quaternion.Angle(camRot, lastCamRot) < 0.05f
+                                 && Mathf.Abs(camFov - lastCamFov) < 0.05f;
+                bool sunStatic = Quaternion.Angle(sunRot, lastSunRot) < 0.05f;
+                if (camStatic && sunStatic)
+                {
+                    Shader.SetGlobalTexture(PlanarTexId, reflectionRT);
+                    Shader.SetGlobalFloat(HasPlanarId, 1f);
+                    return false;
+                }
+
+                frameCounter++;
+                if (updateIntervalFrames > 1 && (frameCounter % updateIntervalFrames) != 0)
+                {
+                    Shader.SetGlobalTexture(PlanarTexId, reflectionRT);
+                    Shader.SetGlobalFloat(HasPlanarId, 1f);
+                    return false;
+                }
+            }
 
             isRenderingReflection = true;
             try
@@ -122,24 +179,24 @@ namespace ProjectAbyss.Rendering
                 Vector3 planePos = transform.position;
                 Vector3 planeNormal = Vector3.up;
 
-                // Mirror plane equation: N·X + d = 0
                 float d = -Vector3.Dot(planeNormal, planePos) - clipPlaneOffset;
                 Vector4 reflectionPlane = new Vector4(planeNormal.x, planeNormal.y, planeNormal.z, d);
-
                 Matrix4x4 reflMat = CalculateReflectionMatrix(reflectionPlane);
 
                 reflectionCamera.CopyFrom(srcCam);
                 reflectionCamera.enabled = false;
                 reflectionCamera.farClipPlane = Mathf.Min(srcCam.farClipPlane, maxRenderDistance);
-                reflectionCamera.cullingMask = reflectLayers & ~(1 << LayerMask.NameToLayer("Water"));
+                // Strictly exclude Water (4) and Scatter/IgnoreRaycast (2)
+                int waterLayer = LayerMask.NameToLayer("Water");
+                int mask = reflectLayers.value & ~(1 << 2);
+                if (waterLayer >= 0) mask &= ~(1 << waterLayer);
+                reflectionCamera.cullingMask = mask;
                 reflectionCamera.worldToCameraMatrix = srcCam.worldToCameraMatrix * reflMat;
 
-                // Oblique near-clip plane at water surface so underwater geometry is cleanly clipped
                 Vector4 clipPlaneCamSpace = CameraSpacePlane(reflectionCamera, planePos, planeNormal, 1f);
                 reflectionCamera.projectionMatrix = srcCam.CalculateObliqueMatrix(clipPlaneCamSpace);
-
                 reflectionCamera.targetTexture = reflectionRT;
-                reflectionCamera.transform.position = reflMat.MultiplyPoint(srcCam.transform.position);
+                reflectionCamera.transform.position = reflMat.MultiplyPoint(camPos);
 
                 var urpData = reflectionCamera.GetUniversalAdditionalCameraData();
                 if (urpData != null)
@@ -148,7 +205,6 @@ namespace ProjectAbyss.Rendering
                     urpData.renderPostProcessing = false;
                 }
 
-                // Invert backface culling while rendering mirrored geometry
                 bool prevInvert = GL.invertCulling;
                 GL.invertCulling = true;
                 try
@@ -160,8 +216,15 @@ namespace ProjectAbyss.Rendering
                     GL.invertCulling = prevInvert;
                 }
 
+                lastCamPos = camPos;
+                lastCamRot = camRot;
+                lastCamFov = camFov;
+                lastSunRot = sunRot;
+                hasCachedFrame = true;
+
                 Shader.SetGlobalTexture(PlanarTexId, reflectionRT);
                 Shader.SetGlobalFloat(HasPlanarId, 1f);
+                return true;
             }
             finally
             {
@@ -173,7 +236,7 @@ namespace ProjectAbyss.Rendering
         {
             if (isRenderingReflection || cam == null || cam == reflectionCamera) return;
             if (cam.cameraType != CameraType.Game && cam.cameraType != CameraType.SceneView) return;
-            RenderForCamera(cam);
+            RenderForCamera(cam, false);
         }
 
         private Vector4 CameraSpacePlane(Camera cam, Vector3 pos, Vector3 normal, float sideSign)

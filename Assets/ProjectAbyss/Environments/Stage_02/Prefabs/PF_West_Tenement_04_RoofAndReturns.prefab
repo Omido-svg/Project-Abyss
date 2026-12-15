@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 8145165318524346712}
   - component: {fileID: 6394843005400129771}
   - component: {fileID: 4139446705014391247}
-  - component: {fileID: 1425976252454091826}
   m_Layer: 0
   m_Name: PF_West_Tenement_04_RoofAndReturns
   m_TagString: Untagged
@@ -93,24 +92,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1425976252454091826
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1639630264489596985}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.6900253, y: 10.377026, z: 6.630025}
-  m_Center: {x: 0, y: 5.2715, z: 3.095}

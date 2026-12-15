@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 8075614641158241610}
   - component: {fileID: 2904197580337165693}
   - component: {fileID: 1134616829453819694}
-  - component: {fileID: 8471260630976795960}
   m_Layer: 0
   m_Name: PF_East_Tenement_02_ServiceCable
   m_TagString: Untagged
@@ -87,24 +86,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8471260630976795960
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7228342041436584768}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.0850143, y: 0.34200042, z: 0.07923845}
-  m_Center: {x: 2.9632437, y: 4.0698094, z: -0.30250448}

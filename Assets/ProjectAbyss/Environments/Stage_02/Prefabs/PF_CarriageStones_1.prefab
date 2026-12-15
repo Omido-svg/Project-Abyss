@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 732696995011295510}
   - component: {fileID: 8484326645204929224}
   - component: {fileID: 1705642885016424064}
-  - component: {fileID: 5024420322056193500}
   m_Layer: 0
   m_Name: PF_CarriageStones_1
   m_TagString: Untagged
@@ -87,24 +86,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5024420322056193500
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1464314031078492724}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 9.100268, y: 0.085242204, z: 2.8751738}
-  m_Center: {x: 0.0006904602, y: -0.019383129, z: 1.4400654}

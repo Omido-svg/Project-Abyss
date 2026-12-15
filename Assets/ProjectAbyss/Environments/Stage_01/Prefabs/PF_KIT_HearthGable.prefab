@@ -201,7 +201,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6007957798405514760}
-  - component: {fileID: 6160395447483941795}
   - component: {fileID: 4183301905125939093}
   m_Layer: 0
   m_Name: PF_KIT_HearthGable
@@ -227,27 +226,6 @@ Transform:
   - {fileID: 34677201039356761}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &6160395447483941795
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8516215151248161577}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.0256577, y: 6.842762, z: 0.7655206}
-  m_Center: {x: -0.026914835, y: 2.657487, z: -0.060247943}
 --- !u!205 &4183301905125939093
 LODGroup:
   m_ObjectHideFlags: 0

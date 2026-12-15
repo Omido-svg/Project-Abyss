@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4404354408831681963}
   - component: {fileID: 9091126086706810489}
   - component: {fileID: 607018209261922467}
-  - component: {fileID: 8114759142192771998}
   m_Layer: 0
   m_Name: PF_Eastern_Service_Stair
   m_TagString: Untagged
@@ -91,25 +90,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8114759142192771998
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6339189280823964204}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8051727933015312719, guid: dd992bef90eaa62418bc28e76c70167a, type: 3}

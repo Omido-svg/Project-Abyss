@@ -187,7 +187,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6225684897104169896}
-  - component: {fileID: 5656756085749952447}
   - component: {fileID: 693246115980789761}
   m_Layer: 0
   m_Name: PF_S3_WallBay
@@ -213,27 +212,6 @@ Transform:
   - {fileID: 6163077617317834924}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &5656756085749952447
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6051367466023838736}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.5043817, y: 10.160024, z: 2.8298311}
-  m_Center: {x: 10.6078205, y: 5.05, z: 0}
 --- !u!205 &693246115980789761
 LODGroup:
   m_ObjectHideFlags: 0

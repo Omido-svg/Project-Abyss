@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4834809612531944583}
   - component: {fileID: 6394674960750767175}
   - component: {fileID: 1671286987139323069}
-  - component: {fileID: 6426260145049446075}
   m_Layer: 0
   m_Name: PF_West_Tenement_C1_UpperWire
   m_TagString: Untagged
@@ -87,24 +86,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &6426260145049446075
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198866876659017855}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.4046416, y: 0.526208, z: 0.11874044}
-  m_Center: {x: 0, y: 3.8305838, z: -0.41799998}
