@@ -119,23 +119,6 @@ public sealed class SkillUpgradeState
         return Resolve("guid:"+assetGuid.ToLowerInvariant());
     }
 
-    public bool TryUpgrade(SkillDefinition definition, int maximumLevel = 2)
-    {
-        if (definition == null)
-            return false;
-
-        int current = GetLevel(definition);
-        if (current >= Mathf.Max(0, maximumLevel))
-            return false;
-
-        string key = SkillIdentityContract.UniqueKey(definition);
-        if (string.IsNullOrWhiteSpace(key))
-            return false;
-
-        levels[key] = current + 1;
-        return true;
-    }
-
     public bool TrySetLevel(SkillDefinition definition, int level, int maximumLevel = 2)
     {
         if (definition == null)
@@ -223,30 +206,7 @@ public static class SkillUpgradeService
         _ => 0
     };
 
-    public static bool TryPurchaseUpgrade(
-        RunProgressionState runState,
-        SkillDefinition definition,
-        int maximumLevel = DefaultMaximumLevel)
-    {
-        if (runState == null || definition == null)
-            return false;
-
-        int current = runState.SkillUpgrades.GetLevel(definition);
-        int target = current + 1;
-
-        if (target > Mathf.Max(0, maximumLevel) ||
-            !TryGetUpgradeCost(definition, target, out int cost) ||
-            !runState.TrySpendGold(cost))
-        {
-            return false;
-        }
-
-        if (runState.SkillUpgrades.TryUpgrade(definition, maximumLevel))
-            return true;
-
-        runState.AddGold(cost);
-        return false;
-    }
+    // 11-28 골드 강화 폐지 — 강화는 제련소의 사본 합성(TryMergeSkill)뿐이다. 옛 TryPurchaseUpgrade는 13a에서 지웠다.
 
     /// <summary>
     /// 사본 합성 비용(12-01 사용자) — 합칠 때마다 골드. 평타 50 · 도사림 100 · 결투 125,

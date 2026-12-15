@@ -215,8 +215,10 @@ public sealed class RunFlowLiveIntegrationOverlay : MonoBehaviour
             case RunFlowTestNodeType.NormalBattle:
             {
                 int gold = session.GrantBattleReward(result.Node);
-                session.BackToNodeMap();
-                lastStatus = $"Returned: VICTORY +{gold}G / {audit}";
+                bool skillOffer = session.PrepareSkillRewardOffer();   // 스킬 3택 1 — 고를 때까지 노드에 머문다
+                if (!skillOffer)
+                    session.BackToNodeMap();
+                lastStatus = $"Returned: VICTORY +{gold}G{(skillOffer ? " / 스킬 3택 1 대기" : string.Empty)} / {audit}";
                 break;
             }
 
@@ -224,7 +226,8 @@ public sealed class RunFlowLiveIntegrationOverlay : MonoBehaviour
             {
                 int gold = session.GrantBattleReward(result.Node);
                 session.PrepareTurnLimitAugmentOffer();   // 증강 3택 1 — 고를 때까지 노드에 머문다
-                lastStatus = $"Returned: VICTORY +{gold}G / 증강 3택 1 대기 / {audit}";
+                session.PrepareSkillRewardOffer();        // 스킬 3택 1이 먼저 뜬다
+                lastStatus = $"Returned: VICTORY +{gold}G / 스킬 · 증강 3택 1 대기 / {audit}";
                 break;
             }
 
@@ -232,7 +235,8 @@ public sealed class RunFlowLiveIntegrationOverlay : MonoBehaviour
             {
                 int gold = session.GrantBattleReward(result.Node);
                 RunItemDefinition reward = session.GrantEliteMockItem();
-                session.BackToNodeMap();
+                if (!session.PrepareSkillRewardOffer())
+                    session.BackToNodeMap();
                 lastStatus =
                     $"Returned: ELITE VICTORY +{gold}G + " +
                     $"{(reward != null ? reward.DisplayName : "item 없음")} / {audit}";
@@ -244,6 +248,7 @@ public sealed class RunFlowLiveIntegrationOverlay : MonoBehaviour
                 if (session.Progression.Stage < 3)
                 {
                     session.PrepareBossClassOffer();
+                    session.PrepareSkillRewardOffer();   // 스킬 3택 1 먼저, 그다음 직업 아이템 3택 1
                     lastStatus =
                         $"Returned: BOSS VICTORY / 실제 Class Item 3택 생성 / {audit}";
                 }

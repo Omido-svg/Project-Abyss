@@ -22,8 +22,8 @@ public sealed class RunEconomySettings
     [Min(0)] public int StageGoldStep = 25;
 
     [Header("Maintenance")]
-    [Tooltip("0916 §16.3: 75 gold = part-state recovery + 25% max-HP healing.")]
-    [Min(0)] public int MaintenanceCost = 75;
+    [Tooltip("규칙서 16.3(11-28): 상점에 들어가면 바로 한 번, 무료 — 부위 1곳 상태 회복 + 최대체력 25% 회복.")]
+    [Min(0)] public int MaintenanceCost = 0;
     [Range(0f, 1f)] public float MaintenanceHealMaxHpRatio = 0.25f;
 
     [Header("Node reward")]
@@ -232,6 +232,13 @@ public sealed class RunProgressionState
     public RunAugmentInventory Augments { get; } = new();
     public HifumiEngraveRunProgression HifumiEngrave { get; } = new();
 
+    /// <summary>
+    /// 런이 들고 다니는 플레이어 스킬 보유 풀 · 장착 상태(12-01 사본 모델).
+    /// null이면 아직 런에서 손댄 적이 없다 — 전투는 캐릭터 에셋의 시작 로드아웃을 그대로 쓴다.
+    /// 전투(BattleManager)는 플레이어를 초기화한 직후 이 상태를 로드아웃에 복원한다.
+    /// </summary>
+    public CharacterSkillLoadoutState PlayerSkillLoadout { get; set; }
+
     public HifumiEngraveRunSnapshot CaptureHifumiEngrave() =>
         HifumiEngrave.CaptureSnapshot();
 
@@ -247,6 +254,7 @@ public sealed class RunProgressionState
         SkillUpgrades.Clear();
         Inventory.Clear();
         Augments.Clear();
+        PlayerSkillLoadout = null;
         LastYujinWeapon = null;
         AbilityState.ResetAt(ProjectAbyss.Abilities.AbilityLifetimeBoundary.Run);
         HifumiEngrave.Reset();
@@ -363,7 +371,8 @@ public sealed class RunEconomyService
     }
 
     /// <summary>
-    /// 0916 정비 75골드 패키지: 선택한 약화/파괴 부위의 상태 회복 + Whole HP 25% 회복.
+    /// 정비(규칙서 16.3 — 상점 입장 시 무료 1회): 선택한 약화/파괴 부위의 상태 회복 + Whole HP 25% 회복.
+    /// 비용은 settings.MaintenanceCost(현행 0).
     /// 회복 가능한 부위가 없는 경우 part는 null이어도 되며 HP 회복만 수행한다.
     /// </summary>
     public bool TryMaintenanceRestore(
@@ -401,15 +410,6 @@ public sealed class RunEconomyService
         character.RestoreCurrentHP(heal);
         return true;
     }
-
-    public bool TryMaintenanceUpgradeSkill(
-        RunProgressionState state,
-        SkillDefinition definition,
-        int maximumLevel = SkillUpgradeService.DefaultMaximumLevel) =>
-        SkillUpgradeService.TryPurchaseUpgrade(
-            state,
-            definition,
-            maximumLevel);
 
     // ---------------- Gold shop ----------------
 

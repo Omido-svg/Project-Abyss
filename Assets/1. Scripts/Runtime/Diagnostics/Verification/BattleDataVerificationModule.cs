@@ -707,7 +707,7 @@ public sealed class BattleDataVerificationModule : IGameSystemVerificationModule
         bool ok =
             maintained &&
             part.State == BodyPartState.Normal &&
-            afterMaintenanceGold == 225 &&
+            afterMaintenanceGold == 300 &&   // 16.3 정비 무료(11-28)
             afterMaintenanceHp > beforeMaintenanceHp &&
             maxTrade &&
             hpBeforeMaxTrade - hpAfterMaxTrade == 6 &&

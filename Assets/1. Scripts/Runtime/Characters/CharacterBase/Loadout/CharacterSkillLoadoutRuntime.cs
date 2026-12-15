@@ -213,6 +213,111 @@ public sealed class CharacterSkillLoadoutRuntime : ISkillEquippedLevelSource
         return true;
     }
 
+    /// <summary>
+    /// 제련소 스킬 교환(규칙서 16.3) — 같은 라인의 <b>기본 단계</b> 사본 2장(같은 스킬 2장도 된다)을
+    /// 그 라인에서 원하는 스킬의 기본 사본 1장으로 바꾼다(12-16 사용자: 기본 사본만 재료).
+    /// 장착 중인 사본도 재료다 — 그 칸의 마지막 사본을 쓰면 교환 결과가 그 칸에 들어간다(12-16 사용자).
+    /// 결과 스킬이 이미 다른 칸에 장착돼 있거나 비는 칸이 둘이면, 결과를 못 받은 칸은 빈다.
+    /// 실패하면 아무것도 바뀌지 않는다.
+    /// </summary>
+    public bool TryExchange(
+        SkillDefinition first,
+        SkillDefinition second,
+        SkillDefinition result,
+        out string reason)
+    {
+        reason = string.Empty;
+        if (first == null || second == null || result == null)
+        {
+            reason = "교환 재료 2장과 받을 스킬을 고르세요.";
+            return false;
+        }
+
+        ActionType line = first.ActionType;
+        if (line == ActionType.Prestige ||
+            second.ActionType != line ||
+            result.ActionType != line)
+        {
+            reason = "스킬 교환은 같은 라인(평타 · 결투 · 도사림)끼리만 됩니다.";
+            return false;
+        }
+
+        if (IsFixedSkill(result) || !ValidateCandidate(result, out reason))
+        {
+            if (string.IsNullOrEmpty(reason))
+                reason = "고정 스킬은 교환으로 받을 수 없습니다.";
+            return false;
+        }
+
+        string firstKey = KeyOf(first);
+        string secondKey = KeyOf(second);
+        string resultKey = KeyOf(result);
+        if (string.IsNullOrEmpty(firstKey) || string.IsNullOrEmpty(secondKey) ||
+            string.IsNullOrEmpty(resultKey))
+        {
+            reason = "스킬 식별자를 확인할 수 없습니다.";
+            return false;
+        }
+
+        int needFirst = firstKey == secondKey ? 2 : 1;
+        if (GetCopyCount(first, 0) < needFirst ||
+            (firstKey != secondKey && GetCopyCount(second, 0) < 1))
+        {
+            reason = "기본 단계 사본이 모자랍니다(교환 재료는 기본 사본만).";
+            return false;
+        }
+
+        // 재료를 쓴다
+        copies[firstKey].Counts[0]--;
+        copies[secondKey].Counts[0]--;
+
+        // 마지막 장착 사본을 잃은 칸 — 장착 단계가 기본이고 기본 사본이 0이 된 스킬
+        List<SkillDefinition> values = GetMutableList(line);
+        List<int> vacated = new();
+        foreach (string key in new[] { firstKey, secondKey }.Distinct())
+        {
+            if (equippedLevels.TryGetValue(key, out int level) && level == 0 &&
+                copies[key].Counts[0] <= 0)
+            {
+                int index = values.FindIndex(x => x != null && KeyOf(x) == key);
+                if (index >= 0)
+                    vacated.Add(index);
+            }
+        }
+
+        // 결과를 받는다
+        EnsureCopy(result, 0, add: true);
+
+        if (vacated.Count > 0)
+        {
+            vacated.Sort();
+            foreach (int index in vacated)
+                equippedLevels.Remove(KeyOf(values[index]));
+
+            // 결과가 이미 (비지 않는) 다른 칸에 있으면 칸에 넣지 않는다 — 같은 스킬은 1장만 장착
+            bool resultAlreadyEquipped = values
+                .Where((x, i) => x != null && !vacated.Contains(i))
+                .Any(x => KeyOf(x) == resultKey);
+
+            int fillIndex = resultAlreadyEquipped ? -1 : vacated[0];
+            if (fillIndex >= 0)
+            {
+                values[fillIndex] = result;
+                equippedLevels[resultKey] = 0;
+            }
+
+            // 결과를 못 받은 칸은 뒤에서부터 지운다(인덱스가 밀리지 않게)
+            for (int i = vacated.Count - 1; i >= 0; i--)
+            {
+                if (vacated[i] != fillIndex)
+                    values.RemoveAt(vacated[i]);
+            }
+        }
+
+        LoadoutChanged?.Invoke();
+        return true;
+    }
+
     public bool TryChoosePrestigeForRun(SkillDefinition definition, out string reason)
     {
         reason = string.Empty;

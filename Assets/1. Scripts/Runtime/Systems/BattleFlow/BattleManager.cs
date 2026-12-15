@@ -284,10 +284,9 @@ public class BattleManager : MonoBehaviour
                                 new SkillUpgradeState()
             };
 
-        // 12-01 사본 모델 — 장착한 스킬의 강화 단계는 플레이어 로드아웃의 사본이 정한다.
-        // 런이 SkillUpgradeState를 전투마다 공유하므로 매 전투 묶음을 갱신한다(없으면 해제).
-        BattleContext.SkillUpgrades.EquippedSource =
-            player?.CombatRulesRuntime?.Loadout;
+        // 12-01 사본 모델 — 장착 단계 창구(EquippedSource)는 플레이어 로드아웃이 생긴 뒤
+        // InitializeCharacters에서 묶는다(여기선 아직 CombatRulesRuntime이 없다). 지난 전투의 묶음은 먼저 푼다.
+        BattleContext.SkillUpgrades.EquippedSource = null;
 
         BattleContext.EffectResolver =
             new BattleEffectResolver(BattleContext);
@@ -322,7 +321,13 @@ public class BattleManager : MonoBehaviour
         if (player != null)
         {
             player.Initialize(BattleContext);
+            RestoreRunSkillLoadout(player);
             player.ForceRecalculateHP();
+
+            // 12-01 사본 모델 — 장착한 스킬의 강화 단계는 플레이어 로드아웃의 사본이 정한다.
+            // 런이 SkillUpgradeState를 전투마다 공유하므로 매 전투 묶음을 갱신한다.
+            BattleContext.SkillUpgrades.EquippedSource =
+                player.CombatRulesRuntime?.Loadout;
         }
 
         if (BattleContext?.Enemies == null)
@@ -335,6 +340,28 @@ public class BattleManager : MonoBehaviour
 
             enemy.Initialize(BattleContext);
             enemy.ForceRecalculateHP();
+        }
+    }
+
+    /// <summary>
+    /// 런이 들고 온 스킬 보유 풀 · 장착 상태를 플레이어 로드아웃에 복원한다(13b).
+    /// 런 상태가 없거나 복원에 실패하면 캐릭터 에셋의 시작 로드아웃을 그대로 쓴다.
+    /// </summary>
+    private void RestoreRunSkillLoadout(Character player)
+    {
+        CharacterSkillLoadoutState state =
+            BattleContext?.RunProgression?.PlayerSkillLoadout;
+        CharacterSkillLoadoutRuntime loadout =
+            player?.CombatRulesRuntime?.Loadout;
+
+        if (state == null || loadout == null)
+            return;
+
+        if (!loadout.TryRestoreState(state, out string reason))
+        {
+            Debug.LogWarning(
+                "[BattleManager] 런 스킬 로드아웃 복원 실패 — 에셋 시작 로드아웃으로 진행합니다: " + reason,
+                this);
         }
     }
 

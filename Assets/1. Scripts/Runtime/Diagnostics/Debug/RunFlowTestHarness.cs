@@ -167,7 +167,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         RunMapNodeType.TurnLimitBattle => "턴제한",
         RunMapNodeType.Mystery => "?",
         RunMapNodeType.GoldShop => "골드상점",
-        RunMapNodeType.HealthShop => "체력상점",
+        RunMapNodeType.HealthShop => "제련소",
         RunMapNodeType.BossShop => "보스 전 상점",
         _ => "보스"
     };
@@ -189,7 +189,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         {
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("골드 상점", GUILayout.Height(40f))) session.ChooseBossShop(true);
-            if (GUILayout.Button("체력 상점", GUILayout.Height(40f))) session.ChooseBossShop(false);
+            if (GUILayout.Button("제련소", GUILayout.Height(40f))) session.ChooseBossShop(false);
             GUILayout.EndHorizontal();
         }
         var reachable = session.ReachableMapNodes;
@@ -253,8 +253,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         {
             RunFlowTestNodeType.GoldNode,
             RunFlowTestNodeType.GoldShop,
-            RunFlowTestNodeType.HealthShop,
-            RunFlowTestNodeType.Maintenance
+            RunFlowTestNodeType.HealthShop
         });
         DrawNodeGroup("CONTENT / ROUTER", new[]
         {
@@ -337,6 +336,9 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         DrawNodeCanonicalNote(node);
         GUILayout.Space(8f);
 
+        if (session.PendingSkillOffer.Count > 0)
+            DrawSkillRewardOffer();
+        else
         switch (node)
         {
             case RunFlowTestNodeType.NormalBattle:
@@ -358,13 +360,12 @@ public sealed class RunFlowTestHarness : MonoBehaviour
                 DrawMysteryNode();
                 break;
             case RunFlowTestNodeType.GoldShop:
+                DrawShopMaintenance();
                 DrawGoldShopNode();
                 break;
             case RunFlowTestNodeType.HealthShop:
-                DrawHealthShopNode();
-                break;
-            case RunFlowTestNodeType.Maintenance:
-                DrawMaintenanceNode();
+                DrawShopMaintenance();
+                DrawSmithyNode();
                 break;
             case RunFlowTestNodeType.BossBattle:
                 DrawBossNode();
@@ -378,6 +379,36 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         DrawInventory();
         GUILayout.EndVertical();
         GUILayout.EndHorizontal();
+    }
+
+    /// <summary>전투 보상 스킬 3택 1(규칙서 16.3) — 고르면 기본 사본 1장이 보유 풀에 들어간다 · 건너뛸 수 있다.</summary>
+    private void DrawSkillRewardOffer()
+    {
+        GUILayout.BeginVertical(GUI.skin.box);
+        GUILayout.Label("전투 보상 — 스킬 3택 1 (평타 · 결투 · 도사림)", headerStyle);
+        for (int i = 0; i < session.PendingSkillOffer.Count; i++)
+        {
+            SkillDefinition skill = session.PendingSkillOffer[i];
+            GUILayout.BeginHorizontal(GUI.skin.box);
+            GUILayout.Label(
+                $"[{RunFlowTestSession.GetLineName(skill.ActionType)}] {skill.SkillName} — 보유: {session.DescribeCopies(skill)}",
+                bodyStyle, GUILayout.ExpandWidth(true));
+            int index = i;
+            bool pick = GUILayout.Button("Pick", GUILayout.Width(90f));
+            GUILayout.EndHorizontal();
+            if (pick)
+            {
+                session.TryPickSkillReward(index, out string pickMessage);
+                lastAction = pickMessage;
+                break;
+            }
+        }
+        if (GUILayout.Button("건너뛰기", GUILayout.Height(36f)))
+        {
+            session.SkipSkillReward();
+            lastAction = "스킬 보상 건너뜀";
+        }
+        GUILayout.EndVertical();
     }
 
     private void DrawBattleNode(RunFlowTestNodeType node, bool elite, bool turnLimit)
@@ -428,15 +459,13 @@ public sealed class RunFlowTestHarness : MonoBehaviour
             if (elite)
                 session.GrantEliteMockItem();
             if (turnLimit)
-            {
-                session.PrepareTurnLimitAugmentOffer();   // 증강 3택 1을 고를 때까지 노드에 머문다
-                lastAction = $"Victory: +{gained}G / 증강 3택 1 대기";
-            }
-            else
-            {
+                session.PrepareTurnLimitAugmentOffer();   // 증강 3택 1 — 스킬 3택 1 다음에 고른다
+            bool skillOffer = session.PrepareSkillRewardOffer();
+            if (!skillOffer && !turnLimit)
                 session.BackToNodeMap();
-                lastAction = $"Victory: +{gained}G" + (elite ? " + Mock Item" : string.Empty);
-            }
+            lastAction = $"Victory: +{gained}G" + (elite ? " + Mock Item" : string.Empty) +
+                         (skillOffer ? " / 스킬 3택 1 대기" : string.Empty) +
+                         (turnLimit ? " / 증강 3택 1 대기" : string.Empty);
         }
 
         if (turnLimit && GUILayout.Button("Timeout / Retreat", GUILayout.Height(44f)))
@@ -611,103 +640,290 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         GUILayout.EndVertical();
     }
 
-    private void DrawHealthShopNode()
+    // 제련소 교환 UI 상태 — 재료 2장(기본 사본)과 받을 스킬
+    private SkillDefinition exchangeFirst;
+    private SkillDefinition exchangeSecond;
+
+    /// <summary>
+    /// 제련소(규칙서 16.3 · 13c — 구 체력 상점 자리, 코드 이름 HealthShop).
+    /// 정비(위 공통 패널) · 무료 사본 1회 · 스킬 강화(합성 · 골드) · 스킬 교환 · 스킬 매대 3칸. 체력 상품 없음.
+    /// 아이템 합성은 아이템 160종 구현(2단계) 뒤에 붙인다.
+    /// </summary>
+    private void DrawSmithyNode()
     {
+        CharacterSkillLoadoutRuntime loadout = session.SkillLoadout;
         GUILayout.BeginVertical(GUI.skin.box);
-        GUILayout.Label("Health Shop", headerStyle);
+        GUILayout.Label("제련소", headerStyle);
+        if (loadout == null)
+        {
+            GUILayout.Label("캐릭터 로드아웃을 찾지 못했습니다(Registry prefab 확인).", warningStyle);
+            GUILayout.EndVertical();
+            return;
+        }
+
+        // ── 스킬 매대 3칸 ──
+        GUILayout.Label("스킬 매대 — 라인별 1장 · 리롤 없음 · 산 칸은 같은 라인 다른 카드로", bodyStyle);
+        for (int i = 0; i < session.SmithyShelf.Count; i++)
+        {
+            SkillDefinition skill = session.SmithyShelf[i];
+            ActionType line = RunSkillRewardService.OfferLines[i];
+            GUILayout.BeginHorizontal(GUI.skin.box);
+            if (skill == null)
+            {
+                GUILayout.Label($"[{RunFlowTestSession.GetLineName(line)}] (빈 칸)", smallStyle, GUILayout.ExpandWidth(true));
+                GUILayout.EndHorizontal();
+                continue;
+            }
+            int price = RunSkillRewardService.GetShopPrice(line);
+            GUILayout.Label($"[{RunFlowTestSession.GetLineName(line)}] {skill.SkillName} — 보유: {session.DescribeCopies(skill)}", bodyStyle, GUILayout.ExpandWidth(true));
+            GUILayout.Label($"{price}G", bodyStyle, GUILayout.Width(70f));
+            int slot = i;
+            bool buy = GUILayout.Button("Buy", GUILayout.Width(80f));
+            GUILayout.EndHorizontal();
+            if (buy)
+            {
+                session.TryBuySmithySkill(slot, out string message);
+                lastAction = message;
+                break;
+            }
+        }
+
+        // ── 보유 사본: 무료 사본 · 강화 · 교환 재료 ──
+        GUILayout.Space(6f);
         GUILayout.Label(
-            "확정: MaxHP +1 비용 = CurrentHP 3.  미정: CurrentHP 1 → Gold 2.5는 기본적으로 비활성(Unset).",
+            "보유 사본 — 무료 사본(방문당 1회) · 강화(같은 단계 2장 → 위 단계, 골드) · 교환 재료 고르기(기본 사본만)",
             bodyStyle);
+        foreach (ActionType line in RunSkillRewardService.OfferLines)
+        {
+            int mergeCost = SkillUpgradeService.GetMergeCost(line);
+            foreach (SkillDefinition skill in RunSkillRewardService.GetOwnedInLine(loadout, line))
+            {
+                GUILayout.BeginHorizontal(GUI.skin.box);
+                GUILayout.Label($"[{RunFlowTestSession.GetLineName(line)}] {skill.SkillName} — {session.DescribeCopies(skill)}", bodyStyle, GUILayout.ExpandWidth(true));
 
-        GUILayout.Label($"Current HP {session.Avatar.CurrentHp}/{session.Avatar.MaximumHp}", bodyStyle);
-        GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Buy MaxHP +5 (HP -15)", GUILayout.Height(40f)))
-        {
-            session.Avatar.TryBuyMaximumHp(session.Progression, session.Economy, 5, out string message);
-            lastAction = message;
-            session.Log(message);
-        }
-        if (GUILayout.Button("Buy MaxHP +10 (HP -30)", GUILayout.Height(40f)))
-        {
-            session.Avatar.TryBuyMaximumHp(session.Progression, session.Economy, 10, out string message);
-            lastAction = message;
-            session.Log(message);
-        }
-        GUILayout.EndHorizontal();
+                GUI.enabled = session.SmithyFreeCopyAvailable;
+                bool free = GUILayout.Button("무료 사본", GUILayout.Width(90f));
 
-        GUILayout.Space(8f);
-        bool testRateOn = session.EconomySettings.HasCurrentHpToGoldRate;
-        if (GUILayout.Button(
-                testRateOn
-                    ? "Disable TEST CurrentHP→Gold Rate"
-                    : "Enable TEST CurrentHP→Gold Rate = 2.5 (UNSET)",
-                GUILayout.Height(38f)))
-        {
-            session.EnableTestOnlyCurrentHpGoldRate(!testRateOn);
-            lastAction = !testRateOn ? "TEST rate enabled" : "TEST rate disabled";
+                int mergeLevel = -1;
+                for (int level = 0; level < CharacterSkillLoadoutRuntime.MaxSkillLevel; level++)
+                {
+                    GUI.enabled = loadout.GetCopyCount(skill, level) >= 2 && session.Progression.Gold >= mergeCost;
+                    if (GUILayout.Button($"{(level == 0 ? "기본" : "+")}×2→{(level == 0 ? "+" : "++")} {mergeCost}G", GUILayout.Width(130f)))
+                        mergeLevel = level;
+                }
+
+                GUI.enabled = loadout.GetCopyCount(skill, 0) > 0;
+                bool material = GUILayout.Button("교환 재료", GUILayout.Width(90f));
+                GUI.enabled = true;
+                GUILayout.EndHorizontal();
+
+                if (free)
+                {
+                    session.TrySmithyFreeCopy(skill, out string message);
+                    lastAction = message;
+                    GUILayout.EndVertical();
+                    return;
+                }
+                if (mergeLevel >= 0)
+                {
+                    session.TrySmithyMerge(skill, mergeLevel, out string message);
+                    lastAction = message;
+                    GUILayout.EndVertical();
+                    return;
+                }
+                if (material)
+                    PickExchangeMaterial(skill);
+            }
         }
 
-        GUI.enabled = session.EconomySettings.HasCurrentHpToGoldRate;
-        if (GUILayout.Button("Exchange CurrentHP 20 → Gold", GUILayout.Height(38f)))
-        {
-            session.Avatar.TryExchangeCurrentHpForGoldTestOnly(session.Progression, session.Economy, 20, out string message);
-            lastAction = message;
-            session.Log(message);
-        }
-        GUI.enabled = true;
+        DrawExchangePanel(loadout);
         GUILayout.EndVertical();
     }
 
-    private void DrawMaintenanceNode()
+    /// <summary>교환 재료를 차례로 고른다 — 첫 재료와 라인이 다르면 처음부터 다시.</summary>
+    private void PickExchangeMaterial(SkillDefinition skill)
+    {
+        if (exchangeFirst == null || exchangeSecond != null || exchangeFirst.ActionType != skill.ActionType)
+        {
+            exchangeFirst = skill;
+            exchangeSecond = null;
+        }
+        else
+        {
+            exchangeSecond = skill;
+        }
+    }
+
+    private void DrawExchangePanel(CharacterSkillLoadoutRuntime loadout)
+    {
+        GUILayout.Space(6f);
+        GUILayout.Label("스킬 교환 — 같은 라인 기본 사본 2장 → 그 라인에서 원하는 1장(기본)", headerStyle);
+        GUILayout.Label(
+            $"재료: {(exchangeFirst != null ? exchangeFirst.SkillName : "—")} + {(exchangeSecond != null ? exchangeSecond.SkillName : "—")}" +
+            "   (장착 중인 사본을 쓰면 받은 카드가 그 칸에 들어간다)",
+            bodyStyle);
+
+        if (exchangeFirst == null || exchangeSecond == null)
+            return;
+
+        if (GUILayout.Button("재료 다시 고르기", GUILayout.Width(140f)))
+        {
+            exchangeFirst = exchangeSecond = null;
+            return;
+        }
+
+        GUILayout.Label("받을 스킬:", bodyStyle);
+        foreach (SkillDefinition result in loadout.EnumerateCandidates(exchangeFirst.ActionType))
+        {
+            if (result == null || result.ActionType != exchangeFirst.ActionType || loadout.IsFixedSkill(result))
+                continue;
+
+            if (GUILayout.Button($"{result.SkillName} — 보유: {session.DescribeCopies(result)}", GUILayout.Height(28f)))
+            {
+                session.TrySmithyExchange(exchangeFirst, exchangeSecond, result, out string message);
+                lastAction = message;
+                exchangeFirst = exchangeSecond = null;
+                return;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 상점 공통 정비(규칙서 16.3 · 13a) — 들어가면 바로 한 번, 무료: 부위 1곳 상태 회복 + 최대체력 25%.
+    /// 이어서 스킬 교체(보유 사본 → 장착 칸). 골드 강화는 없다(강화는 제련소 합성).
+    /// </summary>
+    private void DrawShopMaintenance()
     {
         GUILayout.BeginVertical(GUI.skin.box);
-        GUILayout.Label("Maintenance — 75G package", headerStyle);
-        GUILayout.Label("부위 상태 1곳 회복 + 최대HP 25% 회복. 스킬 강화는 실제 SkillDefinition 데이터가 Phase E에서 채워진 뒤 같은 정비 화면에 연결합니다.", bodyStyle);
+        GUILayout.Label("정비 — 입장 시 무료 1회", headerStyle);
 
-        GUILayout.Label($"Cost: {session.EconomySettings.MaintenanceCost}G / Heal: {session.EconomySettings.MaintenanceHealMaxHpRatio:P0}", bodyStyle);
-        for (int i = 0; i < session.Avatar.Parts.Count; i++)
+        if (session.ShopMaintenanceAvailable)
         {
-            RunFlowTestPart part = session.Avatar.Parts[i];
-            bool selected = maintenancePartIndex == i;
-            if (GUILayout.Button($"{(selected ? "▶ " : string.Empty)}{part.Name}: {part.State}", GUILayout.Height(32f)))
-                maintenancePartIndex = i;
-        }
+            bool damaged = session.Avatar.HasDamagedPart;
+            GUILayout.Label(
+                damaged
+                    ? "상태를 되돌릴 부위 1곳을 고르세요(약화 · 파괴 해제) + 최대체력 25% 회복."
+                    : "약화 · 파괴 부위가 없습니다 — 최대체력 25%만 회복합니다.",
+                bodyStyle);
 
-        if (GUILayout.Button("Pay 75G & Restore Selected Part", GUILayout.Height(46f)))
-        {
-            session.Avatar.TryMaintenanceRestore(
-                session.Progression,
-                session.EconomySettings,
-                maintenancePartIndex,
-                out string message);
-            lastAction = message;
-            session.Log(message);
-        }
-
-        GUILayout.Space(10f);
-        GUILayout.Label("Skill Upgrade Test (transient definitions)", headerStyle);
-        IReadOnlyList<SkillDefinition> skills = session.MockUpgradeSkills;
-        for (int i = 0; i < skills.Count; i++)
-        {
-            SkillDefinition skill = skills[i];
-            int level = session.Progression.SkillUpgrades.GetLevel(skill);
-            int target = level + 1;
-            bool hasQuote = SkillUpgradeService.TryGetUpgradeCost(skill, target, out int cost);
-
-            GUILayout.BeginHorizontal(GUI.skin.box);
-            GUILayout.Label($"{skill.SkillName} [{skill.ActionType}] Lv{level}/2", bodyStyle, GUILayout.ExpandWidth(true));
-            GUILayout.Label(hasQuote ? $"Next {cost}G" : "Next: UNSET", hasQuote ? bodyStyle : warningStyle, GUILayout.Width(120f));
-            GUI.enabled = hasQuote && level < 2;
-            int index = i;
-            if (GUILayout.Button("Upgrade", GUILayout.Width(90f)))
+            if (damaged)
             {
-                session.TryUpgradeMockSkill(index, out string message);
+                GUILayout.BeginHorizontal();
+                for (int i = 0; i < session.Avatar.Parts.Count; i++)
+                {
+                    RunFlowTestPart part = session.Avatar.Parts[i];
+                    GUI.enabled = part.State != RunFlowTestPartState.Normal;
+                    bool selected = maintenancePartIndex == i;
+                    if (GUILayout.Button($"{(selected ? "▶ " : string.Empty)}{part.Name}: {part.State}", GUILayout.Height(30f)))
+                        maintenancePartIndex = i;
+                }
+                GUI.enabled = true;
+                GUILayout.EndHorizontal();
+            }
+
+            if (GUILayout.Button("정비 받기 (무료)", GUILayout.Height(38f)))
+            {
+                session.TryShopMaintenance(damaged ? maintenancePartIndex : -1, out string message);
                 lastAction = message;
             }
-            GUI.enabled = true;
+        }
+        else
+        {
+            GUILayout.Label("이번 방문의 정비를 받았습니다.", smallStyle);
+        }
+
+        GUILayout.Space(6f);
+        DrawSkillSwap();
+        GUILayout.EndVertical();
+    }
+
+    // 스킬 교체 UI 상태 — 고른 라인과 바꿀 장착 칸(null = 빈 칸에 새로 끼우기)
+    private ActionType swapLine = ActionType.NormalAttack;
+    private SkillDefinition swapTarget;
+    private bool swapSlotChosen;
+
+    private void DrawSkillSwap()
+    {
+        GUILayout.Label("스킬 교체 — 보유 사본을 장착 칸에 끼운다", headerStyle);
+        CharacterSkillLoadoutRuntime loadout = session.SkillLoadout;
+        if (loadout == null)
+        {
+            GUILayout.Label("캐릭터 로드아웃을 찾지 못했습니다(Registry prefab 확인).", warningStyle);
+            return;
+        }
+
+        foreach (ActionType line in RunSkillRewardService.OfferLines)
+        {
+            IReadOnlyList<SkillDefinition> equipped = loadout.GetEquipped(line);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label(RunFlowTestSession.GetLineName(line), bodyStyle, GUILayout.Width(60f));
+            for (int i = 0; i < equipped.Count; i++)
+            {
+                SkillDefinition skill = equipped[i];
+                bool selected = swapSlotChosen && swapLine == line && ReferenceEquals(swapTarget, skill);
+                string label = $"{(selected ? "▶ " : string.Empty)}{skill.SkillName}" +
+                               RunFlowTestSession.LevelSuffix(loadout.GetEquippedLevel(skill));
+                if (GUILayout.Button(label, GUILayout.Height(30f)))
+                {
+                    swapLine = line;
+                    swapTarget = skill;
+                    swapSlotChosen = true;
+                }
+            }
+            if (equipped.Count < loadout.GetEquipLimit(line))
+            {
+                bool selected = swapSlotChosen && swapLine == line && swapTarget == null;
+                if (GUILayout.Button(selected ? "▶ (빈 칸)" : "(빈 칸)", GUILayout.Height(30f)))
+                {
+                    swapLine = line;
+                    swapTarget = null;
+                    swapSlotChosen = true;
+                }
+            }
             GUILayout.EndHorizontal();
         }
-        GUILayout.EndVertical();
+
+        if (!swapSlotChosen)
+        {
+            GUILayout.Label("바꿀 장착 칸을 고르세요.", smallStyle);
+            return;
+        }
+
+        // 이 라인의 보유 사본 — 다른 칸에 장착 중인 스킬은 뺀다(같은 스킬은 1장만 장착, 13.1)
+        string targetKey = swapTarget != null ? SkillIdentityContract.UniqueKey(swapTarget) : null;
+        int shown = 0;
+        foreach (SkillDefinition skill in RunSkillRewardService.GetOwnedInLine(loadout, swapLine))
+        {
+            string key = SkillIdentityContract.UniqueKey(skill);
+            bool sameAsTarget = key == targetKey;
+            if (loadout.IsEquipped(skill) && !sameAsTarget)
+                continue;
+
+            for (int level = 0; level <= CharacterSkillLoadoutRuntime.MaxSkillLevel; level++)
+            {
+                int count = loadout.GetCopyCount(skill, level);
+                if (count <= 0 || (sameAsTarget && loadout.GetEquippedLevel(skill) == level))
+                    continue;
+
+                shown++;
+                GUILayout.BeginHorizontal(GUI.skin.box);
+                GUILayout.Label($"{skill.SkillName}{RunFlowTestSession.LevelSuffix(level)}  ×{count}", bodyStyle, GUILayout.ExpandWidth(true));
+                int pickLevel = level;
+                SkillDefinition pick = skill;
+                bool equip = GUILayout.Button("끼우기", GUILayout.Width(90f));
+                GUILayout.EndHorizontal();
+                if (equip)
+                {
+                    if (session.TrySwapSkill(swapTarget, pick, pickLevel, out string message))
+                        swapSlotChosen = false;
+                    lastAction = message;
+                    return;
+                }
+            }
+        }
+
+        if (shown == 0)
+            GUILayout.Label("끼울 수 있는 보유 사본이 없습니다.", smallStyle);
     }
 
     private void DrawBossNode()
@@ -725,7 +941,8 @@ public sealed class RunFlowTestHarness : MonoBehaviour
                 if (GUILayout.Button("Simulate Boss Victory → Build Class Item 3-Choice", GUILayout.Height(48f)))
                 {
                     session.PrepareBossClassOffer();
-                    lastAction = "Boss victory -> class item offer";
+                    session.PrepareSkillRewardOffer();   // 스킬 3택 1 먼저, 그다음 직업 아이템 3택 1
+                    lastAction = "Boss victory -> skill offer + class item offer";
                 }
             }
             else
@@ -923,9 +1140,9 @@ public sealed class RunFlowTestHarness : MonoBehaviour
             RunFlowTestNodeType.GoldNode => "0916 CURRENT: 골드 2.5n×0.9~1.1.",
             RunFlowTestNodeType.Encounter => "CURRENT SCAFFOLD: 조우는 스킬 획득 경로로 존재하지만 세부 이벤트/보상표가 현재 MD에 없음.",
             RunFlowTestNodeType.MysteryLegacyRouter => "LEGACY ONLY: 구 XLSM의 물음표 분기. 현재 정본 규칙으로 하드코딩하지 않음.",
-            RunFlowTestNodeType.GoldShop => "0916 CURRENT: 매대 5~6칸, 전 티어, 골드 구매, 판매 33%, 리롤마다 비용 x1.5.",
-            RunFlowTestNodeType.HealthShop => "0916 CURRENT: 별도 체력 상점. MaxHP +1 = CurrentHP 3. CurrentHP→Gold 환율은 (미정).",
-            RunFlowTestNodeType.Maintenance => "0916 CURRENT: 75G = 부위 1곳 상태 회복 + 최대HP 25% 회복 + 스킬 강화 진입점.",
+            RunFlowTestNodeType.GoldShop => "16.3: 입장 시 무료 정비 1회 + 스킬 교체 · 매대 5~6칸, 전 티어, 골드 구매, 판매 33%, 리롤마다 비용 x1.5.",
+            RunFlowTestNodeType.HealthShop => "16.3 제련소: 입장 시 무료 정비 1회 + 스킬 교체 · 무료 사본 1회 · 스킬 강화(합성 · 골드) · 스킬 교환 · 스킬 매대 3칸(리롤 없음). 체력 상품 없음.",
+            RunFlowTestNodeType.Maintenance => "(폐지 11-28) 정비는 상점 입장 시 무료 1회로 옮겼다.",
             RunFlowTestNodeType.BossBattle => "0916 CURRENT: Stage 1·2 보스는 직업 아이템 3택1, 스테이지 클리어 시 HP 전회복. Stage 3 종료 흐름은 구 맵 기획을 테스트 shell에만 사용.",
             _ => string.Empty
         };
@@ -942,7 +1159,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         {
             RunFlowTestNodeType.MysteryLegacyRouter => "\n[LEGACY TEST]",
             RunFlowTestNodeType.Encounter => "\n[SCAFFOLD]",
-            RunFlowTestNodeType.HealthShop => "\n[UNSET RATE SAFE]",
+
             _ => string.Empty
         };
         return RunFlowTestSession.GetNodeDisplayName(node) + suffix;
