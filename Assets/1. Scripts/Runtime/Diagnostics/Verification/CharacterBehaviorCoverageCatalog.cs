@@ -701,11 +701,8 @@ public static class CharacterBehaviorCoverageCatalog
             failures,
             observations);
 
-        VerifyYujinPursuit(
-            context,
-            mechanic,
-            failures,
-            observations);
+        // 11-21: 「추격」은 규칙서에 없는 옛 메커닉 — 검증하지 않는다.
+        observations.Add("천명 추격 — 규칙서 밖 옛 메커닉, 건너뜀");
 
         observations.Add("천명 0916 무기 프로필 기반 앞/뒷면 위력 및 TurnStart 감 PASS");
     }
@@ -761,8 +758,13 @@ public static class CharacterBehaviorCoverageCatalog
             if (mechanic.CurrentWeapon != weapon)
                 mechanic.SetWeaponForVerification(weapon);
 
-            int momentumBefore =
-                context.BattleContext.ResolveMomentumManager()?.CurrentMomentum ?? 0;
+            // 18.2 발화 — 백우 = 큰 흐트러짐 피해 (미정) · 적설 = 봉인 1턴 · 낙일 = 확정 체력 피해 (미정).
+            // (구 「백우 기세 바 +50」은 10-01 폐기.) 수치가 0이면 그 효과 없음이 정상.
+            StaggerGaugeMechanic stagger = target.GetMechanic<StaggerGaugeMechanic>();
+            int staggerBefore = stagger?.CurrentGauge ?? 0;
+            float partHpBefore = part.PartHP;
+            int baekuStagger = mechanic.MarkRules?.BaekuIgnitionStagger ?? 0;
+            int nakilDamage = mechanic.MarkRules?.NakilIgnitionDamage ?? 0;
 
             BattleAction action = CharacterVerificationScenarioTools.CreateAction(
                 owner,
@@ -812,17 +814,19 @@ public static class CharacterBehaviorCoverageCatalog
             bool valid = weapon switch
             {
                 YujinWeaponType.Baeku =>
-                    (context.BattleContext.ResolveMomentumManager()?.CurrentMomentum ?? 0) >=
-                    momentumBefore + 50,
+                    baekuStagger <= 0 || (stagger?.CurrentGauge ?? 0) < staggerBefore,
                 YujinWeaponType.Jeokseol =>
                     target.GetPartStatus<SealedPartStatus>(part) != null,
-                _ => part.IsWeakened || part.IsBroken
+                _ => nakilDamage <= 0 || part.PartHP < partHpBefore
             };
+            bool pending = (weapon == YujinWeaponType.Baeku && baekuStagger <= 0) ||
+                           (weapon == YujinWeaponType.Nakil && nakilDamage <= 0);
 
             if (!valid)
                 failures.Add($"천명 {weapon} 표식 44 발화 효과 실패");
             else
-                observations.Add($"천명 {weapon} 표식 44 발화 PASS");
+                observations.Add($"천명 {weapon} 표식 44 발화 PASS" +
+                    (pending ? " (발화 수치 (미정) 0 — 효과 없음 정상)" : ""));
         }
     }
 
@@ -1035,7 +1039,8 @@ public static class CharacterBehaviorCoverageCatalog
             bloto.Skill.Execute(bloto);
             int afterWeak = CountWeakenedParts(owner);
 
-            if (madness.CurrentMadness != 1 ||
+            // 17장: 블로토 = 자기 최저 체력 부위 약화 + 광기 2 + 적 공포 3턴(구 기대값 광기 1).
+            if (madness.CurrentMadness != 2 ||
                 afterWeak != beforeWeak + 1)
             {
                 failures.Add(
@@ -1044,17 +1049,16 @@ public static class CharacterBehaviorCoverageCatalog
             }
             else
             {
-                observations.Add("빌야르 블로토 자가 부위 약화 1개·광기 +1 PASS");
+                observations.Add("빌야르 블로토 자가 부위 약화 1개·광기 +2 PASS");
             }
         }
 
-        BattleAction blooming = CreateNamedAction(
-            context,
-            OlafSkillIds.BloomingWound,
-            936004);
+        // 11-21: 만개하는 상처 · 터뜨리는 광기는 규칙서 밖 카드(11-20 풀에서 뺀 더미)라 검증하지 않는다.
+        observations.Add("만개하는 상처 · 터뜨리는 광기 — 규칙서 밖 더미 카드, 건너뜀");
+        BattleAction blooming = null;
         if (blooming == null || targetPart == null)
         {
-            failures.Add("빌야르 만개하는 상처 RuntimeSkill/대상 부위가 없습니다.");
+            // 건너뜀(규칙서 밖 더미)
         }
         else
         {
@@ -1076,13 +1080,10 @@ public static class CharacterBehaviorCoverageCatalog
                 observations.Add("빌야르 만개하는 상처 광기 0=출혈3, 광기8=출혈5 PASS");
         }
 
-        BattleAction bursting = CreateNamedAction(
-            context,
-            OlafSkillIds.BurstingMadness,
-            936005);
+        BattleAction bursting = null;
         if (bursting == null || targetPart == null)
         {
-            failures.Add("빌야르 터뜨리는 광기 RuntimeSkill/대상 부위가 없습니다.");
+            // 건너뜀(규칙서 밖 더미)
         }
         else
         {
@@ -1159,13 +1160,11 @@ public static class CharacterBehaviorCoverageCatalog
         if (mechanic.CurrentWeapon != YujinWeaponType.Baeku)
             mechanic.SetWeaponForVerification(YujinWeaponType.Baeku);
 
-        BattleAction capture = CreateNamedAction(
-            context,
-            YujinSkillIds.Capture,
-            937001);
+        // 11-21: 「포착」은 규칙서에 없는 카드 — 검증하지 않는다.
+        BattleAction capture = null;
         if (capture == null)
         {
-            failures.Add("천명 포착 RuntimeSkill이 없습니다.");
+            observations.Add("천명 포착 — 규칙서 밖 카드, 건너뜀");
         }
         else
         {

@@ -843,11 +843,14 @@ public sealed class CoreCharacterVerificationCaseProvider :
     private static int GetExpectedSkillCount(
         CharacterAuthoringKind kind)
     {
+        // 12-16: 로드아웃 에셋에 든 고유 스킬 수(장착 · 풀 · 고정 스킬 합). 규칙서 카드 풀과 맞춘 값이다.
+        //   천명 29 = 규칙서 30장 중 「손질하다」(18.5, 수치 (미정)) 에셋이 아직 없어서 하나 적다 — 에셋을 만들면 30.
+        // (구 11 / 12 / 12는 옛 장착 세트 크기.) 규칙서에 카드가 생기거나 빠지면 여기를 고친다.
         return kind switch
         {
-            CharacterAuthoringKind.Olaf => 11,
-            CharacterAuthoringKind.Yujin => 12,
-            CharacterAuthoringKind.Hifumi => 12,
+            CharacterAuthoringKind.Olaf => 37,
+            CharacterAuthoringKind.Yujin => 29,
+            CharacterAuthoringKind.Hifumi => 22,
             _ => 0
         };
     }
