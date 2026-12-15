@@ -325,7 +325,8 @@ public class SkillEffectCondition
         return types.Count;
     }
 
-    private static bool IsNegative(StatusEffect effect) =>
+    /// <summary>부정적 상태 판정(규칙서 11장) — 조건 검사 · 히후미 물에 흘려보내기가 같이 쓴다.</summary>
+    public static bool IsNegative(StatusEffect effect) =>
         effect is Bleeding || effect is Burn || effect is Stun ||
         effect is WeaknessStatus || effect is DisarmStatus ||
         effect is FractureStatus || effect is RuptureStatus ||

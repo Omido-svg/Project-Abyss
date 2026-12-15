@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: yujin.duel.deadline
-  SkillName: "\uC2DC\uD55C\uC744 \uC815\uD558\uB2E4"
+  SkillName: "\uAEBE\uC5EC \uAC00\uB294 \uC758\uC9C0"
   ActionType: 1
   Color: 2
   BasePowerRule: 1
@@ -44,6 +44,7 @@ MonoBehaviour:
     GrantInfiniteAttackSlotSpeedThisTurn: 0
   AttackWeight:
     Weight: 1
+    TargetingModel: 0
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
@@ -63,6 +64,7 @@ MonoBehaviour:
   ResolvePrestigeInCombat: 0
   OverrideCanClash: 0
   CanClashValue: 0
+  PreparationTiming: 0
   PreparationTier: 0
   ResolverType: 1
   DiceMin: 1

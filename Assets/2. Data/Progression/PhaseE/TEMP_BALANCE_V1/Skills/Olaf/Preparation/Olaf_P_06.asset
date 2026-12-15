@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.preparation.devour_stagger
-  SkillName: "\uD750\uD2B8\uB7EC\uC9D0\uC744 \uC0BC\uD0A4\uB2E4"
+  SkillName: "\uD750\uB9B0 \uC815\uC2E0"
   ActionType: 2
   Color: 2
   BasePowerRule: 1
@@ -44,6 +44,7 @@ MonoBehaviour:
     GrantInfiniteAttackSlotSpeedThisTurn: 0
   AttackWeight:
     Weight: 1
+    TargetingModel: 0
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
@@ -63,6 +64,7 @@ MonoBehaviour:
   ResolvePrestigeInCombat: 0
   OverrideCanClash: 0
   CanClashValue: 0
+  PreparationTiming: 0
   PreparationTier: 1
   ResolverType: 0
   DiceMin: 1

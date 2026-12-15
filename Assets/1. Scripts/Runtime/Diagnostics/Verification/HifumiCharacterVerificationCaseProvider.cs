@@ -187,15 +187,17 @@ public sealed class HifumiCharacterVerificationCaseProvider :
                 continue;
             }
 
+            // 11-24 규칙서 15장 개정 — 규칙서 위력 칸 = 기본 카드(빛 보너스 포함). 강화는 그 위에 더한다
+            int maxLevelBase = PowerFormulaService.ResolveBasePower(definition);
             if (definition.ActionType != contract.Type ||
-                definition.BasePower != contract.Base ||
+                maxLevelBase != contract.Base ||
                 definition.ExchangeRollCount != contract.Rolls ||
                 definition.EnergyCost != contract.Energy ||
                 definition.ResolverType != SkillResolverType.Chinchiro)
             {
                 failures.Add(
                     $"{contract.Id}: Type={definition.ActionType}, " +
-                    $"Base={definition.BasePower}, Rolls={definition.ExchangeRollCount}, " +
+                    $"Base={maxLevelBase}(def {definition.BasePower}), Rolls={definition.ExchangeRollCount}, " +
                     $"Light={definition.EnergyCost}, Resolver={definition.ResolverType}");
             }
         }
@@ -322,16 +324,21 @@ public sealed class HifumiCharacterVerificationCaseProvider :
         if (mechanic == null)
             return context.Fail("HifumiMechanic 존재", "NULL");
 
+        // §19.6 과감한 판단 — 지불 성공이면 C 소비, 실패면 아무것도 내지 않는다.
+        int boldCost = mechanic.CardRules.BoldJudgmentBoneCost;
+        mechanic.SetAdvanceBoneForVerification(0);
         mechanic.SetBoneForVerification(100);
         mechanic.ApplyActionStartCostForVerification(
             HifumiSkillIds.BoldJudgment);
         int boldPaid = mechanic.Bone;
-        bool speedQueued = mechanic.NextTurnSpeedPenaltyQueued;
+        bool boldPaidFlag = mechanic.LastBoldJudgmentPaid == true;
 
-        mechanic.SetBoneForVerification(20);
+        int boldShortStart = UnityEngine.Mathf.Max(0, boldCost - 1);
+        mechanic.SetBoneForVerification(boldShortStart);
         mechanic.ApplyActionStartCostForVerification(
             HifumiSkillIds.BoldJudgment);
         int boldShort = mechanic.Bone;
+        bool boldShortFlag = boldCost == 0 || mechanic.LastBoldJudgmentPaid == false;
 
         mechanic.SetBoneForVerification(80);
         mechanic.ApplyActionStartCostForVerification(
@@ -344,18 +351,19 @@ public sealed class HifumiCharacterVerificationCaseProvider :
         int recklessShort = mechanic.Bone;
 
         bool valid =
-            boldPaid == 60 &&
-            boldShort == 40 &&
-            speedQueued &&
+            boldPaid == 100 - boldCost &&
+            boldPaidFlag &&
+            boldShort == boldShortStart &&
+            boldShortFlag &&
             recklessPaid == 40 &&
             recklessShort == 160;
 
         return valid
             ? context.Pass(
-                "과감 100→60 / 부족20→40 / 무모80→40 / 부족60→160",
+                $"과감 100→{100 - boldCost} / 부족{boldShortStart}→{boldShortStart} / 무모80→40 / 부족60→160",
                 $"{boldPaid}/{boldShort}/{recklessPaid}/{recklessShort}")
             : context.Fail(
-                "과감 100→60 / 부족20→40 / 무모80→40 / 부족60→160",
+                $"과감 100→{100 - boldCost} / 부족{boldShortStart}→{boldShortStart} / 무모80→40 / 부족60→160",
                 $"{boldPaid}/{boldShort}/{recklessPaid}/{recklessShort}");
     }
 
@@ -459,10 +467,11 @@ public sealed class HifumiCharacterVerificationCaseProvider :
         mechanic.ExecuteSkillForVerification(
             HifumiSkillIds.Trick);
 
+        // §19.8(11-19): 선택 없이 발동하면 시고로 고정(구 아라시).
         bool forcedArashi =
             mechanic.TryGetForcedChinchiro(
                 out ChinchiroCombination first) &&
-            first == ChinchiroCombination.Arashi;
+            first == ChinchiroCombination.Shigoro;
 
         mechanic.SetTrickOutcomeForTurn(true);
 
@@ -485,7 +494,7 @@ public sealed class HifumiCharacterVerificationCaseProvider :
             : context.Fail(
                 "도박수/올인/속임수 계약",
                 $"Gambler={gambler}, AllInBest={allInBest}, " +
-                $"AllInBust={allInBust}, TrickA={forcedArashi}, TrickH={forcedHifumi}");
+                $"AllInBust={allInBust}, TrickShigoro={forcedArashi}, TrickH={forcedHifumi}");
     }
 
     private static CharacterVerificationCaseResult VerifyGauge(

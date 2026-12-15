@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: yujin.normal.ace_in_the_hole
-  SkillName: "\uBBFF\uB294 \uAD6C\uC11D"
+  SkillName: "\uB0B4 \uAC10\uC740 \uD2C0\uB9AC\uC9C0 \uC54A\uC544"
   ActionType: 0
   Color: 1
   BasePowerRule: 1
@@ -44,6 +44,7 @@ MonoBehaviour:
     GrantInfiniteAttackSlotSpeedThisTurn: 0
   AttackWeight:
     Weight: 1
+    TargetingModel: 0
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
@@ -63,6 +64,7 @@ MonoBehaviour:
   ResolvePrestigeInCombat: 0
   OverrideCanClash: 0
   CanClashValue: 0
+  PreparationTiming: 0
   PreparationTier: 0
   ResolverType: 1
   DiceMin: 1

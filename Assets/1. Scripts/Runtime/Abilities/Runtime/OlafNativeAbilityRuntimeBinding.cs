@@ -216,9 +216,9 @@ namespace ProjectAbyss.Abilities
                     // ClashManager extends the already resolved exchange by
                     // one-sided actions through its normal RNG/damage pipeline.
                     var dealt=context.DamageContext;
+                    // 17.2: 처치는 연쇄 조건이 아니다(11-21 사용자).
                     return dealt!=null&&(dealt.WasWeakened||
-                        dealt.WasBroken||dealt.OpenedVulnerabilityWindow||
-                        dealt.WasKilled);
+                        dealt.WasBroken||dealt.OpenedVulnerabilityWindow);
                 case OlafNativeOperation.ActivateAdjustedMaxSpeedIfLastStand:
                     if(!rule.CanUse(context.SkillDefinition))return false;
                     rule.ActivateCanonicalLastResistance();
@@ -297,9 +297,10 @@ namespace ProjectAbyss.Abilities
                     return ApplyStatus(context,owner,null,StatusEffectId.Strength,
                         amount>=10?3:amount>=5?2:1,op.Duration,true);
                 case OlafNativeOperation.BloodPriceStrengthByOwnerBleeding:
+                    // 규칙서 17.3 상처가 깊을수록 — 구간별 힘(1 · 2 · 3)을 즉시, 1턴.
                     int own=rule.GetOwnerBleedingTotal();
                     return ApplyStatus(context,owner,null,StatusEffectId.Strength,
-                        own>=10?3:own>=5?2:1,3,true);
+                        own>=10?3:own>=5?2:1,1,false);
                 case OlafNativeOperation.ConsumeTargetBleedingForEnergy:
                     if(target==null||!rule.TryConsumeBleeding(target,part,
                        Mathf.Max(1,value)))return false;

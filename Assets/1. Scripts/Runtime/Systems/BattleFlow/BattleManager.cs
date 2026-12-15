@@ -284,6 +284,11 @@ public class BattleManager : MonoBehaviour
                                 new SkillUpgradeState()
             };
 
+        // 12-01 사본 모델 — 장착한 스킬의 강화 단계는 플레이어 로드아웃의 사본이 정한다.
+        // 런이 SkillUpgradeState를 전투마다 공유하므로 매 전투 묶음을 갱신한다(없으면 해제).
+        BattleContext.SkillUpgrades.EquippedSource =
+            player?.CombatRulesRuntime?.Loadout;
+
         BattleContext.EffectResolver =
             new BattleEffectResolver(BattleContext);
     }

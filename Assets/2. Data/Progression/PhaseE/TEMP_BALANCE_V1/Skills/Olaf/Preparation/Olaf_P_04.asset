@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.preparation.calm_madness
-  SkillName: "\uAD11\uAE30\uB97C \uAC00\uB77C\uC549\uD788\uB2E4"
+  SkillName: "\uAD11\uAE30\uB97C \uC7AC\uC6B0\uB2E4"
   ActionType: 2
   Color: 2
   BasePowerRule: 1
@@ -44,6 +44,7 @@ MonoBehaviour:
     GrantInfiniteAttackSlotSpeedThisTurn: 0
   AttackWeight:
     Weight: 1
+    TargetingModel: 0
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
@@ -63,6 +64,7 @@ MonoBehaviour:
   ResolvePrestigeInCombat: 0
   OverrideCanClash: 0
   CanClashValue: 0
+  PreparationTiming: 0
   PreparationTier: 1
   ResolverType: 0
   DiceMin: 1

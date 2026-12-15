@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public enum RunFlowTestPhase
@@ -130,6 +131,29 @@ public sealed class RunFlowTestAvatarState
             else
                 part.CurrentHp = Mathf.Max(1f, part.MaximumHp);
         }
+    }
+
+    /// <summary>
+    /// 일회성 런 증강 「현재 체력 회복」 — 모든 부위가 자기 최대 HP의 N%만큼 회복(최대치를 넘지 않음).
+    /// 전체 HP도 최대의 N% 회복. 파괴 부위는 회복 대상이 아니고(FullHeal과 같은 규칙) 약화 상태는 그대로 둔다.
+    /// 반환 = 전체 HP 회복량.
+    /// </summary>
+    public int HealPercent(int percent)
+    {
+        percent = Mathf.Clamp(percent, 0, 100);
+        int before = CurrentHp;
+        CurrentHp = Mathf.Clamp(CurrentHp + Mathf.FloorToInt(MaximumHp * percent / 100f), 1, MaximumHp);
+
+        for (int i = 0; i < parts.Count; i++)
+        {
+            RunFlowTestPart part = parts[i];
+            if (!part.HasExactHp || part.State == RunFlowTestPartState.Broken)
+                continue;
+
+            part.CurrentHp = Mathf.Min(part.MaximumHp, part.CurrentHp + part.MaximumHp * percent / 100f);
+        }
+
+        return CurrentHp - before;
     }
 
     public void SetCurrentHpFromBattle(int currentHp)
@@ -308,7 +332,110 @@ public sealed class RunFlowTestSession : IDisposable
     public int MockEliteBonusRewardCount { get; private set; }
     public bool RunCompleted { get; private set; }
 
+    // 11-24 스테이지 맵(RunMapGenerator). 현재 위치 = (MapFloor, MapIndex) · 시작 전 MapFloor = −1
+    public RunMap Map { get; private set; }
+    public int MapFloor { get; private set; } = -1;
+    public int MapIndex { get; private set; }
+    public int RunSeed { get; set; } = Environment.TickCount;
+    public bool AwaitingBossShopChoice { get; private set; }
+    public IReadOnlyList<RunMapNode> ReachableMapNodes =>
+        RunMapGenerator.Reachable(Map, MapFloor, MapIndex);
+
+    public void GenerateStageMap()
+    {
+        Map = RunMapGenerator.Generate(Progression.Stage, RunSeed * 31 + Progression.Stage);
+        MapFloor = -1; MapIndex = 0; AwaitingBossShopChoice = false;
+        var errors = RunMapGenerator.Validate(Map);
+        Log($"Stage {Progression.Stage} 맵 생성: 분기 {Map.BranchFloorCount}층 + 상점 + 보스 · 시드 {Map.Seed}" +
+            (errors.Count > 0 ? " · ⚠ 규칙 위반 " + string.Join(", ", errors) : ""));
+    }
+
+    /// <summary>맵 위에서 갈 수 있는 노드로 이동해 진입한다. 물음표는 들어갈 때 조우 / 골드 50:50(시드).</summary>
+    public bool EnterMapNode(RunMapNode node)
+    {
+        if (Map == null || node == null || !ReachableMapNodes.Contains(node)) return false;
+        MapFloor = node.Floor; MapIndex = node.Index;
+        switch (node.Type)
+        {
+            case RunMapNodeType.NormalBattle: EnterNode(RunFlowTestNodeType.NormalBattle); break;
+            case RunMapNodeType.EliteBattle: EnterNode(RunFlowTestNodeType.EliteBattle); break;
+            case RunMapNodeType.TurnLimitBattle: EnterNode(RunFlowTestNodeType.TurnLimitBattle); break;
+            case RunMapNodeType.GoldShop: EnterNode(RunFlowTestNodeType.GoldShop); break;
+            case RunMapNodeType.HealthShop: EnterNode(RunFlowTestNodeType.HealthShop); break;
+            case RunMapNodeType.Boss: EnterNode(RunFlowTestNodeType.BossBattle); break;
+            case RunMapNodeType.Mystery:
+                var rng = new System.Random(Map.Seed * 997 + node.Floor * 31 + node.Index);
+                bool encounter = rng.Next(2) == 0;
+                Log("물음표 → " + (encounter ? "조우(이벤트 미작성)" : "골드 노드"));
+                EnterNode(encounter ? RunFlowTestNodeType.Encounter : RunFlowTestNodeType.GoldNode);
+                break;
+            case RunMapNodeType.BossShop:
+                AwaitingBossShopChoice = true;   // 보스 직전 고정 상점 — 골드 / 체력 중 플레이어가 고른다
+                Log("보스 직전 고정 상점 — 골드 상점 / 체력 상점 선택");
+                break;
+        }
+        return true;
+    }
+
+    public void ChooseBossShop(bool goldShop)
+    {
+        if (!AwaitingBossShopChoice) return;
+        AwaitingBossShopChoice = false;
+        EnterNode(goldShop ? RunFlowTestNodeType.GoldShop : RunFlowTestNodeType.HealthShop);
+    }
+
     public IReadOnlyList<RunItemDefinition> CurrentShopOffer => currentShopOffer;
+    // 11-24 증강 상점 — 아이템 상점과 별도 페이지 · 리롤 독립
+    public RunAugmentShop AugmentShop { get; private set; }
+
+    // 11-24 턴제한 전투 보상 — 런 증강 3택 1(시트 풀 · 티어 확률 60/30/10 임시 · 일회성 포함)
+    private readonly List<RunAugmentDefinition> pendingAugmentOffer = new();
+    private RunAugmentOfferService augmentOffers;
+    public IReadOnlyList<RunAugmentDefinition> PendingAugmentOffer => pendingAugmentOffer;
+
+    public void PrepareTurnLimitAugmentOffer()
+    {
+        augmentOffers ??= new RunAugmentOfferService(Progression.Seed ^ 0x5A17);
+        pendingAugmentOffer.Clear();
+        pendingAugmentOffer.AddRange(augmentOffers.CreateTurnLimitOffer(3));
+        Log($"턴제한 보상: 증강 3택 1 — {string.Join(" / ", pendingAugmentOffer.ConvertAll(a => $"[{a.Tier}]{a.DisplayName}"))}");
+    }
+
+    public bool TryPickAugment(int index, out string message)
+    {
+        message = string.Empty;
+        if (index < 0 || index >= pendingAugmentOffer.Count) { message = "잘못된 증강 선택입니다."; return false; }
+        RunAugmentDefinition aug = pendingAugmentOffer[index];
+        if (aug.IsOneShot)
+        {
+            switch (aug.Effect)
+            {
+                case RunAugmentEffect.GoldInstant:
+                    Progression.AddGold(aug.Value);
+                    message = $"일회성 증강 [{aug.DisplayName}]: +{aug.Value}G";
+                    break;
+                case RunAugmentEffect.HealPercent:
+                    int heal = Avatar.HealPercent(aug.Value);
+                    message = $"일회성 증강 [{aug.DisplayName}]: 전체 HP +{heal} · 모든 부위 최대 HP의 {aug.Value}% 회복(파괴 부위 제외)";
+                    break;
+                case RunAugmentEffect.RandomPick:
+                    augmentOffers ??= new RunAugmentOfferService(Progression.Seed ^ 0x5A17);
+                    var got = augmentOffers.ResolveRandomPick(aug);
+                    foreach (var g in got) Progression.Augments.Add(g);
+                    message = $"일회성 증강 [{aug.DisplayName}]: " + string.Join(", ", got.ConvertAll(g => $"[{g.Tier}]{g.DisplayName}"));
+                    break;
+            }
+        }
+        else
+        {
+            Progression.Augments.Add(aug);
+            message = $"증강 획득: [{aug.Tier}] {aug.DisplayName} ({aug.Description})";
+        }
+        pendingAugmentOffer.Clear();
+        Log(message);
+        BackToNodeMap();
+        return true;
+    }
     public IReadOnlyList<RunItemDefinition> CurrentBossOffer => currentBossOffer;
     public IReadOnlyList<string> History => history;
     public IReadOnlyList<SkillDefinition> MockUpgradeSkills => mockUpgradeSkills;
@@ -362,8 +489,12 @@ public sealed class RunFlowTestSession : IDisposable
         MockSkillCount = 0;
         MockEliteBonusRewardCount = 0;
         RunCompleted = false;
+        Map = null; MapFloor = -1; MapIndex = 0; AwaitingBossShopChoice = false;
         ActiveNode = null;
         currentShopOffer.Clear();
+        AugmentShop = null;
+        pendingAugmentOffer.Clear();
+        augmentOffers = null;
         currentBossOffer.Clear();
         history.Clear();
         Phase = RunFlowTestPhase.CharacterSelect;
@@ -390,6 +521,7 @@ public sealed class RunFlowTestSession : IDisposable
         SelectedEmotion = emotion;
         Phase = RunFlowTestPhase.NodeMap;
         Log($"감정 선택: {GetEmotionDisplayName(emotion)}");
+        GenerateStageMap();
     }
 
     public void SetStage(int stage)
@@ -405,7 +537,11 @@ public sealed class RunFlowTestSession : IDisposable
         Log($"노드 진입: {GetNodeDisplayName(node)}");
 
         if (node == RunFlowTestNodeType.GoldShop)
+        {
             RefreshGoldShopOffer();
+            if (AugmentShop == null) AugmentShop = new RunAugmentShop(Progression.Seed);
+            else AugmentShop.Open();
+        }
         else if (node == RunFlowTestNodeType.BossBattle)
             currentBossOffer.Clear();
     }
@@ -515,7 +651,7 @@ public sealed class RunFlowTestSession : IDisposable
         }
 
         currentShopOffer.RemoveAt(index);
-        message = $"구매 완료: {item.DisplayName} ({ItemEconomy.GetPrice(item.Tier)}G)";
+        message = $"구매 완료: {item.DisplayName} ({Mathf.FloorToInt(ItemEconomy.GetPrice(item.Tier) * Progression.Augments.ShopPriceMultiplier)}G)";
         Log(message);
         return true;
     }
@@ -567,7 +703,7 @@ public sealed class RunFlowTestSession : IDisposable
     public int GetNextRerollCost()
     {
         float multiplier = Mathf.Pow(ItemEconomy.RerollCostMultiplier, GoldShopRerollCount);
-        return Mathf.Max(0, Mathf.FloorToInt(Mathf.Max(0, TestRerollBaseCost) * multiplier));
+        return Mathf.Max(0, Mathf.FloorToInt(Mathf.Max(0, TestRerollBaseCost) * multiplier * Progression.Augments.RerollCostMultiplier));
     }
 
     public void EnableTestOnlyCurrentHpGoldRate(bool enabled)
@@ -623,6 +759,7 @@ public sealed class RunFlowTestSession : IDisposable
         int clearedStage = Progression.Stage;
         Avatar.FullHeal();
         Progression.AdvanceStage();
+        GenerateStageMap();
         currentBossOffer.Clear();
         ActiveNode = null;
         Phase = RunFlowTestPhase.NodeMap;

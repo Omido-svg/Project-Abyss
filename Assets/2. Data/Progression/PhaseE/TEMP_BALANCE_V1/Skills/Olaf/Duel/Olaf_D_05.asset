@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.blood_charge
-  SkillName: "\uD53C\uC758\uB3CC\uC9C4"
+  SkillName: "\uC2A4\uBE48\uD4D4\uD0B9"
   ActionType: 1
   Color: 1
   BasePowerRule: 3
-  BasePower: 12
+  BasePower: 9
   BasePowerFlatAdjustment: 0
   PhysicalType: 0
   CanBreakPart: 0
@@ -44,6 +44,7 @@ MonoBehaviour:
     GrantInfiniteAttackSlotSpeedThisTurn: 0
   AttackWeight:
     Weight: 1
+    TargetingModel: 0
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
@@ -61,10 +62,10 @@ MonoBehaviour:
   - Index: 0
     Type: 0
     OverridePhysicalType: 1
-    PhysicalType: 0
+    PhysicalType: 2
     DiceMode: 0
-    MinPower: 14
-    MaxPower: 21
+    MinPower: 12
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -89,7 +90,7 @@ MonoBehaviour:
     OverridePhysicalType: 1
     PhysicalType: 0
     DiceMode: 0
-    MinPower: 10
+    MinPower: 9
     MaxPower: 17
     RngSource: 0
     CoinFrontChance: 0.5
@@ -122,6 +123,7 @@ MonoBehaviour:
   ResolvePrestigeInCombat: 0
   OverrideCanClash: 0
   CanClashValue: 0
+  PreparationTiming: 0
   PreparationTier: 0
   ResolverType: 0
   DiceMin: 1
@@ -228,7 +230,7 @@ MonoBehaviour:
     RollNumber: 1
   Effects: []
   OverrideEnergyCost: 1
-  EnergyCost: 1
+  EnergyCost: 0
   UpgradeProfile: {fileID: 11400000, guid: b7fc84a379a3cad4d88af76469fe8c69, type: 2}
   OverrideResourceRules: 0
   RequireFullPrestige: 0

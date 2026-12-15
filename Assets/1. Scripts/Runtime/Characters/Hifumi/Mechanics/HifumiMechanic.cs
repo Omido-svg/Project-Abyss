@@ -55,6 +55,7 @@ public sealed class HifumiMechanic :
     IFervorTurnEndGainModifier,
     IForcedRollFailureRule,
     IForcedRollJudgmentRule,
+    IActionPlanningChoiceRule,
     IExchangeContinuationRule, IAbilityExecutionScopeProvider
 {
     public HifumiCounterExecutionContext CurrentCounterExecution { get; private set; }
@@ -72,10 +73,17 @@ public sealed class HifumiMechanic :
     public const int MaxBoneTier = 5;
     public const int BloomThreshold = 500;
     public const int HifumiSelfDamage = 60;
+    public const int CleanseAllBoneCost = 100;     // 19.5 물에 흘려보내기
+    public const int RecklessBetThreshold = 70;    // 19.5 모 아니면 도 문턱
+    public const int RecklessBetBoneCost = 70;
+    public const int RecklessBetAdvanceGain = 40;
+    public const int RecklessBetFractureAmount = 3;
+    public const int RaiseStakePowerCap = 4;       // 19.5 웃돈 위력 누적 상한
+    public const int RaiseStakeBonePayment = 30;
 
     private const int DuelCounterBasePower = 8;
-    private const int NormalCounterBasePower = 4;
-    private const int HifumiBasePowerBonus = 1;
+    public const int NormalCounterBasePower = 4;
+    public const int HifumiBasePowerBonus = 1;
     private const int CounterSafetyLimit = 64;
 
     private int bone;
@@ -131,7 +139,7 @@ public sealed class HifumiMechanic :
 
     private bool pokerFaceActive;
     private bool engraveBoneActive;
-    private bool nextTurnSpeedPenalty;
+    private bool? lastBoldJudgmentPaid;
     private bool boldJudgmentTracking;
     private int boldJudgmentHpDamageTaken;
     private int boldJudgmentStaggerDamageTaken;
@@ -152,7 +160,8 @@ public sealed class HifumiMechanic :
     private int governorActivePenalty;
     private int governorVerificationPenalty = -1;
 
-    private readonly Dictionary<long, int>
+    // §19.3(11-19): 합(맞붙은 교환)에서 나온 대실패의 교환 번호 — 그 교환의 반격 굴림이 강화 반격이 된다.
+    private readonly Dictionary<long, HashSet<int>>
         catastropheCounterBonusByAction = new();
 
     // J 굴림 도감: 같은 합에서 나온 대실패 하나당 그 합의 모든 반격 굴림 위력 +1.
@@ -177,7 +186,7 @@ public sealed class HifumiMechanic :
     public void DisableR6DeferredCounters() => deferCountersToR6=false;
 
     private bool TryQueueR6Counter(BattleAction source,Character target,
-        BodyPart part,int count,bool reward,int bonus,
+        BodyPart part,IReadOnlyList<bool> rolls,bool reward,int bonus,
         ProjectAbyss.Abilities.ReactionTimingCheckpoint checkpoint)
     {
         var service=battleContext?.Services;
@@ -185,7 +194,7 @@ public sealed class HifumiMechanic :
         var registry=service?.SpecialistReactionRegistry;
         if(!deferCountersToR6 || scheduler==null || registry==null ||
            source==null || source.ActionId<=0 || target==null ||
-           count<=0 || owner==null)
+           rolls==null || rolls.Count<=0 || owner==null)
             return false;
         long id=scheduler.AllocateRequestId();
         var skillId=source.Skill?.Definition?.SkillId ??
@@ -199,7 +208,7 @@ public sealed class HifumiMechanic :
                 source.OwnerPart!=null && !source.OwnerPart.IsBroken &&
                 target!=null && !target.IsDead &&
                 (part==null || part.Owner==target && !part.IsBroken),
-            () => ResolveCounterSequence(source,target,part,count,reward,bonus),
+            () => ResolveCounterSequence(source,target,part,rolls,reward,bonus),
             out var reason);
         if(!registered)
         {
@@ -250,7 +259,11 @@ public sealed class HifumiMechanic :
 
     public bool GovernorQueued => governorQueued;
     public int ActiveGovernorPenalty => governorActivePenalty;
-    public bool NextTurnSpeedPenaltyQueued => nextTurnSpeedPenalty;
+    /// <summary>마지막 과감한 판단의 사용시 뼈 지불 결과. null = 이번 전투에 아직 안 씀.</summary>
+    public bool? LastBoldJudgmentPaid => lastBoldJudgmentPaid;
+
+    public HifumiCardRuleSettings CardRules => owner?.Data?.HifumiCardRules ?? unconfiguredCardRules;
+    private readonly HifumiCardRuleSettings unconfiguredCardRules = new();
 
     public string GaugeLabel => "뼈";
     public float GaugeNormalized => (float)bone / MaxBone;
@@ -311,7 +324,7 @@ public sealed class HifumiMechanic :
         localEngraveProgress.Reset();
         pokerFaceActive = false;
         engraveBoneActive = false;
-        nextTurnSpeedPenalty = false;
+        lastBoldJudgmentPaid = null;
         boldJudgmentTracking = false;
         boldJudgmentHpDamageTaken = 0;
         boldJudgmentStaggerDamageTaken = 0;
@@ -408,14 +421,14 @@ public sealed class HifumiMechanic :
             return false;
         }
 
-        // 0922 H 운명을 흔들다는 1·2·3을 공통 대실패로 처리하지 않는다.
-        // 판정값 0의 일반 비교만 수행한다.
-        if (action.Skill?.Definition?.SkillId == HifumiSkillIds.ShakeFate)
-            return false;
-
-        reason = "Hifumi Chinchiro 1·2·3 catastrophe";
-        return true;
+        // §19.3(11-19): 대실패는 더 이상 강제 패배 / 실패가 아니다 — 친치로 값 −18로 정상 판정한다.
+        // 그래서 상대의 승리시 · 히후미의 패배시가 일반 교환과 같은 경로로 돈다.
+        // (0922 H 운명을 흔들다도 원래부터 강제 실패 대상이 아니었다.)
+        return false;
     }
+
+    // §19.3(11-19): 대실패는 일방 굴림에서도 값 −18로 때린다(강제 실패 없음).
+    bool IForcedRollFailureRule.AppliesToOneSidedRoll(BattleAction action) => false;
 
     bool IForcedRollJudgmentRule.TryGetForcedRollJudgment(
         BattleAction action,
@@ -627,19 +640,25 @@ public sealed class HifumiMechanic :
         }
         else if (id == HifumiSkillIds.Trick)
         {
+            // §19.8 속임수 — 발동할 때 고른 결과(시고로 / 대실패)로 그 턴 모든 친치로를 고정.
+            // 선택이 없으면(자동 계획 · 구 경로) 시고로(11-19 사용자 — 자동 선택 기준은 추후).
             trickActive = true;
-            forceTrickFailure = false;
+            forceTrickFailure =
+                action?.Slot?.PlanningChoiceId == TrickChoiceCatastrophe;
         }
         else if (id == HifumiSkillIds.CleanseAll)
         {
-            // 0922 M 구조: 캐릭터 상태만 전부 제거하고 부위 상태는 건드리지 않는다.
-            // 실제 사용은 뼈 비용/빛/굴림 수가 (미정)이므로 CanUseSkill에서 잠겨 있다.
+            // 규칙서 19.5 물에 흘려보내기 — 뼈 100을 크게 치르고(가불 우선) 자신에게 걸린
+            // 부정적 효과를 전부 제거한다. 긍정 효과는 유지, 부위 상태는 대상이 아니다.
+            if (!ConsumeBone(CleanseAllBoneCost))
+                return;
+
             if (owner?.StatusEffects != null)
             {
                 List<StatusEffect> remove = new();
                 foreach (StatusEffect status in owner.StatusEffects)
                 {
-                    if (status != null)
+                    if (status != null && SkillEffectCondition.IsNegative(status))
                         remove.Add(status);
                 }
 
@@ -651,6 +670,39 @@ public sealed class HifumiMechanic :
                 }
             }
         }
+    }
+
+    public void ResolveCounterSequenceForVerification(
+        BattleAction sourceAction,
+        Character target,
+        BodyPart targetPart,
+        IReadOnlyList<bool> counterPool) =>
+        ResolveCounterSequence(sourceAction, target, targetPart, counterPool, false);
+
+    public void ClearTrickForVerification()
+    {
+        trickActive = false;
+        forceTrickFailure = false;
+    }
+
+    public const string TrickChoiceShigoro = "hifumi.trick.shigoro";
+    public const string TrickChoiceCatastrophe = "hifumi.trick.catastrophe";
+
+    // §19.8 속임수 선택지 — 위세 발동 UI · TryExecutePrestige(planningChoiceId)가 쓴다.
+    IReadOnlyList<ActionPlanningChoiceOption> IActionPlanningChoiceRule.GetPlanningChoices(
+        ActionPlanningSkillContext context)
+    {
+        if (context.Owner != owner ||
+            context.Skill?.Definition?.SkillId != HifumiSkillIds.Trick)
+        {
+            return System.Array.Empty<ActionPlanningChoiceOption>();
+        }
+
+        return new[]
+        {
+            new ActionPlanningChoiceOption(TrickChoiceShigoro, "시고로 (4·5·6) — 이번 턴 친치로 +18"),
+            new ActionPlanningChoiceOption(TrickChoiceCatastrophe, "대실패 (1·2·3) — 이번 턴 친치로 −18 · 자해 60 · 뼈 60")
+        };
     }
 
     public void SetTrickOutcomeForTurn(bool forceFailure)
@@ -672,7 +724,7 @@ public sealed class HifumiMechanic :
 
         combination = forceTrickFailure
             ? ChinchiroCombination.Hifumi
-            : ChinchiroCombination.Arashi;
+            : ChinchiroCombination.Shigoro;
         return true;
     }
 
@@ -686,6 +738,15 @@ public sealed class HifumiMechanic :
         bone=(int)System.Math.Min(MaxBone,(long)bone+requested);
         if(CurrentCounterExecution!=null)CurrentCounterExecution.NewlyGrantedResources+=bone-before;
         return LastBoneGrant=new BoneGrantResult(requested,before,bone,reason,cause);
+    }
+
+    /// <summary>
+    /// 동귀어진 자기 피해가 체력 1 문턱에 막혀 0이 됐을 때 — 맞은 것으로 보고 핏값만 피격 적립으로 받는다(11-18 사용자).
+    /// </summary>
+    public void GrantBloodPriceOnlyReceivedHit(ProjectAbyss.Abilities.EffectCause cause = default)
+    {
+        if (bloodPriceThisTurn > 0)
+            GrantBone(bloodPriceThisTurn, BoneGrantReason.ReceivedHit, cause);
     }
 
     public void AddAdvanceBone(int amount)
@@ -821,6 +882,33 @@ public sealed class HifumiMechanic :
         return lostExchanges == 0;
     }
 
+    public int EngraveVictoryProgressForVerification => EngraveProgress?.VictoryProgress ?? 0;
+    public int EngraveDefeatProgressForVerification => EngraveProgress?.DefeatProgress ?? 0;
+    public bool EngraveCompleteBlockTrackingForVerification => engraveCompleteBlockTracking;
+    public int EngraveTrackedHpDamageForVerification => engraveHpDamageTaken;
+    public int EngraveTrackedStaggerDamageForVerification => engraveStaggerDamageTaken;
+
+    public void ResetEngraveTrackingForVerification()
+    {
+        engraveCompleteBlockTracking = false;
+        engraveHpDamageTaken = 0;
+        engraveStaggerDamageTaken = 0;
+    }
+
+    public void SetBloodPriceForVerification(int value) => bloodPriceThisTurn = Mathf.Max(0, value);
+    public void ApplyCatastropheSelfDamageForVerification() => ApplyCatastropheSelfDamage();
+
+    public bool BoldJudgmentTrackingForVerification => boldJudgmentTracking;
+    public int BoldJudgmentTrackedHpDamageForVerification => boldJudgmentHpDamageTaken;
+    public int BoldJudgmentTrackedStaggerDamageForVerification => boldJudgmentStaggerDamageTaken;
+
+    public void ResetBoldJudgmentTrackingForVerification()
+    {
+        boldJudgmentTracking = false;
+        boldJudgmentHpDamageTaken = 0;
+        boldJudgmentStaggerDamageTaken = 0;
+    }
+
     public bool ApplyBoldJudgmentCompleteBlockForVerification(
         int hpDamageTaken,
         int staggerDamageTaken)
@@ -936,14 +1024,6 @@ public sealed class HifumiMechanic :
         recklessBetIncomingDamagePenaltyQueued = 0;
 
         ActivateQueuedGovernor();
-
-        if (nextTurnSpeedPenalty)
-        {
-            owner.AddStatus(
-                new HifumiSpeedPenaltyStatus(),
-                owner);
-            nextTurnSpeedPenalty = false;
-        }
     }
 
     private void ActivateQueuedGovernor()
@@ -1005,25 +1085,39 @@ public sealed class HifumiMechanic :
     {
         if (id == HifumiSkillIds.BoldJudgment)
         {
-            if (!ConsumeBone(40))
-                AddBone(20);
+            // §19.6 사용시 — 뼈 지불 시도(가불 우선). 성공 = 페널티 없음 /
+            // 실패 = 아무것도 내지 않고 다음 턴 속박 N 1턴 예약. 카드 사용은 그대로 진행한다.
+            HifumiCardRuleSettings rules = CardRules;
+            bool paid = ConsumeBone(rules.BoldJudgmentBoneCost);
+            lastBoldJudgmentPaid = paid;
 
-            // 0916: both branches schedule next-turn speed -1.
-            nextTurnSpeedPenalty = true;
+            if (!paid && rules.BoldJudgmentBindOnFail > 0 && owner != null)
+            {
+                owner.AddStatus(
+                    new DeferredStatusEffect(
+                        StatusEffectId.Bind,
+                        rules.BoldJudgmentBindOnFail,
+                        1),
+                    owner);
+            }
         }
         else if (id == HifumiSkillIds.RecklessBet)
         {
-            if (SpendableBone >= 70)
+            // 규칙서 19.5 모 아니면 도 — 실제 뼈 + 가불이 문턱 70 이상이면 뼈 70 지불(가불 우선),
+            // 미만이면 가불 40 획득 + 다음 턴 균열 3만큼 1턴. 추가 페널티 없음.
+            if (SpendableBone >= RecklessBetThreshold)
             {
-                ConsumeBone(40);
+                ConsumeBone(RecklessBetBoneCost);
             }
             else
             {
-                AddBone(100);
-
-                // [0917_CONFIRMED_GAP:HIFUMI_C_QUEUE]
-                // 0917 확정: 다음 턴 받는 피해 +3/교환.
-                recklessBetIncomingDamagePenaltyQueued += 3;
+                AddAdvanceBone(RecklessBetAdvanceGain);
+                owner?.AddStatus(
+                    new DeferredStatusEffect(
+                        StatusEffectId.Rupture,
+                        RecklessBetFractureAmount,
+                        1),
+                    owner);
             }
         }
     }
@@ -1038,20 +1132,33 @@ public sealed class HifumiMechanic :
             result?.DamageResult?.FinalHpDamage ??
             context.FinalHpDamage;
 
+        // §19.1 완전 차단(과감한 판단 · 몸에 새기다 체득) — 자해(대실패 자해 등 자기 자신이
+        // 출처인 피해)는 판정에 넣지 않는다(11-18 사용자). 진 교환 · 상대의 남은 일방타격 피해는
+        // 그대로 차단을 깬다.
+        bool selfInflicted =
+            context.DamageType == DamageType.SelfCost ||
+            context.Attacker == owner;
+
         // A fully blocked exchange must also reject stagger-only damage.
         // Track effective StaggerDamage even when final HP loss is zero.
         int staggerDamage = Mathf.Max(0,context.StaggerDamageApplied);
-        if (boldJudgmentTracking)
-            boldJudgmentStaggerDamageTaken += staggerDamage;
-        if (engraveCompleteBlockTracking)
-            engraveStaggerDamageTaken += staggerDamage;
+        if (!selfInflicted)
+        {
+            if (boldJudgmentTracking)
+                boldJudgmentStaggerDamageTaken += staggerDamage;
+            if (engraveCompleteBlockTracking)
+                engraveStaggerDamageTaken += staggerDamage;
+        }
         if (finalHpDamage <= 0)
             return;
 
-        if (boldJudgmentTracking)
-            boldJudgmentHpDamageTaken += finalHpDamage;
-        if (engraveCompleteBlockTracking)
-            engraveHpDamageTaken += finalHpDamage;
+        if (!selfInflicted)
+        {
+            if (boldJudgmentTracking)
+                boldJudgmentHpDamageTaken += finalHpDamage;
+            if (engraveCompleteBlockTracking)
+                engraveHpDamageTaken += finalHpDamage;
+        }
 
         // The 1029 common catastrophe gives direct +60 Bone separately,
         // and its own SelfCost must not ALSO accrue received-hit Bone.
@@ -1132,9 +1239,17 @@ public sealed class HifumiMechanic :
             skillId == HifumiSkillIds.RaiseStake)
         {
             if (exchange.WinnerAction == myAction)
-                raiseStakePowerBonus++;
+            {
+                raiseStakePowerBonus =
+                    Mathf.Min(RaiseStakePowerCap, raiseStakePowerBonus + 1);
+            }
             else if (exchange.LoserAction == myAction)
-                raiseStakeEnergyIncrease++;
+            {
+                // 규칙서 19.5 웃돈 — 패배시 뼈 30 지불 시도(가불 우선 · 부분 지불 없음).
+                // 지불에 성공하면 그걸로 끝, 실패하면 이 카드의 빛 비용 +1.
+                if (!ConsumeBone(RaiseStakeBonePayment))
+                    raiseStakeEnergyIncrease++;
+            }
         }
 
         if (!exchange.IsOneSided &&
@@ -1166,30 +1281,21 @@ public sealed class HifumiMechanic :
         if (owner == null || owner.IsDead)
             return;
 
+        // §19.3(11-19): 일방 굴림의 대실패는 값 −18로 때린다. 합이 아니므로 강화 반격은 없다 — 자해 D · 뼈 D만.
         if (exchange.IsOneSided)
-        {
-            Character target = action.Target;
-            BodyPart targetPart = action.TargetPart;
-
-            if(deferCountersToR6)
-            {
-                // In production a rejected queue request cannot fall back to
-                // an immediate counter during the current exchange callback.
-                TryQueueR6Counter(action,target,targetPart,1,false,0,
-                    ProjectAbyss.Abilities.ReactionTimingCheckpoint.AfterClashCompleted);
-            }
-            else
-                ResolveCounterSequence(action,target,targetPart,1,
-                    applyTaggedSkillReward:false);
             return;
+
+        // 합의 대실패 — 그 교환을 지면 반격 굴림 하나가 강화 반격이 된다(OnClashResolved에서 풀을 만든다).
+        // 강화 반격 트리거 = 대실패 + 합 패배. −18이어도 이긴 교환이면 강화 반격은 없다.
+        if (!catastropheCounterBonusByAction.TryGetValue(
+                action.ActionId,
+                out HashSet<int> indices))
+        {
+            indices = new HashSet<int>();
+            catastropheCounterBonusByAction[action.ActionId] = indices;
         }
 
-        catastropheCounterBonusByAction.TryGetValue(
-            action.ActionId,
-            out int current);
-
-        catastropheCounterBonusByAction[action.ActionId] =
-            current + 1;
+        indices.Add(exchange.ExchangeIndex);
     }
 
     private void ApplyCatastropheSelfDamage()
@@ -1201,8 +1307,11 @@ public sealed class HifumiMechanic :
         catastropheSelfDamageDepth++;
         try
         {
-            battleContext?.Services?.DamageManager?.ApplyDamageContext(
-                DamageRequest.SelfCost(owner,HifumiSelfDamage));
+            // 자해 D는 전체 체력 1 아래로 내리지 않는다. 뼈 D(직접 지급)는 위에서 그대로 받는다.
+            int selfDamage=HifumiNativeRules.SelfDamageAboveFloor(owner,HifumiSelfDamage);
+            if(selfDamage>0)
+                battleContext?.Services?.DamageManager?.ApplyDamageContext(
+                    DamageRequest.SelfCost(owner,selfDamage));
         }
         finally
         {
@@ -1233,10 +1342,9 @@ public sealed class HifumiMechanic :
             clash,
             myAction);
 
-        int catastropheBonus = 0;
         catastropheCounterBonusByAction.TryGetValue(
             myAction.ActionId,
-            out catastropheBonus);
+            out HashSet<int> catastropheExchanges);
         catastropheCounterBonusByAction.Remove(
             myAction.ActionId);
 
@@ -1258,19 +1366,22 @@ public sealed class HifumiMechanic :
                 clash,
                 myAction);
 
-        int counterCount =
-            Mathf.Max(0, taggedLosses) +
-            Mathf.Max(0, catastropheBonus);
+        // §19.3(11-19): 반격 풀 = 진 교환 순서대로 일반 / 강화(true).
+        // 합에서 대실패로 진 교환은 그 반격 굴림이 강화 반격(따로 +1 없음), 태그 없는 스킬의 합 대실패도 강화 1.
+        List<bool> counterPool =
+            BuildCounterPool(
+                clash,
+                myAction,
+                catastropheExchanges);
 
         // 0917 §19 Goldan: Bloom(뼈 500) 상태의 골단 반격 풀은 x2.
-        // tagged loss + catastrophe bonus로 완성된 '이번 합의 반격 풀'을 두 배로 만든다.
         if (myAction.Skill?.Definition?.SkillId == HifumiSkillIds.Goldan &&
             IsBloom)
         {
-            counterCount *= 2;
+            counterPool.AddRange(counterPool.ToArray());
         }
 
-        if (counterCount <= 0)
+        if (counterPool.Count <= 0)
             return;
 
         BattleAction opponentAction =
@@ -1290,12 +1401,12 @@ public sealed class HifumiMechanic :
         {
             // Do not violate the post-commit checkpoint if the queue is full
             // or rejected. Old synchronous behavior stays only in legacy mode.
-            TryQueueR6Counter(myAction,target,targetPart,counterCount,
+            TryQueueR6Counter(myAction,target,targetPart,counterPool,
                 taggedLosses>0,counterPowerBonus,
                 ProjectAbyss.Abilities.ReactionTimingCheckpoint.AfterClashCompleted);
         }
         else
-            ResolveCounterSequence(myAction,target,targetPart,counterCount,
+            ResolveCounterSequence(myAction,target,targetPart,counterPool,
                 applyTaggedSkillReward:taggedLosses>0,
                 counterPowerBonus:counterPowerBonus);
     }
@@ -1371,9 +1482,62 @@ public sealed class HifumiMechanic :
         if (hpDamageTaken > 0 || staggerDamageTaken > 0)
             return false;
 
-        AddBone(50);
+        // §19.6 합 종료시 — 완전 차단이면 지불 성공 · 실패와 무관하게 가불 획득.
+        AddAdvanceBone(CardRules.BoldJudgmentCompleteBlockAdvance);
         return true;
     }
+
+    private List<bool> BuildCounterPool(
+        ClashResultContext clash,
+        BattleAction myAction,
+        HashSet<int> catastropheExchanges)
+    {
+        var pool = new List<bool>();
+        string skillId = myAction?.Skill?.Definition?.SkillId;
+        bool normalCounter = HifumiSkillIds.IsNormalCounterSkill(skillId);
+        bool duelCounter = IsDuelCounterSkillForCurrentRun(skillId);
+
+        foreach (ClashExchangeResult exchange in clash.Exchanges)
+        {
+            if (exchange == null ||
+                exchange.WasCancelled ||
+                exchange.IsOneSided ||
+                exchange.IsTie)
+            {
+                continue;
+            }
+
+            if (exchange.LoserAction != myAction)
+                continue;
+
+            // 강화 반격 = 대실패 + 합 패배(태그 없는 스킬도 1). 태그 스킬은 그 교환의 +1이 강화로 바뀐다.
+            if (catastropheExchanges != null &&
+                catastropheExchanges.Contains(exchange.ExchangeIndex))
+            {
+                pool.Add(true);
+                continue;
+            }
+
+            if (normalCounter ||
+                (duelCounter && exchange.IsDuelExchange))
+            {
+                pool.Add(false);
+            }
+        }
+
+        return pool;
+    }
+
+    public List<bool> BuildCounterPoolForVerification(
+        ClashResultContext clash,
+        BattleAction myAction,
+        IEnumerable<int> catastropheExchangeIndices) =>
+        BuildCounterPool(
+            clash,
+            myAction,
+            catastropheExchangeIndices == null
+                ? null
+                : new HashSet<int>(catastropheExchangeIndices));
 
     private int CountTaggedCounterLosses(
         ClashResultContext clash,
@@ -1423,10 +1587,11 @@ public sealed class HifumiMechanic :
         BattleAction sourceAction,
         Character target,
         BodyPart targetPart,
-        int initialCounterCount,
+        IReadOnlyList<bool> counterPool,
         bool applyTaggedSkillReward,
         int counterPowerBonus = 0)
     {
+        int initialCounterCount = counterPool?.Count ?? 0;
         if (sourceAction == null ||
             owner == null ||
             owner.IsDead ||
@@ -1436,6 +1601,11 @@ public sealed class HifumiMechanic :
         {
             return;
         }
+
+        // §19.3(11-19) 반격 풀 — false 일반(친치로) / true 강화(아라시 확정).
+        // 반격 굴림은 합이 아니라서 대실패가 나도 −18로 때릴 뿐 강화 반격을 만들지 않는다 → 연쇄 없음.
+        var queue = new List<bool>(counterPool);
+        int queueIndex = 0;
 
         var parent=sourceAction.GetEffectCause(AbilityEventKind.ClashCompleted,-1);
         var cause=new EffectCause(parent.RootActionId,parent.EventId,battleContext.EventSequence.Next(),
@@ -1476,9 +1646,15 @@ public sealed class HifumiMechanic :
 
 
 
-        while (counter.PendingRolls > 0 &&
+        int counterJackpot =
+            isNormalCounter
+                ? HifumiChinchiroRuntime.NormalCounterJackpot
+                : HifumiChinchiroRuntime.DuelCounterJackpot;
+
+        while (queueIndex < queue.Count &&
                counter.AttemptedRolls < CounterSafetyLimit)
         {
+            bool enhanced = queue[queueIndex++];
             counter.PendingRolls--;
             counter.AttemptedRolls++;
 
@@ -1491,11 +1667,17 @@ public sealed class HifumiMechanic :
             }
 
             RollResult roll =
-                HifumiChinchiroRuntime.RollStandalone(
-                    owner,
-                    baseCounterPower);
+                enhanced
+                    ? HifumiChinchiroRuntime.RollEnhancedCounter(
+                        baseCounterPower,
+                        counterJackpot)
+                    : HifumiChinchiroRuntime.RollStandalone(
+                        owner,
+                        baseCounterPower,
+                        counterJackpot);
 
             bool catastrophe =
+                !enhanced &&
                 roll?.ChinchiroCombination ==
                 ChinchiroCombination.Hifumi;
 
@@ -1503,9 +1685,11 @@ public sealed class HifumiMechanic :
                 new BattleReactiveRollEvent
                 {
                     SourceKind = BattleReactiveRollSourceKind.Counter,
-                    DisplayName = catastrophe
-                        ? "뼈 반격 · 대실패"
-                        : "뼈 반격",
+                    DisplayName = enhanced
+                        ? "강화 반격"
+                        : catastrophe
+                            ? "뼈 반격 · 대실패"
+                            : "뼈 반격",
                     SourceAction = sourceAction,
                     Owner = owner,
                     OwnerPart = sourceAction.OwnerPart,
@@ -1516,9 +1700,7 @@ public sealed class HifumiMechanic :
                         PhysicalDamageResolver.Resolve(sourceAction),
                     SequenceIndex = counter.ProcessedRolls,
                     SequenceCount = initialCounterCount,
-                    Power = catastrophe
-                        ? 0
-                        : roll?.FinalPower ?? 0
+                    Power = Mathf.Max(1, roll?.FinalPower ?? 1)
                 };
 
             battleEvent?.RaiseReactiveRollStarted(
@@ -1526,19 +1708,15 @@ public sealed class HifumiMechanic :
 
             if (catastrophe)
             {
-                // 0922: 반격 굴림 자체의 1·2·3도 공통 대실패를 그대로 적용한다.
-                // 현재 반격은 실패하고 자해60 -> 뼈 적립 -> 추가 반격 +1을
-                // 현재 큐의 뒤에 붙인다.
-                reactiveRoll.Complete(null);
-                battleEvent?.RaiseReactiveRollResolved(
-                    reactiveRoll);
-
+                // §19.3(11-19): 반격 굴림의 대실패 — 자해 D · 뼈 D, 그 굴림은 −18로 그대로 때린다.
                 ApplyCatastropheSelfDamage();
-                if (owner != null && !owner.IsDead)
-                    counter.PendingRolls++;
-
-                counter.ProcessedRolls++;
-                continue;
+                if (owner == null || owner.IsDead)
+                {
+                    reactiveRoll.Complete(null);
+                    battleEvent?.RaiseReactiveRollResolved(reactiveRoll);
+                    counter.ProcessedRolls++;
+                    break;
+                }
             }
 
             int counterPower =

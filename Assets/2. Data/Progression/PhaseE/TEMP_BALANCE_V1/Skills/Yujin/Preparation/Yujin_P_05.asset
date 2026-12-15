@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: yujin.preparation.wait_chance
-  SkillName: "\uAE30\uD68C\uB97C \uC5FF\uBCF4\uB2E4"
+  SkillName: "\uAD00\uB9DD(\u89C0\u671B)"
   ActionType: 2
   Color: 2
   BasePowerRule: 1
@@ -44,6 +44,7 @@ MonoBehaviour:
     GrantInfiniteAttackSlotSpeedThisTurn: 0
   AttackWeight:
     Weight: 1
+    TargetingModel: 0
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
@@ -65,6 +66,7 @@ MonoBehaviour:
   ResolvePrestigeInCombat: 0
   OverrideCanClash: 0
   CanClashValue: 0
+  PreparationTiming: 0
   PreparationTier: 1
   ResolverType: 0
   DiceMin: 1
@@ -111,7 +113,7 @@ MonoBehaviour:
     RollNumber: 1
   Effects: []
   OverrideEnergyCost: 1
-  EnergyCost: 0
+  EnergyCost: 1
   UpgradeProfile: {fileID: 11400000, guid: 2932867876b69f249befd12249f00b59, type: 2}
   OverrideResourceRules: 0
   RequireFullPrestige: 0

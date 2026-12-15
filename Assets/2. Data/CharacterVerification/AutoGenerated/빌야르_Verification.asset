@@ -1,0 +1,644 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19daa19565c4da4889234089ec44149, type: 3}
+  m_Name: "\uBE4C\uC57C\uB974_Verification"
+  m_EditorClassIdentifier: 
+  profileId: character.Olaf.ab112592a9dd8794a99785077bfa9285
+  bundle: {fileID: 11400000, guid: ab112592a9dd8794a99785077bfa9285, type: 2}
+  strictPresentationValidation: 1
+  cases:
+  - CaseId: coverage.manifest.closed_world
+    DisplayName: "\uC644\uC804 \uCEE4\uBC84\uB9AC\uC9C0 \uBA85\uC138 \uD3D0\uC1C4\uC131"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "\uBAA8\uB4E0 SkillDefinition\xB7Effect\xB7\uD544\uC218 Mechanic\uC774
+      \uAC80\uC99D \uCE74\uD0C8\uB85C\uADF8\uC5D0 \uB4F1\uB85D\uB410\uB294\uC9C0
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4. \uC0C8 \uAE30\uB2A5\uC740 \uAC80\uC99D\uAE30
+      \uCD94\uAC00 \uC804\uAE4C\uC9C0 FAIL\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.mechanics.forced_scenarios
+    DisplayName: "\uD328\uC2DC\uBE0C\xB7\uBA54\uCEE4\uB2C9 \uAC15\uC81C \uC2DC\uB098\uB9AC\uC624"
+    Category: 1
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uD544\uC218 \uD328\uC2DC\uBE0C\uC640 \uBA54\uCEE4\uB2C9\uC758
+      \uC774\uBCA4\uD2B8 \uC870\uAC74\uC744 \uC9C1\uC811 \uBC1C\uC0DD\uC2DC\uCF1C
+      \uC815\uD655\uD55C \uC0C1\uD0DC \uBCC0\uD654\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.cover
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uAC10\uC2F8\uAE30"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.rise_again
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uB2E4\uC2DC
+      \uC77C\uC5B4\uC11C\uB2E4"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.flurry
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBAB0\uC544\uCE58\uAE30"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.bite
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBB3C\uC5B4\uB72F\uAE30"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.shield_wall
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBC29\uD328\uBCBD"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.endure
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBC84\uD168\uB0B4\uAE30"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.first_strike
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC120\uC218\uCE58\uAE30"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.aim_weakness
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC57D\uC810\uC744
+      \uB178\uB9AC\uB2E4"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.slice_thin
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC800\uBA70\uB0B4\uAE30"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.exploit_gap
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD2C8\uC744
+      \uD30C\uACE0\uB4E4\uB2E4"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.normal.smash
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD6C4\uB824\uCE58\uAE30"
+    Category: 2
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.fortify
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uAD73\uD788\uAE30"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.tenacious
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uB048\uC9C8\uAE30\uAC8C"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.whatever_comes
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uB2E5\uCE58\uB294
+      \uB300\uB85C"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.single_cut
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uB2E8\uCE7C"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.honorable_fight
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBA85\uC608\uB85C\uC6B4
+      \uC804\uD22C"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.hold_on
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBB3C\uACE0
+      \uB298\uC5B4\uC9C0\uAE30"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.no_retreat
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBB3C\uB7EC\uC11C\uC9C0\uC54A\uAE30"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.mad_bite
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBBF8\uCCD0\uBB3C\uC5B4\uB72F\uAE30"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.single_combat
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC77C\uAE30\uD1A0"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.head_on
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC815\uBA74\uC2B9\uBD80"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.self_cut
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC81C\uC0B4\uAE4E\uAE30"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.standard
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD45C\uC900"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.blood_price
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD53C\uC758
+      \uB300\uAC00"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.blood_oath
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD53C\uC758
+      \uB9F9\uC138"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.duel.blood_charge
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD53C\uC758\uB3CC\uC9C4"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.calm_madness
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uAD11\uAE30\uB97C
+      \uAC00\uB77C\uC549\uD788\uB2E4"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.bloto
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBE14\uB85C\uD1A0"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.erase_wound
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC0C1\uCC98\uB97C
+      \uC9C0\uC6B0\uB2E4"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.common.preparation.crouch
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC6C5\uD06C\uB9AC\uAE30"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.stoke_prestige
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uC704\uC138\uB97C
+      \uC9C0\uD53C\uB2E4"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.last_resistance
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uCD5C\uD6C4\uC758
+      \uC800\uD56D"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.breath_bought_with_blood
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD53C\uB85C
+      \uC0AC\uB294 \uC228"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.blood_oath
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD53C\uC758
+      \uC11C\uC57D"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.preparation.devour_stagger
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uD750\uD2B8\uB7EC\uC9D0\uC744
+      \uC0BC\uD0A4\uB2E4"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.prestige.ragnarok
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uB77C\uADF8\uB098\uB85C\uD06C"
+    Category: 5
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.prestige.rune_carving
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uB8EC \uC0C8\uAE30\uAE30"
+    Category: 5
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: coverage.skill.olaf.prestige.berserk
+    DisplayName: "\uC2A4\uD0AC \uC644\uC804 \uC2DC\uB098\uB9AC\uC624: \uBCA0\uB974\uC138\uB974\uD06C"
+    Category: 5
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC790\uC6D0 \uAC70\uBD80/\uC18C\uBE44, \uBAA8\uB4E0 \uAD74\uB9BC,
+      \uD53C\uD574 \uB300\uC0C1, \uBAA8\uB4E0 Effect Entry \uC870\uAC74\uC744 \uACB0\uC815\uB860\uC801\uC73C\uB85C
+      \uAC15\uC81C \uC2E4\uD589\uD569\uB2C8\uB2E4."
+  - CaseId: generic.data.core_references
+    DisplayName: "Core \uB370\uC774\uD130 \uCC38\uC870"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "Bundle, CharacterData, CombatLoadout, Prefab\uC758 \uD544\uC218
+      \uCC38\uC870\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.data.prefab_compatibility
+    DisplayName: "Prefab\xB7Bundle \uD638\uD658\uC131"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "Bundle Kind\uC640 Character Component \uC870\uD569 \uBC0F \uD544\uC218
+      Prefab Component\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.data.loadout_integrity
+    DisplayName: "\uC2A4\uD0AC \uC7A5\uCC29\xB7\uC2AC\uB86F \uB178\uCD9C"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "\uCE74\uD14C\uACE0\uB9AC\uBCC4 \uC7A5\uCC29 \uD55C\uB3C4, \uD0C0\uC785,
+      \uC911\uBCF5\uACFC \uD589\uB3D9 \uC2AC\uB86F\uC5D0\uC11C\uC758 \uB178\uCD9C
+      \uAC00\uB2A5\uC131\uC744 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.data.skill_definitions
+    DisplayName: "SkillDefinition \uBB34\uACB0\uC131"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC2A4\uD0AC ID, \uAD74\uB9BC \uC218, \uC911\uBCF5 ID\uC640 \uB7F0\uD0C0\uC784
+      \uC0DD\uC131 \uAC00\uB2A5 \uC5EC\uBD80\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.presentation.timeline_and_animator
+    DisplayName: "Timeline\xB7Animator \uC5F0\uACB0"
+    Category: 8
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "Animator, CharacterPresentationProfile, \uC2A4\uD0AC Timeline \uC138\uD2B8\uB97C
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.runtime.initialization
+    DisplayName: "\uACA9\uB9AC \uB7F0\uD0C0\uC784 \uCD08\uAE30\uD654"
+    Category: 9
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC2E4\uC81C Prefab Clone\uC744 \uBCC4\uB3C4 BattleContext\uC5D0
+      \uCD08\uAE30\uD654\uD574 \uAD6C\uB3C5\uACFC \uB7F0\uD0C0\uC784 \uC0DD\uC131
+      \uC2E4\uD328\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.runtime.body_parts
+    DisplayName: "\uBD80\uC704 \uB7F0\uD0C0\uC784 \uC0C1\uD0DC"
+    Category: 6
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uBD80\uC704 \uC18C\uC720\uC790, HP, \uD0C0\uC785 \uC911\uBCF5,
+      \uCD08\uAE30 \uC0C1\uD0DC\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.runtime.skill_binding
+    DisplayName: "\uB7F0\uD0C0\uC784 \uC2A4\uD0AC \uBC14\uC778\uB529"
+    Category: 0
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC7A5\uCC29 SkillDefinition\uC774 \uCE90\uB9AD\uD130 \uACE0\uC720
+      RuntimeSkill\uB85C \uC0DD\uC131\uB418\uC5C8\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.runtime.deterministic_random
+    DisplayName: "\uACB0\uC815\uB860\uC801 \uAD74\uB9BC \uC7AC\uD604"
+    Category: 9
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "CharacterRandomDebugOverride\uAC00 \uAC19\uC740 Seed\uC640 Sample\uC5D0\uC11C
+      \uAC19\uC740 RollResult\uB97C \uC0DD\uC131\uD558\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: generic.live.scene_binding
+    DisplayName: "\uC2E4\uC804 Scene UI\xB7\uC804\uD22C \uC5F0\uACB0"
+    Category: 7
+    ExecutionMode: 2
+    Enabled: 1
+    Seed: 1207
+    Description: "\uD604\uC7AC BattleManager\uC758 \uD50C\uB808\uC774\uC5B4, HUD,
+      \uC2A4\uD0AC \uD328\uB110\uC774 \uC120\uD0DD Bundle\uACFC \uC5F0\uACB0\uB418\uC5B4
+      \uC788\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: core3.data.verification_manifest
+    DisplayName: "Core 3 \uC804\uCCB4 \uAC80\uC99D Case \uD3D0\uC1C4\uC131"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "Olaf/Yujin/Hifumi\uC758 \uACF5\uD1B5\xB7\uACE0\uC720\xB7\uC2A4\uD0AC\uBCC4
+      \uAC80\uC99D Case\uAC00 \uBAA8\uB450 \uC0DD\uC131\uB410\uB294\uC9C0 \uD655\uC778\uD569\uB2C8\uB2E4.
+      \uB204\uB77D\uB41C Case\uAC00 \uC788\uC73C\uBA74 FAIL\uD569\uB2C8\uB2E4."
+  - CaseId: core3.data.skill_manifest
+    DisplayName: "Core 3 \uC2A4\uD0AC \uC218\xB7ID \uC644\uC804\uC131"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "\uD604\uC7AC \uB514\uC790\uC778 \uAE30\uC900 \uC2A4\uD0AC \uC218(Olaf
+      11 / Yujin 12 / Hifumi 12), ID \uC911\uBCF5, RuntimeSkill \uC0DD\uC131 \uAC00\uB2A5
+      \uC5EC\uBD80\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: core3.data.phase_contract
+    DisplayName: "\uC2A4\uD0AC \uD0C0\uC785 \u2194 \uC2E4\uD589 \uD398\uC774\uC988
+      \uACC4\uC57D"
+    Category: 9
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "Prestige=PRETURN, Preparation=FORESIGHT, Normal/Duel=COMBAT \uACC4\uC57D\uC774
+      \uBAA8\uB4E0 \uC2A4\uD0AC\uC5D0 \uC801\uC6A9\uB418\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: core3.runtime.bodypart_skill_access
+    DisplayName: "\uBD80\uC704\uBCC4 \uC2A4\uD0AC \uC811\uADFC \uACC4\uC57D"
+    Category: 9
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "HEAD=\uC804\uCCB4, \uC591\uD314=\uC77C\uBC18/\uACB0\uD22C, LEGS=\uB3C4\uC0AC\uB9BC
+      \uADDC\uCE59\uACFC \uC2E4\uC81C GetSelectableSkills \uACB0\uACFC\uAC00 \uC77C\uCE58\uD558\uB294\uC9C0
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: core3.runtime.shared_bodypart_speed
+    DisplayName: "\uB3D9\uC77C \uBD80\uC704 \uB2E4\uC911 \uC2AC\uB86F \uACF5\uC720
+      \uC18D\uB3C4"
+    Category: 9
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uAC19\uC740 BodyPart\uC758 ActionIndex 0/1\uC774 \uD558\uB098\uC758
+      SpeedManager \uAC12\uC744 \uACF5\uC720\uD558\uACE0 ConfigureActionSlot\uC774
+      \uAC1C\uBCC4 \uC18D\uB3C4\uB97C \uC7AC\uAD74\uB9BC\uD558\uC9C0 \uC54A\uB294\uC9C0
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: core3.runtime.preparation_plan_cancel
+    DisplayName: "\uB3C4\uC0AC\uB9BC \uACC4\uD68D\xB7\uC5D0\uB108\uC9C0 \uC608\uC57D\xB7\uCDE8\uC18C"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uB3C4\uC0AC\uB9BC\uC774 START \uC804 FORESIGHT ActionSlot\uC73C\uB85C\uB9CC
+      \uACC4\uD68D\uB418\uACE0 \uC989\uC2DC \uC5D0\uB108\uC9C0\uB97C \uC18C\uBE44\uD558\uC9C0
+      \uC54A\uC73C\uBA70, \uC81C\uAC70 \uC2DC \uC608\uC57D \uBE44\uC6A9\uAE4C\uC9C0
+      \uC0AC\uB77C\uC9C0\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: core3.runtime.preparation_replace
+    DisplayName: "\uB3C4\uC0AC\uB9BC \uB3D9\uC77C \uC2AC\uB86F \uAD50\uCCB4 \uACC4\uC57D"
+    Category: 4
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "START \uC804 \uAC19\uC740 \uD589\uB3D9 \uC2AC\uB86F\uC5D0\uC11C
+      \uB3C4\uC0AC\uB9BC A\u2192B\uB85C \uBC14\uAFB8\uBA74 \uC2AC\uB86F 1\uAC1C\uB9CC
+      \uB0A8\uACE0 ActionId\uB97C \uBCF4\uC874\uD558\uBA70 \uC608\uC57D \uBE44\uC6A9\uC774
+      \uCD5C\uC885 \uC2A4\uD0AC \uAE30\uC900\uC73C\uB85C \uAD50\uCCB4\uB418\uB294\uC9C0
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: core3.runtime.unique_gauge
+    DisplayName: "\uCE90\uB9AD\uD130 \uACE0\uC720 \uAC8C\uC774\uC9C0 \uACC4\uC57D"
+    Category: 7
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "Olaf=\uAD11\uAE30, Yujin=\uD658\uD615, Hifumi=\uBF08 \uACE0\uC720
+      \uAC8C\uC774\uC9C0 Provider\uC758 \uB77C\uBCA8\xB7\uC815\uADDC\uD654\xB7\uD45C\uC2DC\uAC12\uC744
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.data.skill_coverage
+    DisplayName: "\uBE4C\uC57C\uB974 \uC2A4\uD0AC ID \uC804\uCCB4 \uB4F1\uB85D"
+    Category: 0
+    ExecutionMode: 0
+    Enabled: 1
+    Seed: 1207
+    Description: "0916(3) canonical \uC804\uCCB4 \uD480(N16/D21/P9/R3, \uCD1D 49)\uC758
+      SkillId\uAC00 \uB370\uC774\uD130 \uADF8\uB798\uD504\uC5D0 \uBE60\uC9D0\uC5C6\uC774
+      \uC874\uC7AC\uD558\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.data.dice_runtime_resolution
+    DisplayName: "\uACF5\uC6A9 BasePlusRoll \uC2E4\uC81C \uAD74\uB9BC"
+    Category: 9
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uACF5\uC6A9 CombatRollResolver\uAC00 BasePlusRoll\uC5D0\uC11C\uB294
+      BasePower+d8\uC744 \uB9CC\uB4E4\uACE0 AbsoluteRange\uC5D0\uC11C\uB294 \uAE30\uC874
+      \uCD5C\uC885 \uBC94\uC704\uB97C \uC720\uC9C0\uD558\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.presentation.dice_visual_sides
+    DisplayName: "D6\xB7D8 \uC8FC\uC0AC\uC704 \uBA74\uC218 \uC5F0\uCD9C"
+    Category: 8
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "1~6\uC740 6\uAC01\uD615\xB7\uB208 \uD45C\uC2DC, 1~8\uC740 8\uAC01\uD615\xB7\uC22B\uC790
+      \uD45C\uC2DC\uB85C \uD574\uC11D\uB418\uACE0 \uC2E4\uC81C \uB2E4\uAC01\uD615
+      \uBA54\uC2DC\uAC00 \uD574\uB2F9 \uBA74\uC218\uB85C \uC0DD\uC131\uB418\uB294\uC9C0
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.passive.mechanic_registration
+    DisplayName: "\uAD11\uAE30\xB7\uB8F0\uBE0C\uB808\uC774\uCEE4\xB7\uB77C\uADF8\uB098\uB85C\uD06C
+      \uBA54\uCEE4\uB2C9 \uB4F1\uB85D"
+    Category: 1
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "OlafMadnessMechanic / OlafRulebreakerMechanic / OlafImmortalFuryMechanic(\uB77C\uADF8\uB098\uB85C\uD06C)\uC758
+      \uC0DD\uC131 \uBC0F BattleEvent \uAD6C\uB3C5\uC744 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.passive.madness_boundary
+    DisplayName: "\uAD11\uAE30 \uACBD\uACC4\uAC12\xB7\uB9CC\uAC1C"
+    Category: 9
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uAD11\uAE30 0~8 Clamp\uC640 8\uC5D0\uC11C \uB9CC\uAC1C \uC0C1\uD0DC\uAC00
+      \uB418\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.passive.madness_roll_modifier
+    DisplayName: "\uAD11\uAE30 \uD310\uC815 \uBCF4\uC815"
+    Category: 1
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uAD11\uAE30 4\uB2F9 \uD310\uC815 +1 \uADDC\uCE59\uC774 \uC2E4\uC81C
+      Character.ModifyRoll \uD30C\uC774\uD504\uB77C\uC778\uC5D0 \uC801\uC6A9\uB418\uB294\uC9C0
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.duel.standard_explosion_once_per_action
+    DisplayName: "\uD45C\uC900 \uCD9C\uD608 \uD3ED\uBC1C \uBBF8\uC815\uAC12 \uC548\uC804\uC131"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uD45C\uC900\uC740 \uCD9C\uD608 \uD3ED\uBC1C \uD2B9\uC804\uC744
+      \uAC16\uB418 0916\uC758 (\uBBF8\uC815) \uACC4\uC218\uAC00 0/Unset\uC774\uBA74
+      \uC784\uC758 \uD3ED\uBC1C \uD53C\uD574\uB97C \uB9CC\uB4E4\uC9C0 \uC54A\uB294\uC9C0
+      \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.duel.one_sided_unique_effects_disabled
+    DisplayName: "\uD45C\uC900\xB7\uB048\uC9C8\uAE30\uAC8C \uC77C\uBC29 \uACE0\uC720\uD6A8\uACFC
+      \uCC28\uB2E8"
+    Category: 3
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uC77C\uBC29 \uACF5\uACA9\uC5D0\uC11C\uB294 \uD45C\uC900\uACFC
+      \uB048\uC9C8\uAE30\uAC8C\uC758 \uACB0\uD22C \uC804\uC6A9 \uCD9C\uD608\xB7\uAD11\uAE30
+      \uD6A8\uACFC\uAC00 \uBC1C\uB3D9\uD558\uC9C0 \uC54A\uB294\uC9C0 \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.prestige.madness_consume
+    DisplayName: "\uAD11\uAE30 \uC18C\uBAA8 \uD53C\uD574"
+    Category: 5
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uD604\uC7AC \uAD11\uAE30 \xD7 \uD53C\uD574\uB7C9 \uACC4\uC0B0\uACFC
+      \uC120\uD0DD\uC801 \uAD11\uAE30 \uC18C\uBAA8\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."
+  - CaseId: olaf.prestige.backs_to_wall_lifecycle
+    DisplayName: "\uB77C\uADF8\uB098\uB85C\uD06C \uC0DD\uC874\xB7\uD134 \uC885\uB8CC"
+    Category: 5
+    ExecutionMode: 1
+    Enabled: 1
+    Seed: 1207
+    Description: "\uB77C\uADF8\uB098\uB85C\uD06C \uC911 \uC0AC\uB9DD\xB7\uBD80\uC704
+      \uD30C\uAD34 \uCC28\uB2E8\uACFC TurnEnd \uD574\uC81C\uB97C \uAC80\uC0AC\uD569\uB2C8\uB2E4."

@@ -62,7 +62,7 @@ public sealed class YujinCharacterVerificationCaseProvider :
     {
         yield return CharacterVerificationCaseDefinition.Create(
             SkillCoverage,
-            "유진 스킬 ID 전체 등록",
+            "천명 스킬 ID 전체 등록",
             CharacterVerificationCategory.Data,
             CharacterVerificationExecutionMode.DataOnly,
             "0916(3) canonical 전체 풀(N9/D14/P9/R3, 총 35)의 SkillId가 데이터 그래프에 빠짐없이 존재하는지 검사합니다.");
@@ -76,7 +76,7 @@ public sealed class YujinCharacterVerificationCaseProvider :
 
         yield return CharacterVerificationCaseDefinition.Create(
             MechanicRegistration,
-            "유진 통합 메커닉 등록",
+            "천명 통합 메커닉 등록",
             CharacterVerificationCategory.Passive,
             CharacterVerificationExecutionMode.IsolatedRuntime,
             "무기·살수의 감·표식 메커닉 생성과 BattleEvent 구독을 검사합니다.");
@@ -128,7 +128,7 @@ public sealed class YujinCharacterVerificationCaseProvider :
             "낙일 교환 승리 시 상대 잔여 굴림 제거",
             CharacterVerificationCategory.Duel,
             CharacterVerificationExecutionMode.IsolatedRuntime,
-            "낙일 상태의 유진이 실제 교환 하나를 이기면 즉시 상대 행동의 남은 굴림이 0이 되고, 다른 무기·패배 교환에는 적용되지 않는지 검사합니다.");
+            "낙일 상태의 천명이 실제 교환 하나를 이기면 즉시 상대 행동의 남은 굴림이 0이 되고, 다른 무기·패배 교환에는 적용되지 않는지 검사합니다.");
 
         yield return CharacterVerificationCaseDefinition.Create(
             MarkIgnition,
@@ -202,10 +202,10 @@ public sealed class YujinCharacterVerificationCaseProvider :
 
         return missing.Count == 0
             ? context.Pass(
-                "유진 0916 canonical 스킬 ID 35개 존재",
+                "천명 0916 canonical 스킬 ID 35개 존재",
                 $"{RequiredSkillIds.Length}/{RequiredSkillIds.Length} 등록")
             : context.Fail(
-                "유진 0916 canonical 스킬 ID 35개 존재",
+                "천명 0916 canonical 스킬 ID 35개 존재",
                 $"{RequiredSkillIds.Length - missing.Count}/{RequiredSkillIds.Length} 등록",
                 "누락:\n" + string.Join("\n", missing));
     }
@@ -220,7 +220,7 @@ public sealed class YujinCharacterVerificationCaseProvider :
         if (loadout == null)
         {
             return context.Fail(
-                "유진 CombatLoadout 존재",
+                "천명 CombatLoadout 존재",
                 "NULL");
         }
 
@@ -231,18 +231,21 @@ public sealed class YujinCharacterVerificationCaseProvider :
                     .Select(skill => skill.SkillId),
                 StringComparer.Ordinal);
 
-        string[] hwanhyeongIds =
-        {
-            YujinSkillIds.HwanhyeongAttack,
-            YujinSkillIds.HwanhyeongDefense
-        };
+        // 규칙서 18.5 — 환형은 카드 1장짜리 고정 스킬이다(장착 칸 밖 · 런 풀 밖 · 빛 0).
+        // 시작 도사림 = 웅크리기 · 노림수 · 착수금(선금 받기).
+        bool fixedHasHwanhyeong =
+            loadout.FixedSkills != null &&
+            loadout.FixedSkills.Count(skill =>
+                skill != null &&
+                skill.SkillId == YujinSkillIds.HwanhyeongAttack) == 1;
 
-        int equippedHwanhyeongCount = hwanhyeongIds.Count(equipped.Contains);
         bool equippedExactly =
             equipped.Count == 3 &&
-            equippedHwanhyeongCount == 1 &&
+            equipped.Contains(YujinSkillIds.Crouch) &&
             equipped.Contains(YujinSkillIds.Read) &&
-            equipped.Contains(YujinSkillIds.AdvancePay);
+            equipped.Contains(YujinSkillIds.AdvancePay) &&
+            !equipped.Contains(YujinSkillIds.HwanhyeongAttack) &&
+            !equipped.Contains(YujinSkillIds.HwanhyeongDefense);
 
         HashSet<string> candidates =
             new HashSet<string>(
@@ -254,48 +257,40 @@ public sealed class YujinCharacterVerificationCaseProvider :
         bool canonicalPreparationPreserved =
             candidates.Contains(YujinSkillIds.Read) &&
             candidates.Contains(YujinSkillIds.AdvancePay) &&
-            candidates.Contains(YujinSkillIds.HwanhyeongAttack) &&
-            candidates.Contains(YujinSkillIds.HwanhyeongDefense);
+            !candidates.Contains(YujinSkillIds.HwanhyeongAttack) &&
+            !candidates.Contains(YujinSkillIds.HwanhyeongDefense);
 
-        Dictionary<string, SkillDefinition> definitions =
-            context.Bundle
-                .EnumerateSkillDefinitions()
-                .Where(skill => skill != null)
-                .GroupBy(skill => skill.SkillId)
-                .ToDictionary(
-                    group => group.Key,
-                    group => group.First(),
-                    StringComparer.Ordinal);
+        SkillDefinition hwanhyeong =
+            loadout.FixedSkills?.FirstOrDefault(skill =>
+                skill != null &&
+                skill.SkillId == YujinSkillIds.HwanhyeongAttack);
 
         bool contracts =
-            hwanhyeongIds.All(
-                id =>
-                    definitions.TryGetValue(
-                        id,
-                        out SkillDefinition skill) &&
-                    skill.ActionType == ActionType.Preparation &&
-                    skill.OverrideEnergyCost &&
-                    skill.EnergyCost == YujinMechanic.WeaponSwitchEnergyCost);
+            hwanhyeong != null &&
+            hwanhyeong.ActionType == ActionType.Preparation &&
+            hwanhyeong.OverrideEnergyCost &&
+            hwanhyeong.EnergyCost == YujinMechanic.WeaponSwitchEnergyCost;
 
         bool valid =
+            fixedHasHwanhyeong &&
             equippedExactly &&
             canonicalPreparationPreserved &&
             contracts;
 
         string detail =
             $"Equipped=[{string.Join(", ", equipped)}], " +
+            $"Fixed=[{string.Join(", ", loadout.FixedSkills?.Where(x => x != null).Select(x => x.SkillId) ?? System.Linq.Enumerable.Empty<string>())}], " +
             $"ReadCandidate={candidates.Contains(YujinSkillIds.Read)}, " +
             $"AdvancePayCandidate={candidates.Contains(YujinSkillIds.AdvancePay)}, " +
-            $"HwanhyeongAttackCandidate={candidates.Contains(YujinSkillIds.HwanhyeongAttack)}, " +
-            $"HwanhyeongDefenseCandidate={candidates.Contains(YujinSkillIds.HwanhyeongDefense)}, " +
+            $"HwanhyeongInPool={candidates.Contains(YujinSkillIds.HwanhyeongAttack) || candidates.Contains(YujinSkillIds.HwanhyeongDefense)}, " +
             $"Contracts={contracts}";
 
         return valid
             ? context.Pass(
-                "환형 모드 1종 장착 + 공격/수비 2종 후보 + 노림수/선금 보존",
+                "환형 = 고정 스킬 1장(장착 칸 · 런 풀 밖) + 시작 도사림 웅크리기 · 노림수 · 착수금",
                 detail)
             : context.Fail(
-                "환형 모드 1종 장착 + 공격/수비 2종 후보 + 노림수/선금 보존",
+                "환형 = 고정 스킬 1장(장착 칸 · 런 풀 밖) + 시작 도사림 웅크리기 · 노림수 · 착수금",
                 detail);
     }
 
@@ -435,7 +430,7 @@ public sealed class YujinCharacterVerificationCaseProvider :
             yujin == null)
         {
             return context.Fail(
-                "유진 환형",
+                "천명 환형",
                 "Mechanic 또는 Character 없음");
         }
 

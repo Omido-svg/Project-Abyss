@@ -82,14 +82,14 @@ public static class CanonicalGameSystemVerificationSpec
     public static readonly IReadOnlyList<string> PhaseDYujinRequirements =
         new[]
         {
-            "Y-01", "Y-02", "Y-03", "Y-05", "Y-07"
+            "Y-01", "Y-02", "Y-03", "Y-05", "Y-07", "Y-08"
         };
 
     public static readonly IReadOnlyList<string> PhaseDHifumiRequirements =
         new[]
         {
             "H-01", "H-02", "H-03", "H-05",
-            "H-06", "H-07", "H-09", "H-10"
+            "H-06", "H-07", "H-09", "H-10", "H-11"
         };
 
     public static readonly IReadOnlyList<string> PhaseERequirements =

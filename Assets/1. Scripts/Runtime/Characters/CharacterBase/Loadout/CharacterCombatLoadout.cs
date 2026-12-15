@@ -17,6 +17,10 @@ public sealed class CharacterCombatLoadout : ScriptableObject
     public List<SkillDefinition> PreparationSkills = new();
     public List<SkillDefinition> PrestigeSkills = new();
 
+    [Header("Fixed skills")]
+    [Tooltip("고정 스킬 — 장착 칸을 차지하지 않고 항상 들고 있다. 장착 한도 · 런 풀 · 보상 · 매대와 무관하다(예: 천명 환형, 규칙서 18.5).")]
+    public List<SkillDefinition> FixedSkills = new();
+
     [Header("Shared skill catalog")]
     [Tooltip("상점과 저장 시스템이 사용하는 전체 스킬 에셋 목록입니다.")]
     public SkillCatalog Catalog;
@@ -54,6 +58,13 @@ public sealed class CharacterCombatLoadout : ScriptableObject
 
         foreach (SkillDefinition definition in Enumerate(PrestigeSkills))
             yield return definition;
+    }
+
+    public bool IsFixedSkill(SkillDefinition definition)
+    {
+        return definition != null &&
+               FixedSkills != null &&
+               FixedSkills.Contains(definition);
     }
 
     public IEnumerable<SkillDefinition> EnumeratePreparationPool()
@@ -95,6 +106,12 @@ public sealed class CharacterCombatLoadout : ScriptableObject
         HashSet<SkillDefinition> visited = new();
 
         foreach (SkillDefinition definition in EnumerateEquipped())
+        {
+            if (visited.Add(definition))
+                yield return definition;
+        }
+
+        foreach (SkillDefinition definition in Enumerate(FixedSkills))
         {
             if (visited.Add(definition))
                 yield return definition;

@@ -10,6 +10,12 @@ public static class HifumiChinchiroRuntime
 {
     public const int JackpotBonus = 18;
     public const int CatastropheSelfDamage = 60;
+    // §4.4 · §19.3 대실패의 친치로 값(대박 +18과 대칭, 11-19). 합 · 일방 · 반격 굴림 모두
+    // 이 값으로 정상 판정 · 타격한다 — 합에서는 웬만하면 지고, 피해는 최소 1(피해 처리에서).
+    public const int CatastropheValue = -18;
+    // §19.3 반격 굴림의 아라시 · 시고로 값(합 굴림은 JackpotBonus 18).
+    public const int DuelCounterJackpot = 18;
+    public const int NormalCounterJackpot = 10;
 
     public static RollResult Roll(
         Skill skill,
@@ -58,9 +64,9 @@ public static class HifumiChinchiroRuntime
             }
             else
             {
-                // 속임수의 성공 고정은 아라시.
-                a = 6;
-                b = 6;
+                // §19.8 속임수 — 시고로(4·5·6) 고정(11-19, 구 아라시).
+                a = 4;
+                b = 5;
                 c = 6;
             }
         }
@@ -84,7 +90,8 @@ public static class HifumiChinchiroRuntime
 
     public static RollResult RollStandalone(
         Character owner,
-        int basePower)
+        int basePower,
+        int jackpotBonus = JackpotBonus)
     {
         int a;
         int b;
@@ -107,8 +114,9 @@ public static class HifumiChinchiroRuntime
             }
             else
             {
-                a = 6;
-                b = 6;
+                // §19.8 속임수 — 시고로(4·5·6) 고정(11-19, 구 아라시).
+                a = 4;
+                b = 5;
                 c = 6;
             }
         }
@@ -125,7 +133,27 @@ public static class HifumiChinchiroRuntime
             0,
             a,
             b,
-            c);
+            c,
+            jackpotBonus);
+    }
+
+    /// <summary>
+    /// §19.3 강화 반격 굴림 — 친치로를 굴리지 않고 아라시로 확정. 눈은 1~6 무작위.
+    /// 속임수 등 결과 고정(ChinchiroOutcomeOverride)은 걸리지 않는다.
+    /// </summary>
+    public static RollResult RollEnhancedCounter(
+        int basePower,
+        int jackpotBonus)
+    {
+        int eye = UnityEngine.Random.Range(1, 7);
+        return BuildResultCore(
+            Mathf.Max(0, basePower),
+            null,
+            0,
+            eye,
+            eye,
+            eye,
+            jackpotBonus);
     }
 
     public static RollResult BuildResultForVerification(
@@ -167,7 +195,8 @@ public static class HifumiChinchiroRuntime
         int exchangeIndex,
         int a,
         int b,
-        int c)
+        int c,
+        int jackpotBonus = JackpotBonus)
     {
         int[] sorted = { a, b, c };
         Array.Sort(sorted);
@@ -178,23 +207,22 @@ public static class HifumiChinchiroRuntime
         if (a == b && b == c)
         {
             combination = ChinchiroCombination.Arashi;
-            value = JackpotBonus;
+            value = jackpotBonus;
         }
         else if (sorted[0] == 4 &&
                  sorted[1] == 5 &&
                  sorted[2] == 6)
         {
             combination = ChinchiroCombination.Shigoro;
-            value = JackpotBonus;
+            value = jackpotBonus;
         }
         else if (sorted[0] == 1 &&
                  sorted[1] == 2 &&
                  sorted[2] == 3)
         {
             combination = ChinchiroCombination.Hifumi;
-            // 판정값으로 이기지 못하게 하는 것은 IForcedRollFailureRule이 담당한다.
-            // 수치 자체는 0으로 두어 미정 penalty를 하드코딩하지 않는다.
-            value = 0;
+            // §19.3(11-19): 대실패는 어디서든 친치로 값 −18로 정상 판정한다(강제 패배 없음).
+            value = CatastropheValue;
         }
         else if (a == b || a == c || b == c)
         {
@@ -274,6 +302,64 @@ public sealed class HifumiNormalRuntimeSkill : DataNormalSkill
     }
 }
 
+/// <summary>
+/// §19.6 평타③ 동귀어진 — 굴림 없음 · 합 없음 · 태그 없음.
+/// 사용시 조준한 상대 부위와 자신(이 카드를 쓴 슬롯 부위)에 같은 값 N의 고정 피해(§10.2).
+/// 자기 피해는 실제 피해라 피격 적립 · 핏값이 그대로 붙는다. 파괴 권한 없음(약화까지만).
+/// </summary>
+public sealed class HifumiMutualDestructionRuntimeSkill : DataNormalSkill, IRollessResolutionSkill
+{
+    public HifumiMutualDestructionRuntimeSkill(SkillDefinition definition) : base(definition) { }
+
+    // 이 슬롯을 노린 적 공격은 받아 주지 못하고 맞는다(회피와 같은 처리).
+    public override bool CanClash => false;
+
+    public void ResolveWithoutRolls(BattleAction action, BattleContext battleContext)
+    {
+        Character self = action?.Owner;
+        DamageManager damage = battleContext?.Services?.DamageManager;
+        if (self == null || self.IsDead || damage == null)
+            return;
+
+        int amount = self is Hifumi hifumi
+            ? hifumi.HifumiMechanic?.CardRules.MutualDestructionFixedDamage ?? 0
+            : 0;
+        if (amount <= 0)
+            return;
+
+        Character target = action.Target;
+        BodyPart targetPart = action.TargetPart;
+        bool hitTarget = target != null && !target.IsDead && target != self;
+        if (targetPart != null && (targetPart.IsBroken || targetPart.Owner != target))
+            targetPart = null;
+
+        BodyPart ownPart = action.OwnerPart;
+        if (ownPart != null && ownPart.IsBroken)
+            ownPart = null;
+
+        // 상대가 먼저 맞고 그다음 히후미가 맞는다(11-18 사용자).
+        if (hitTarget)
+        {
+            damage.ApplyDamageContext(
+                DamageRequest.Fixed(self, target, targetPart, amount, action));
+        }
+
+        // 자기 피해는 전체 체력 1 아래로 내리지 않는다 — 막힌 만큼 부위 · 전체 피해 모두 줄고,
+        // 뼈는 실제 받은 피해 + 핏값 등 피격 적립 보너스. 0이 되면 핏값만 받는다(11-18 사용자).
+        int selfAmount = HifumiNativeRules.SelfDamageAboveFloor(self, amount);
+        if (selfAmount > 0)
+        {
+            damage.ApplyDamageContext(
+                DamageRequest.Fixed(self, self, ownPart, selfAmount, action));
+        }
+        else if (self is Hifumi owner)
+        {
+            owner.HifumiMechanic?.GrantBloodPriceOnlyReceivedHit(
+                action.GetEffectCause(ProjectAbyss.Abilities.AbilityEventKind.RollUsing, action.CurrentRollIndex));
+        }
+    }
+}
+
 public sealed class HifumiDuelRuntimeSkill : DataDuelSkill
 {
     public HifumiDuelRuntimeSkill(SkillDefinition definition) : base(definition) { }
@@ -323,6 +409,14 @@ public sealed class HifumiDuelRuntimeSkill : DataDuelSkill
 
         if (HifumiSkillIds.HasPendingCanonicalRuntimeNumbers(Definition?.SkillId))
             return false;
+
+        // 규칙서 19.5 물에 흘려보내기 — 사용시 뼈 100(가불 우선)을 치른다.
+        if (Definition?.SkillId == HifumiSkillIds.CleanseAll &&
+            (mechanic == null ||
+             mechanic.SpendableBone < HifumiMechanic.CleanseAllBoneCost))
+        {
+            return false;
+        }
 
         return base.CanUseByResource(character);
     }

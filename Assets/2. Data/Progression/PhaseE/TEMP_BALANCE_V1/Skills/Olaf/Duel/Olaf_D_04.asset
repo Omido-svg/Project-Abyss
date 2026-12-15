@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phaseASchemaVersion: 1
   skillId: olaf.duel.mad_bite
-  SkillName: "\uBBF8\uCCD0\uBB3C\uC5B4\uB72F\uAE30"
+  SkillName: "\uAD11\uB780"
   ActionType: 1
   Color: 2
   BasePowerRule: 3
-  BasePower: 11
+  BasePower: 10
   BasePowerFlatAdjustment: 0
   PhysicalType: 1
   CanBreakPart: 0
@@ -44,6 +44,7 @@ MonoBehaviour:
     GrantInfiniteAttackSlotSpeedThisTurn: 0
   AttackWeight:
     Weight: 1
+    TargetingModel: 0
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
@@ -55,10 +56,10 @@ MonoBehaviour:
   - Index: 0
     Type: 1
     OverridePhysicalType: 1
-    PhysicalType: 1
+    PhysicalType: 2
     DiceMode: 0
-    MinPower: 12
-    MaxPower: 19
+    MinPower: 13
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -81,10 +82,10 @@ MonoBehaviour:
   - Index: 1
     Type: 1
     OverridePhysicalType: 1
-    PhysicalType: 1
+    PhysicalType: 2
     DiceMode: 0
-    MinPower: 12
-    MaxPower: 19
+    MinPower: 13
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -107,10 +108,10 @@ MonoBehaviour:
   - Index: 2
     Type: 1
     OverridePhysicalType: 1
-    PhysicalType: 1
+    PhysicalType: 0
     DiceMode: 0
-    MinPower: 12
-    MaxPower: 19
+    MinPower: 13
+    MaxPower: 20
     RngSource: 0
     CoinFrontChance: 0.5
     CoinBackPower: 4
@@ -142,6 +143,7 @@ MonoBehaviour:
   ResolvePrestigeInCombat: 0
   OverrideCanClash: 0
   CanClashValue: 0
+  PreparationTiming: 0
   PreparationTier: 0
   ResolverType: 0
   DiceMin: 1
@@ -188,7 +190,7 @@ MonoBehaviour:
     RollNumber: 1
   Effects: []
   OverrideEnergyCost: 1
-  EnergyCost: 1
+  EnergyCost: 2
   UpgradeProfile: {fileID: 11400000, guid: 100c5b4271cdf8049bfbb6d8cc033408, type: 2}
   OverrideResourceRules: 0
   RequireFullPrestige: 0
