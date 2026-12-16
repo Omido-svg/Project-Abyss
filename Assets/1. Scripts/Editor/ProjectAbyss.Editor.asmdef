@@ -5,6 +5,7 @@
     "ProjectAbyss.Runtime",
     "ProjectAbyss.Runtime.EditorPreview",
     "Unity.Cinemachine",
+    "Unity.RenderPipelines.Core.Runtime",
     "Unity.Timeline",
     "Unity.VisualEffectGraph.Runtime"
   ],

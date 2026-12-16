@@ -36,8 +36,14 @@ namespace ProjectAbyss.Presentation.Clash
 
         public bool IsInHitStop => HitStopRemaining > 0.0001f;
 
+        readonly System.Collections.Generic.Dictionary<PresentationEventRuntimeInstance,float> cues=new();
+        internal void SetCue(PresentationEventRuntimeInstance i,float? multiplier)
+        {
+            if(multiplier.HasValue)cues[i]=multiplier.Value;else cues.Remove(i);
+        }
         public void Reset()
         {
+            cues.Clear();
             GlobalSpeedMultiplier = 1f;
             AttackerScale = 1f;
             DefenderScale = 1f;
@@ -98,6 +104,7 @@ namespace ProjectAbyss.Presentation.Clash
                 : 1f;
 
             float effectiveSpeed = GlobalSpeedMultiplier * Mathf.Max(0.1f, playbackMul);
+            foreach(float k in cues.Values) effectiveSpeed*=k;
             RawDeltaTime = baseDt * effectiveSpeed;
             UiDeltaTime = RawDeltaTime;
             ElapsedSeconds += RawDeltaTime;

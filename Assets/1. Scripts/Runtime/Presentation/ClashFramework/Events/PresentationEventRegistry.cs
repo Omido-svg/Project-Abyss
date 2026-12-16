@@ -14,6 +14,10 @@ namespace ProjectAbyss.Presentation.Clash
         public bool HasEnded;
         public ActiveVfxHandle VfxHandle;
         public AudioSource AudioSource;
+        public GameObject Effect;
+        public Light Light;
+        public UnityEngine.Rendering.Volume VolumeLayer;
+        public UnityEngine.UI.Image[] Images;
         public Vector3 SavedStartPos;
         public Quaternion SavedStartRot;
     }
@@ -46,6 +50,7 @@ namespace ProjectAbyss.Presentation.Clash
             Register(new FacialExpressionEventHandler());
             Register(new ShaderEffectEventHandler());
             Register(new HitStopEventHandler());
+            for(int i=14;i<=20;i++) Register(new CinematicEffects((PresentationEventType)i));
         }
 
         public void Register(IPresentationEventHandler handler)
@@ -221,6 +226,7 @@ namespace ProjectAbyss.Presentation.Clash
                 if (ctx == null || inst?.Data == null) return;
                 if (inst.Data.CameraMode == PresentationCameraMode.CinemachineRig &&
                     inst.Data.CameraReturnToOverviewOnEnd &&
+                    (inst.Data.Shot == null || ctx.CinemachineRigController?.OwnsShot(inst.Data) == true) &&
                     !cancelled)
                 {
                     ctx.CinemachineRigController?.RestoreOverview(inst.Data.CameraBlendStyle, inst.Data.CameraBlendDuration, inst.Data.CameraBlendCustomCurve);
@@ -235,6 +241,7 @@ namespace ProjectAbyss.Presentation.Clash
             public void Begin(BattlePresentationContext ctx, PresentationEventRuntimeInstance inst)
             {
                 if (ctx == null || inst?.Data == null || inst.Data.CameraShakeForce <= 0.001f) return;
+                if(ctx.CinemachineRigController?.Pulse(inst.Data.CameraShakeForce)==true)return;
                 if (ctx.CameraDirector != null)
                 {
                     var shake = new BattleCameraShakeSettings

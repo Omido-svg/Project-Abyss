@@ -18,6 +18,8 @@ namespace ProjectAbyss.Presentation.Clash
         HitStop = 11,
         RollUi = 12,
         EnvironmentEffect = 13,
+        Lighting=14, Letterbox=15, Overlay=16, ScreenEffect=17,
+        TimeScale=18, CameraNoise=19, PostProcessing=20,
         Custom = 99
     }
 

@@ -997,7 +997,7 @@ namespace ProjectAbyss.Presentation.Clash
                 if (marker.HitStopDuration > 0.001f)
                     ctx.Clock.TriggerHitStop(marker.HitStopDuration, marker.HitStopScope, ctx.Config.MaxHitStopDuration);
 
-                if (marker.TriggerCameraShake && marker.CameraShakeForce > 0.001f)
+                if (marker.TriggerCameraShake && marker.CameraShakeForce > 0.001f && ctx.CinemachineRigController?.Pulse(marker.CameraShakeForce)!=true)
                 {
                     if (ctx.CameraDirector != null)
                     {

@@ -11,7 +11,7 @@ namespace ProjectAbyss.Presentation.Clash
     /// - 전투 좌표계(공격자↔피격자 기준)에 맞춰 Rig를 자동 정렬하고, 동적 Follow/LookAt(공격자/피격자/중앙/소켓) 바인딩을 지원합니다.
     /// - 에디터 프리뷰에서는 전용 OutputChannels(예: Channel15)와 Preview CinemachineBrain에 격리 연결하여 씬 카메라를 오염시키지 않습니다.
     /// </summary>
-    public sealed class BattleCinemachineRigController : IDisposable
+    public sealed partial class BattleCinemachineRigController : IDisposable
     {
         public const string ReturnOverviewKey = "__ReturnOverview__";
 
@@ -48,6 +48,7 @@ namespace ProjectAbyss.Presentation.Clash
 
             boundContext = ctx;
 
+            if (ev.Shot != null) return BeginShot(ctx,ev,sourceIsFirst);
             // 명시적 복귀 키
             if (string.Equals(ev.CinemachineCameraKey, ReturnOverviewKey, StringComparison.OrdinalIgnoreCase) ||
                 string.IsNullOrWhiteSpace(ev.CinemachineCameraKey))
@@ -112,6 +113,15 @@ namespace ProjectAbyss.Presentation.Clash
                 camAnim.Update(0f);
             }
 
+            // Keep authored composers, evaluate their pose once on the presentation clock.
+            // Rigs with other modules retain native Brain evaluation and extensions.
+            bool standard=true;
+            foreach(var component in targetCam.GetComponents<Component>())
+                if(component is not Transform && component is not CinemachineCamera && component is not CinemachineRotationComposer)
+                    standard=false;
+            if(standard && BeginShot(ctx,ev,sourceIsFirst,targetCam))return true;
+            LowerShot();
+            targetCam.OutputChannel=ctx.OverrideOutputChannel!=0?ctx.OverrideOutputChannel:OutputChannels.Default;
             CinemachineBlendDefinition.Styles cmStyle = ToCinemachineBlendStyle(ev.CameraBlendStyle);
             bool ok = rig.Activate(ev.CinemachineCameraKey, cmStyle, Mathf.Max(0f, ev.CameraBlendDuration), ev.CameraBlendCustomCurve);
             HasActiveRigCamera = ok;
@@ -123,7 +133,11 @@ namespace ProjectAbyss.Presentation.Clash
             float duration = 0.22f,
             AnimationCurve customCurve = null)
         {
+            if(BeginReturn(blendStyle,duration,customCurve))return;
             HasActiveRigCamera = false;
+            if (liveCamera && shotBrain)
+                shotBrain.DefaultBlend = new CinemachineBlendDefinition(ToCinemachineBlendStyle(blendStyle),duration) { CustomCurve = customCurve };
+            LowerShot();
             if (activeRig == null)
                 return;
 
@@ -169,6 +183,7 @@ namespace ProjectAbyss.Presentation.Clash
                     }
                 }
             }
+            EvaluateShot(deltaTime);
         }
 
         public void Dispose()
@@ -184,6 +199,7 @@ namespace ProjectAbyss.Presentation.Clash
                 DestroyObjectSafe(rig.gameObject);
             }
             spawnedRigs.Clear();
+            ReleaseShots();
             baseFovCache.Clear();
             baseLocalPosCache.Clear();
             savedFollowCache.Clear();

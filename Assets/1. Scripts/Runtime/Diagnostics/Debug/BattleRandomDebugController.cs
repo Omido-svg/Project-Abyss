@@ -57,6 +57,7 @@ public sealed class BattleRandomDebugController :
     private GUIStyle wrapLabelStyle;
     private GUIStyle titleStyle;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
     private void Awake()
     {
         ResolveBattleManager();
@@ -70,6 +71,7 @@ public sealed class BattleRandomDebugController :
         RefreshParticipants(force: true);
     }
 
+#endif
     private void Update()
     {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD

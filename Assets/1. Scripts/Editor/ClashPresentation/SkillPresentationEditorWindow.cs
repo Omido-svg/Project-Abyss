@@ -15,7 +15,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
     /// - Center Bottom: Timeline형 트랙 편집기 (Playhead 스크럽, Start/Slow/Hit/End 드래그, HitMarker, Event 트랙)
     /// - Right: Context Inspector & PresentationValidator
     /// </summary>
-    public sealed class SkillPresentationEditorWindow : EditorWindow
+    public sealed partial class SkillPresentationEditorWindow : EditorWindow
     {
         private enum DragTargetKind { None, Playhead, StartMarker, SlowMarker, HitMarker, EndMarker, EventTrigger }
 
@@ -104,7 +104,9 @@ namespace ProjectAbyss.Editor.ClashPresentation
         [MenuItem("Tools/Project Abyss/Skill Presentation Editor")]
         public static void OpenWindow()
         {
-            var win = GetWindow<SkillPresentationEditorWindow>("Skill Presentation Editor");
+            var win = GetWindow<SkillPresentationEditorWindow>("Skill Cinematic Editor");
+            win.classic = false;
+            win.needPose = true;
             win.minSize = new Vector2(1180f, 680f);
             win.Show();
         }
@@ -120,6 +122,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
 
         private void OnDisable()
         {
+            SceneView.duringSceneGui -= DrawShotPath;
             if (autoSaveEnabled && hasUnsavedChanges)
                 SaveCurrentAssets(showToast: false);
             EditorApplication.update -= OnEditorUpdate;
@@ -130,7 +133,8 @@ namespace ProjectAbyss.Editor.ClashPresentation
 
         private void OnUndoRedo()
         {
-            MarkSkillDirty();
+            needPose=true;
+            if(selectedSkill && EditorUtility.IsDirty(selectedSkill)) MarkSkillDirty();
             RunValidation();
             Repaint();
         }
@@ -141,6 +145,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             {
                 previewRunner.TickEditorUpdate();
                 currentFrame = previewRunner.LastObservedFrame;
+                if(loop && !classic && !previewRunner.IsPlaying) Play();
                 Repaint();
             }
 
@@ -163,8 +168,8 @@ namespace ProjectAbyss.Editor.ClashPresentation
         private void SaveCurrentAssets(bool showToast)
         {
             if (selectedSkill != null) EditorUtility.SetDirty(selectedSkill);
-            if (registry != null) EditorUtility.SetDirty(registry);
-            AssetDatabase.SaveAssets();
+            if (selectedSkill) AssetDatabase.SaveAssetIfDirty(selectedSkill);
+            if (registry && EditorUtility.IsDirty(registry)) AssetDatabase.SaveAssetIfDirty(registry);
             hasUnsavedChanges = false;
             lastSavedTimeLabel = DateTime.Now.ToString("HH:mm:ss");
             if (showToast)
@@ -199,7 +204,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             }
         }
 
-        private void OnGUI()
+        private void DrawOriginal()
         {
             Event e = Event.current;
             if (e != null && e.type == EventType.KeyDown)
@@ -1055,6 +1060,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 Undo.RecordObject(selectedSkill, "Add Hit Marker");
                 seg.HitMarkers.Add(new PresentationHitMarkerData { MarkerId = $"hit_{seg.HitMarkers.Count}", Frame = Mathf.Clamp(currentFrame, seg.StartFrame, seg.EndFrame), AppliesCombatDamage = seg.HitMarkers.Count == 0 });
                 selectedHitMarkerIndex = seg.HitMarkers.Count - 1;
+                ShowPage(5);
                 selectedEventIndex = -1;
                 MarkSkillDirty();
                 RunValidation();
@@ -1064,6 +1070,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 Undo.RecordObject(selectedSkill, "Add Presentation Event");
                 seg.Events.Add(new PresentationEventData { DisplayName = $"Event_{seg.Events.Count}", TriggerFrame = Mathf.Clamp(currentFrame, seg.StartFrame, seg.EndFrame), EventType = PresentationEventType.Vfx });
                 selectedEventIndex = seg.Events.Count - 1;
+                ShowPage(6);
                 selectedHitMarkerIndex = -1;
                 MarkSkillDirty();
                 RunValidation();
@@ -1173,6 +1180,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                     if (Event.current.type == EventType.MouseDown && mr.Contains(Event.current.mousePosition))
                     {
                         selectedHitMarkerIndex = m;
+                ShowPage(5);
                         selectedEventIndex = -1;
                         Event.current.Use();
                     }
@@ -1196,6 +1204,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 if (Event.current.type == EventType.MouseDown && evRect.Contains(Event.current.mousePosition))
                 {
                     selectedEventIndex = e;
+                ShowPage(6);
                     selectedHitMarkerIndex = -1;
                     activeDrag = DragTargetKind.EventTrigger;
                     dragEventIndex = e;
@@ -1343,10 +1352,26 @@ namespace ProjectAbyss.Editor.ClashPresentation
             MarkSkillDirty();
             Repaint();
         }
-
+        int presentationPage;
+        static readonly string[] PresentationPages={"기본 정보","예비·후속","카메라","위치·이동","전환","굴림·Hit","이벤트","검증"};
+        void ShowPage(int page){
+            presentationPage=page;
+            inspectorScroll=Vector2.zero;
+            Repaint();
+        }
         private void DrawRightInspectorPane(float width)
         {
             EditorGUILayout.BeginVertical(GUI.skin.box, GUILayout.Width(width), GUILayout.ExpandHeight(true));
+            int page=GUILayout.SelectionGrid(presentationPage,PresentationPages,4,EditorStyles.miniButton,GUILayout.Height(46));
+            if(page!=presentationPage)ShowPage(page);
+            var divider=EditorGUILayout.GetControlRect(false,2);
+            EditorGUI.DrawRect(divider,Teal);
+            EditorGUILayout.LabelField(selectedSkill?selectedSkill.DisplayName:"스킬 선택",EditorStyles.boldLabel);
+            if(page==2 && GUILayout.Button("샷 · 이동 · 키프레임 편집으로 이동")){
+                classic=false;panel=0;shelf=1;needPose=true;GUIUtility.ExitGUI();
+            }
+            if(page==6 && Cut==null)EditorGUILayout.HelpBox("타임라인에서 이벤트를 선택하거나 추가하세요.", MessageType.Info);
+            if((page==5||page==6)&&Roll==null)EditorGUILayout.HelpBox("먼저 굴림을 선택하세요.", MessageType.Info);
             inspectorScroll = EditorGUILayout.BeginScrollView(inspectorScroll);
 
             if (selectedSkill == null)
@@ -1360,7 +1385,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             EditorGUI.BeginChangeCheck();
             Undo.RecordObject(selectedSkill, "Edit Skill Presentation");
 
-            EditorGUILayout.LabelField("Skill Binding & Profile", EditorStyles.boldLabel);
+            bool positionChanged=false, rootMotionOrChargeChanged=false;
             SkillCategoryKind selCat = ResolveSkillCategory(selectedSkill);
             bool isNoRollInspector = IsNoRollSkill(selectedSkill);
             Rect catBanner = EditorGUILayout.GetControlRect(false, 20f);
@@ -1377,13 +1402,16 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 : $"분류: {GetSkillInlineTag(selectedSkill, selCat)}  ({selectedSkill.RollSegments.Count}굴림)";
             GUI.Label(catBanner, catInfo, catBannerStyle);
 
-            selectedSkill.SkillId = EditorGUILayout.TextField("Skill ID", selectedSkill.SkillId);
-            selectedSkill.CharacterKey = EditorGUILayout.TextField("Character Key", selectedSkill.CharacterKey);
-            selectedSkill.DisplayName = EditorGUILayout.TextField("Display Name", selectedSkill.DisplayName);
-            selectedSkill.DefaultClip = (AnimationClip)EditorGUILayout.ObjectField("Default Clip", selectedSkill.DefaultClip, typeof(AnimationClip), false);
-            selectedSkill.InitialWeaponState = (PresentationWeaponState)EditorGUILayout.EnumPopup("Initial Weapon", selectedSkill.InitialWeaponState);
-            selectedSkill.FinalWeaponState = (PresentationWeaponState)EditorGUILayout.EnumPopup("Final Weapon", selectedSkill.FinalWeaponState);
+            if(page==0){
+            selectedSkill.SkillId = EditorGUILayout.TextField("스킬 ID", selectedSkill.SkillId);
+            selectedSkill.CharacterKey = EditorGUILayout.TextField("캐릭터 키", selectedSkill.CharacterKey);
+            selectedSkill.DisplayName = EditorGUILayout.TextField("표시 이름", selectedSkill.DisplayName);
+            selectedSkill.DefaultClip = (AnimationClip)EditorGUILayout.ObjectField("기본 동작", selectedSkill.DefaultClip, typeof(AnimationClip), false);
+            selectedSkill.InitialWeaponState = (PresentationWeaponState)EditorGUILayout.EnumPopup("시작 장비", selectedSkill.InitialWeaponState);
+            selectedSkill.FinalWeaponState = (PresentationWeaponState)EditorGUILayout.EnumPopup("종료 장비", selectedSkill.FinalWeaponState);
+            }
 
+            if(page==1){
             EditorGUILayout.Space(6f);
             EditorGUILayout.LabelField("예비동작 (Multi-Clip Lead-In) & 무기별 후속 공격", EditorStyles.boldLabel);
             selectedSkill.LeadInClips ??= new List<LeadInClipEntry>();
@@ -1426,7 +1454,9 @@ namespace ProjectAbyss.Editor.ClashPresentation
             selectedSkill.FollowUpBaekuSkill = (SkillPresentationSO)EditorGUILayout.ObjectField("후속 백우 스킬", selectedSkill.FollowUpBaekuSkill, typeof(SkillPresentationSO), false);
             selectedSkill.FollowUpJeokseolSkill = (SkillPresentationSO)EditorGUILayout.ObjectField("후속 적설 스킬", selectedSkill.FollowUpJeokseolSkill, typeof(SkillPresentationSO), false);
             selectedSkill.FollowUpNakilSkill = (SkillPresentationSO)EditorGUILayout.ObjectField("후속 낙일 스킬", selectedSkill.FollowUpNakilSkill, typeof(SkillPresentationSO), false);
+            }
 
+            if(page==2){
             EditorGUILayout.Space(6f);
             EditorGUILayout.LabelField("Cinemachine 3 Camera Rig", EditorStyles.boldLabel);
             selectedSkill.CameraRigPrefab = (SkillCutsceneCameraRig)EditorGUILayout.ObjectField(
@@ -1446,7 +1476,9 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 AssetDatabase.OpenAsset(selectedSkill.CameraRigPrefab);
             GUI.enabled = true;
             EditorGUILayout.EndHorizontal();
+            }
 
+            if(page==3){
             EditorGUILayout.Space(6f);
             EditorGUILayout.LabelField("전투 시작 위치 / 거리 (Positioning)", EditorStyles.boldLabel);
             EditorGUI.BeginChangeCheck();
@@ -1488,7 +1520,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 }
                 MarkSkillDirty();
             }
-            bool positionChanged = EditorGUI.EndChangeCheck();
+            positionChanged = EditorGUI.EndChangeCheck();
 
             EditorGUILayout.Space(6f);
             EditorGUILayout.LabelField("루트 모션 / 돌진 이동 (Root Motion & Charge)", EditorStyles.boldLabel);
@@ -1531,8 +1563,10 @@ namespace ProjectAbyss.Editor.ClashPresentation
                         mt);
                 }
             }
-            bool rootMotionOrChargeChanged = EditorGUI.EndChangeCheck();
+            rootMotionOrChargeChanged = EditorGUI.EndChangeCheck();
+            }
 
+            if(page==4){
             EditorGUILayout.Space(6f);
             EditorGUILayout.LabelField("전환 블렌딩 (Transition Blending)", EditorStyles.boldLabel);
             ClashPresentationConfigSO globalCfg = registry?.GlobalConfig;
@@ -1573,10 +1607,12 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 ShowNotification(new GUIContent($"전역 블렌딩 저장 완료 ({globalCfg.ApproachToFirstRollBlend:F2}s / {globalCfg.LastRollToRetreatBlend:F2}s)"));
             }
             EditorGUILayout.EndHorizontal();
+            }
 
             RollSegmentData seg = GetSelectedSegment();
             if (seg != null)
             {
+            if(page==3){
                 EditorGUI.BeginChangeCheck();
                 seg.PositionAnchor = selectedSkill.PositionAnchor;
                 seg.ClashDistanceOverride = EditorGUILayout.FloatField(
@@ -1643,7 +1679,9 @@ namespace ProjectAbyss.Editor.ClashPresentation
                     previewRunner?.EnsureStage(attackerPrefab, defenderPrefab, attackerReactions, defenderReactions);
                     ScrubCurrentFrame();
                 }
+            }
 
+            if(page==5){
                 EditorGUILayout.Space(8f);
                 EditorGUILayout.LabelField(
                     isNoRollInspector ? $"{GetCategoryLabel(selCat)} 연출 구간 (굴림 없음)" : $"Roll Segment [{seg.RollIndex}]",
@@ -1761,16 +1799,17 @@ namespace ProjectAbyss.Editor.ClashPresentation
                         selectedHitMarkerIndex = -1;
                     }
                 }
+            }
 
-                if (selectedEventIndex >= 0 && selectedEventIndex < seg.Events.Count)
+                if (page==6 && selectedEventIndex >= 0 && selectedEventIndex < seg.Events.Count)
                 {
                     var ev = seg.Events[selectedEventIndex];
                     EditorGUILayout.Space(6f);
                     EditorGUILayout.LabelField($"Selected Event [{selectedEventIndex}]", EditorStyles.boldLabel);
-                    ev.DisplayName = EditorGUILayout.TextField("Name", ev.DisplayName);
-                    ev.EventType = (PresentationEventType)EditorGUILayout.EnumPopup("Type", ev.EventType);
-                    ev.TriggerFrame = EditorGUILayout.IntField("Trigger Frame", ev.TriggerFrame);
-                    ev.DurationFrames = EditorGUILayout.IntField("Duration Frames", ev.DurationFrames);
+                    ev.DisplayName = EditorGUILayout.TextField("이름", ev.DisplayName);
+                    ev.EventType = (PresentationEventType)EditorGUILayout.EnumPopup("종류", ev.EventType);
+                    ev.TriggerFrame = EditorGUILayout.IntField("시작 프레임", ev.TriggerFrame);
+                    ev.DurationFrames = EditorGUILayout.IntField("길이 (프레임)", ev.DurationFrames);
                     ev.Condition = (PresentationEventCondition)EditorGUILayout.EnumPopup("Condition", ev.Condition);
                     ev.TargetSide = (PresentationActorSide)EditorGUILayout.EnumPopup("Target Side", ev.TargetSide);
                     ev.Socket = (PresentationSocketType)EditorGUILayout.EnumPopup("Socket", ev.Socket);
@@ -1860,6 +1899,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             }
 
             // Validation Results Panel
+            if(page==7){
             EditorGUILayout.Space(10f);
             EditorGUILayout.LabelField($"Validation ({validationIssues.Count})", EditorStyles.boldLabel);
             if (validationIssues.Count == 0)
@@ -1877,7 +1917,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                     EditorGUILayout.HelpBox($"[{iss.Code}] {iss.Message}", mt);
                 }
             }
-
+            }
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
         }
@@ -2048,6 +2088,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 CameraFovDelta = 0f
             });
             selectedEventIndex = seg.Events.Count - 1;
+                ShowPage(6);
             selectedHitMarkerIndex = -1;
 
             AssetDatabase.SaveAssets();
@@ -2347,7 +2388,13 @@ namespace ProjectAbyss.Editor.ClashPresentation
             if (AssetDatabase.CopyAsset(srcPath, dstPath))
             {
                 var dup = AssetDatabase.LoadAssetAtPath<SkillPresentationSO>(dstPath);
-                if (dup != null && registry != null)
+                if (dup != null)
+                {
+                    dup.SkillId = selectedSkill.SkillId + "_copy_" + AssetDatabase.AssetPathToGUID(dstPath).Substring(0,8);
+                    dup.DisplayName = selectedSkill.DisplayName + " (복제)";
+                    EditorUtility.SetDirty(dup);
+                }
+                if (dup != null && registry != null && !dstPath.Contains("/Editor/"))
                 {
                     Undo.RecordObject(registry, "Register Duplicated SkillPresentation");
                     registry.SkillPresentations.Add(dup);

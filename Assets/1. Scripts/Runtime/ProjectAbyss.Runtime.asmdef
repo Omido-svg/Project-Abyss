@@ -6,6 +6,7 @@
     "Unity.ugui",
     "Unity.Timeline",
     "Unity.Cinemachine",
+    "Unity.RenderPipelines.Core.Runtime",
     "Unity.VisualEffectGraph.Runtime",
     "Unity.InputSystem",
     "ProjectAbyss.DOTween.Modules"

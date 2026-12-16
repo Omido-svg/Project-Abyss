@@ -2292,7 +2292,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -2345,7 +2345,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -87567,8 +87567,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1747701450}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.070996664, y: 0.027204406, z: -0.0019370324, w: 0.99710363}
-  m_LocalPosition: {x: -0.35000002, y: 3.45, z: -13.4}
+  m_LocalRotation: {x: 0.06689693, y: 0.012380681, z: -0.00083015324, w: 0.99768275}
+  m_LocalPosition: {x: -0.29999995, y: 3.25, z: -12.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -87641,8 +87641,8 @@ MonoBehaviour:
     Enabled: 1
     DefaultMode: 2
   DefaultBlend:
-    Style: 0
-    Time: 2
+    Style: 3
+    Time: 0.2
     CustomCurve:
       serializedVersion: 2
       m_Curve: []
@@ -98130,7 +98130,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 46
+    FieldOfView: 50
     OrthographicSize: 3.4
     NearClipPlane: 0.1
     FarClipPlane: 1000

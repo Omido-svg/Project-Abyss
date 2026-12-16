@@ -35,9 +35,23 @@ namespace ProjectAbyss.Editor.ClashPresentation
     public sealed class SkillPresentationPreviewRunner : IDisposable
     {
         private static int nextStageSlot;
-        private readonly Vector3 stageOrigin = new Vector3((nextStageSlot++ % 16) * 40f, -250f, 0f);
+        private Vector3 stageOrigin = new Vector3((nextStageSlot++ % 16) * 40f, -250f, 0f);
 
         private GameObject stageRoot;
+        bool hasBattleBase;
+        Vector3 battlePosition;
+        Quaternion battleRotation;
+        float battleFov;
+        void CaptureBattleBase(){
+            var main=Camera.main;
+            hasBattleBase=main && main.GetComponent<CinemachineBrain>();
+            if(!hasBattleBase)return;
+            battlePosition=stageOrigin+main.transform.position;
+            battleRotation=main.transform.rotation;
+            battleFov=main.fieldOfView;
+            previewCamera.transform.SetPositionAndRotation(battlePosition,battleRotation);
+            previewCamera.fieldOfView=battleFov;
+        }
         private Camera previewCamera;
         private CinemachineBrain previewBrain;
         private CinemachineCamera previewOrbitBaseCam;
@@ -346,6 +360,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             };
             ResetPreviewCameraOverride();
             activeContext.Clock.SetGlobalSpeedMultiplier(PlaybackSpeed);
+            CaptureBattleBase();
 
             var callbacks = new BattleClashPresentationCoordinator.Callbacks
             {
@@ -440,6 +455,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             };
             ResetPreviewCameraOverride();
             activeContext.Clock.SetGlobalSpeedMultiplier(PlaybackSpeed);
+            CaptureBattleBase();
 
             var callbacks = new BattleClashPresentationCoordinator.Callbacks
             {
@@ -508,6 +524,23 @@ namespace ProjectAbyss.Editor.ClashPresentation
             StatusSummary = "Stopped";
         }
 
+        internal BattlePresentationContext PlaybackContext=>activeContext;
+        internal void SetProbeOrigin(Vector3 origin) => stageOrigin=origin;
+        internal void UseBattleOutput()
+        {
+            activeContext.IsPreviewMode=false;
+            activeContext.First.IsPreviewParticipant=activeContext.Second.IsPreviewParticipant=false;
+            activeContext.OverrideCinemachineBrain=null;
+            activeContext.OverrideOutputChannel=0;
+            activeContext.PreviewCameraCommand=null;
+            activeContext.PreviewCameraShake=null;
+            activeContext.CameraDirector=UnityEngine.Object.FindFirstObjectByType<BattleCameraDirector>();
+            previewBrain.enabled=false;
+            previewOrbitBaseCam.gameObject.SetActive(false);
+            previewKeyLight.enabled=false;
+            stageRoot.transform.Find("PreviewFloor").gameObject.SetActive(false);
+        }
+
         public void TickEditorUpdate()
         {
             if (!IsPlaying || IsPaused || coroutineStack.Count == 0)
@@ -518,7 +551,12 @@ namespace ProjectAbyss.Editor.ClashPresentation
             if (dt < 0.008d) return;
             lastUpdateTime = now;
 
-            float stepDt = Mathf.Clamp((float)dt, 0.001f, 0.05f);
+            Advance(Mathf.Clamp((float)dt, 0.001f, 0.05f));
+        }
+
+        internal void Advance(float stepDt)
+        {
+            if(!IsPlaying || IsPaused || coroutineStack.Count==0)return;
             pendingBrainStepDt += stepDt;
             if (activeContext != null)
             {
@@ -592,6 +630,9 @@ namespace ProjectAbyss.Editor.ClashPresentation
             Vector3 orbitCamPos = focusPoint - (orbit * Vector3.forward) * Mathf.Clamp(dist, 0.15f, 60f);
             Quaternion orbitCamRot = Quaternion.LookRotation((focusPoint - orbitCamPos).normalized, Vector3.up) * Quaternion.Euler(0f, 0f, orbitDutch);
 
+            if(IsPlaying && hasBattleBase && !hasPreviewCameraOverride){
+                orbitCamPos=battlePosition;orbitCamRot=battleRotation;orbitFov=battleFov;
+            }
             if (previewOrbitBaseCam != null)
             {
                 previewOrbitBaseCam.transform.SetPositionAndRotation(orbitCamPos, orbitCamRot);
@@ -602,14 +643,20 @@ namespace ProjectAbyss.Editor.ClashPresentation
             }
 
             bool useCinemachineBrain = previewBrain != null &&
-                ((activeContext?.CinemachineRigController != null && (activeContext.CinemachineRigController.HasActiveRigCamera || previewBrain.IsBlending)) ||
+                ((activeContext?.CinemachineRigController != null && IsPlaying) ||
                  IsStaticShotPreviewActive);
 
             if (useCinemachineBrain)
             {
-                float brainDt = pendingBrainStepDt > 0.0001f ? pendingBrainStepDt : 0.016f;
+                float brainDt = pendingBrainStepDt > 0.0001f ? pendingBrainStepDt : IsPlaying ? 0f : 0.016f;
                 pendingBrainStepDt = 0f;
                 previewBrain.ManualUpdate(++previewBrainFrame, brainDt);
+                // Manual Brain may still expose the previous pooled camera for its first frame.
+                var current=activeContext?.CinemachineRigController?.CurrentShotCamera;
+                if(current && IsPlaying){
+                    previewCamera.transform.SetPositionAndRotation(current.transform.position,current.transform.rotation);
+                    previewCamera.fieldOfView=current.Lens.FieldOfView;
+                }
                 if (shakeOffset.sqrMagnitude > 0.000001f)
                     previewCamera.transform.position += shakeOffset;
             }
@@ -686,8 +733,14 @@ namespace ProjectAbyss.Editor.ClashPresentation
             for (int i = 0; i < currentSeg.Events.Count; i++)
             {
                 var ev = currentSeg.Events[i];
-                if (ev != null && ev.EventType == PresentationEventType.Camera)
-                    camEvents.Add(ev);
+                if (ev != null && !ev.Muted && ev.EventType == PresentationEventType.Camera)
+                    {
+                        if(ev.Sync!=PresentationEventData.Timing.Frame){
+                            ev=ev.Clone();
+                            ev.TriggerFrame=ev.ResolveFrame(currentSeg,fps);
+                        }
+                        camEvents.Add(ev);
+                    }
             }
             if (camEvents.Count == 0)
                 return;
@@ -710,8 +763,13 @@ namespace ProjectAbyss.Editor.ClashPresentation
             // 기본 Orbit 뷰 포즈 계산 (이전 컷이 없을 때 블렌드 출발점)
             GetCurrentViewportCameraPose(out Vector3 basePos, out Quaternion baseRotNoRoll, out float baseFov, out float baseDutch);
             Quaternion baseRot = baseRotNoRoll * Quaternion.Euler(0f, 0f, baseDutch);
+            if(Camera.main && Camera.main.GetComponent<CinemachineBrain>()){
+                basePos=stageOrigin+Camera.main.transform.position;
+                baseRot=Camera.main.transform.rotation;
+                baseFov=Camera.main.fieldOfView;
+            }
 
-            bool okCur = TryEvaluateCameraEventPose(skill, activeEv, basePos, baseRot, baseFov, out Vector3 curPos, out Quaternion curRot, out float curFov, out string curLabel);
+            bool okCur = TryEvaluateCameraEventPose(skill, activeEv, frame, fps, basePos, baseRot, baseFov, out Vector3 curPos, out Quaternion curRot, out float curFov, out string curLabel);
             if (!okCur)
                 return;
 
@@ -728,10 +786,10 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 Quaternion fromRot = baseRot;
                 float fromFov = baseFov;
                 if (prevEv != null)
-                    TryEvaluateCameraEventPose(skill, prevEv, basePos, baseRot, baseFov, out fromPos, out fromRot, out fromFov, out _);
+                    TryEvaluateCameraEventPose(skill, prevEv, frame, fps, basePos, baseRot, baseFov, out fromPos, out fromRot, out fromFov, out _);
 
                 float u = Mathf.Clamp01(elapsedSinceTrigger / blendDur);
-                float eval = EvaluateBlendWeight(activeEv.CameraBlendStyle, activeEv.CameraBlendCustomCurve, u);
+                float eval = BattleCinemachineRigController.BlendWeight(activeEv.CameraBlendStyle, activeEv.CameraBlendCustomCurve, u);
                 scrubCamPos = Vector3.Lerp(fromPos, curPos, eval);
                 scrubCamRot = Quaternion.Slerp(fromRot, curRot, eval);
                 scrubCamFov = Mathf.Lerp(fromFov, curFov, eval);
@@ -756,7 +814,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
 
         private bool TryEvaluateCameraEventPose(
             SkillPresentationSO skill,
-            PresentationEventData ev,
+            PresentationEventData ev, int frame, float fps,
             Vector3 orbitPos,
             Quaternion orbitRot,
             float orbitFov,
@@ -769,6 +827,15 @@ namespace ProjectAbyss.Editor.ClashPresentation
             rot = orbitRot;
             fov = orbitFov;
             label = ev.DisplayName;
+            if (ev.Shot != null)
+            {
+                var shot = ev.Shot;
+                shot.Basis(attackerHandle,defenderHandle,out var center,out var axes);
+                float length = shot.Clock == ShotClock.Animation ? ev.DurationFrames : shot.Seconds*fps;
+                shot.Evaluate(center,axes,(frame-ev.TriggerFrame)/Mathf.Max(1,length),
+                    Vector3.Distance(CurrentAttackerWorldPos,CurrentDefenderWorldPos),out pos,out rot,out fov,shot.AimCenter(attackerHandle,defenderHandle,center));
+                return true;
+            }
 
             if (ev.CameraMode == PresentationCameraMode.CinemachineRig)
             {

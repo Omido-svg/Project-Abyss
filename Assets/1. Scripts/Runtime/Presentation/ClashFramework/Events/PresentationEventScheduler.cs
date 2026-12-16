@@ -37,7 +37,7 @@ namespace ProjectAbyss.Presentation.Clash
             for (int i = 0; i < segment.Events.Count; i++)
             {
                 PresentationEventData data = segment.Events[i];
-                if (data == null) continue;
+                if (data == null || data.Muted) continue;
 
                 if (!allowResultConditionEvents && data.Condition != PresentationEventCondition.Always)
                     continue;
@@ -54,8 +54,8 @@ namespace ProjectAbyss.Presentation.Clash
                     Data = data,
                     RuntimeKey = stableKey,
                     SourceIsFirst = sourceIsFirst,
-                    TriggerTime = data.GetTriggerTimeSeconds(sampleRate),
-                    EndTime = data.GetEndTimeSeconds(sampleRate)
+                    TriggerTime = data.ResolveFrame(segment,sampleRate)/Mathf.Max(1,sampleRate),
+                    EndTime = (data.ResolveFrame(segment,sampleRate)+Mathf.Max(0,data.DurationFrames))/Mathf.Max(1,sampleRate)
                 });
             }
         }
@@ -78,7 +78,7 @@ namespace ProjectAbyss.Presentation.Clash
             for (int i = 0; i < segment.Events.Count; i++)
             {
                 PresentationEventData data = segment.Events[i];
-                if (data == null || data.Condition == PresentationEventCondition.Always) continue;
+                if (data == null || data.Muted || data.Condition == PresentationEventCondition.Always) continue;
                 if (exchange != null && !exchange.EvaluateCondition(data.Condition, sourceIsFirst)) continue;
 
                 string stableKey = $"{context.ActionExecutionId}_{exId}_{actorTag}_{segment.RollIndex}_{data.GetStableId(i)}";
@@ -89,8 +89,8 @@ namespace ProjectAbyss.Presentation.Clash
                     Data = data,
                     RuntimeKey = stableKey,
                     SourceIsFirst = sourceIsFirst,
-                    TriggerTime = data.GetTriggerTimeSeconds(sampleRate),
-                    EndTime = data.GetEndTimeSeconds(sampleRate)
+                    TriggerTime = data.ResolveFrame(segment,sampleRate)/Mathf.Max(1,sampleRate),
+                    EndTime = (data.ResolveFrame(segment,sampleRate)+Mathf.Max(0,data.DurationFrames))/Mathf.Max(1,sampleRate)
                 });
             }
         }
@@ -118,6 +118,8 @@ namespace ProjectAbyss.Presentation.Clash
                     {
                         inst.HasBegun = true;
                         handler.Begin(context, inst);
+                        if (inst.Data.Shot != null)
+                            context.CinemachineRigController?.SetShotTime(inst.Data, (currentClipTime-inst.TriggerTime)/Mathf.Max(.001f,inst.EndTime-inst.TriggerTime));
                         if (!inst.Data.IsContinuous)
                         {
                             inst.HasEnded = true;
@@ -133,6 +135,7 @@ namespace ProjectAbyss.Presentation.Clash
                 {
                     float span = Mathf.Max(0.001f, inst.EndTime - inst.TriggerTime);
                     float norm = Mathf.Clamp01((currentClipTime - inst.TriggerTime) / span);
+                    if (inst.Data.Shot != null) context.CinemachineRigController?.SetShotTime(inst.Data,norm);
                     handler.Update(context, inst, norm, deltaTime);
 
                     if (currentClipTime >= inst.EndTime - 0.0005f)
@@ -177,6 +180,7 @@ namespace ProjectAbyss.Presentation.Clash
             context?.AudioController?.CancelForActor(actorIsFirst, onlyCancelableOnLose: true);
         }
 
+        static bool handlerOwnsResources(PresentationEventRuntimeInstance inst) => inst.Effect!=null || inst.Data.EventType==PresentationEventType.TimeScale || inst.Data.EventType==PresentationEventType.CameraNoise;
         public void EndSegmentForActor(BattlePresentationContext context, bool actorIsFirst, bool cancelled)
         {
             for (int i = activeInstances.Count - 1; i >= 0; i--)
@@ -185,7 +189,7 @@ namespace ProjectAbyss.Presentation.Clash
                 if (inst == null || inst.SourceIsFirst != actorIsFirst)
                     continue;
 
-                if (inst.HasBegun && !inst.HasEnded && (cancelled || inst.Data.StopOnSegmentEnd))
+                if (inst.HasBegun && !inst.HasEnded && (cancelled || inst.Data.StopOnSegmentEnd || handlerOwnsResources(inst)))
                 {
                     if (registry.TryGetHandler(inst.Data.EventType, out IPresentationEventHandler handler))
                         handler.End(context, inst, cancelled);

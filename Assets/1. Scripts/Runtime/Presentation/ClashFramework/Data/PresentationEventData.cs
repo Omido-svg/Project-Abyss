@@ -39,6 +39,34 @@ namespace ProjectAbyss.Presentation.Clash
     [Serializable]
     public sealed class PresentationEventData
     {
+        public bool Muted;
+        public float Strength=1, Range=5, NoiseHz=16;
+        public Color Tint=Color.white;
+        public Sprite Graphic;
+        public bool HideHud;
+        public string CanvasNames;
+        public UnityEngine.Rendering.VolumeProfile EffectProfile;
+        public AnimationCurve Envelope=AnimationCurve.Linear(0,1,1,1);
+        public enum Timing { Frame, FromSegment, Normalized, FromHit, Seconds }
+        public Timing Sync;
+        public string Marker;
+        public float OffsetTime;
+        public int ResolveFrame(RollSegmentData segment,float fps)
+        {
+            if(Sync==Timing.Frame)return TriggerFrame;
+            int origin=segment.StartFrame;
+            if(Sync==Timing.FromHit){
+                origin=segment.HitFrame;
+                if(!string.IsNullOrEmpty(Marker) && segment.HitMarkers!=null){
+                    foreach(var point in segment.HitMarkers)
+                        if(point!=null && point.MarkerId==Marker){origin=point.Frame;break;}
+                }
+            }
+            if(Sync==Timing.Seconds)origin=0;
+            float scale=Sync==Timing.Normalized?segment.EndFrame-segment.StartFrame:fps;
+            return Mathf.Clamp(origin+Mathf.RoundToInt(OffsetTime*scale),segment.StartFrame,segment.EndFrame);
+        }
+        [SerializeReference] public CinematicShot Shot;
         public string EventId = "";
         public string DisplayName = "Event";
         public PresentationEventType EventType = PresentationEventType.Vfx;
@@ -137,6 +165,9 @@ namespace ProjectAbyss.Presentation.Clash
         public PresentationEventData Clone()
         {
             var copy = (PresentationEventData)MemberwiseClone();
+            if(Envelope!=null)copy.Envelope=new AnimationCurve(Envelope.keys){preWrapMode=Envelope.preWrapMode,postWrapMode=Envelope.postWrapMode};
+            if (Shot != null) copy.Shot = JsonUtility.FromJson<CinematicShot>(JsonUtility.ToJson(Shot));
+            if (CameraBlendCustomCurve != null) copy.CameraBlendCustomCurve = new AnimationCurve(CameraBlendCustomCurve.keys);
             if (MoveCurve != null)
                 copy.MoveCurve = new AnimationCurve(MoveCurve.keys);
             return copy;
