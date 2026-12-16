@@ -189,7 +189,7 @@ public abstract class Character : MonoBehaviour
             // Enemy/part Max HP에는 섞지 않는다.
             int runBonus =
                 battleContext?.Player == this
-                    ? battleContext.RunProgression?.MaximumHpBonus ?? 0
+                    ? battleContext.RunProgression?.TotalMaximumHpBonus ?? 0
                     : 0;
 
             return Mathf.Max(1, baseMaximum + Mathf.Max(0, runBonus));

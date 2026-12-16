@@ -70,6 +70,10 @@ public sealed class RunInventory
     private readonly HashSet<string> acquiredHistory = new(StringComparer.OrdinalIgnoreCase);
     public IReadOnlyList<RunItemDefinition> Owned => owned;
 
+    /// <summary>얻은 뒤 · 판 뒤에 알린다(62 두꺼운 가죽처럼 얻는 순간 런 상태를 바꾸는 아이템용).</summary>
+    public event Action<RunItemDefinition> Acquired;
+    public event Action<RunItemDefinition> Sold;
+
     public bool Acquire(RunItemDefinition item)
     {
         if(item==null)return false;
@@ -78,13 +82,16 @@ public sealed class RunInventory
             return false;
         owned.Add(item);
         acquiredHistory.Add(GetId(item));
+        Acquired?.Invoke(item);
         return true;
     }
 
     public bool Sell(RunItemDefinition item)
     {
         if (item == null) return false;
-        return owned.Remove(item); // 판 직업 아이템도 획득 이력은 유지한다.
+        if (!owned.Remove(item)) return false; // 판 직업 아이템도 획득 이력은 유지한다.
+        Sold?.Invoke(item);
+        return true;
     }
 
     public bool Owns(RunItemDefinition item)

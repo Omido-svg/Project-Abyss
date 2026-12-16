@@ -282,6 +282,9 @@ public sealed class RunProgressionState
         return true;
     }
 
+    /// <summary>전체 최대 체력 보너스 = 런 성장 + 아이템(62 두꺼운 가죽).</summary>
+    public int TotalMaximumHpBonus => MaximumHpBonus + RunItemRunEffects.MaximumHpBonus(Inventory);
+
     public void AddMaximumHpBonus(int amount)
     {
         if (amount <= 0)
@@ -366,6 +369,9 @@ public sealed class RunEconomyService
 
         // 런 증강 「골드 획득량」 — 퍼센트 합산(곱연산 금지)
         amount = Mathf.FloorToInt(amount * state.Augments.GoldGainMultiplier);
+        // 아이템 71 전리품 주머니 · 99 현상금 — 고정 골드(배율 뒤에 더한다)
+        if (node == RunNodeRewardKind.NormalBattle)
+            amount += RunItemRunEffects.NormalBattleGoldBonus(state);
         state.AddGold(amount);
         return amount;
     }
@@ -422,17 +428,34 @@ public sealed class RunEconomyService
             return false;
 
         ItemEconomySettings economy = itemEconomy ?? new ItemEconomySettings();
-        // 런 증강 「상점 구매가 할인」
-        int price = Mathf.Max(0, Mathf.FloorToInt(economy.GetPrice(item.Tier) * state.Augments.ShopPriceMultiplier));
+        // 런 증강 「상점 구매가 할인」 + 아이템 100 흥정 · 164 VIP(퍼센트 합산)
+        int price = GetItemPrice(state, item, economy);
+        int refund = RunItemRunEffects.PurchaseRefund(state);   // 85 상인의 덤 — 사기 전에 가진 경우만
 
         if (!state.TrySpendGold(price))
             return false;
 
         if (state.Inventory.Acquire(item))
+        {
+            if (refund > 0)
+                state.AddGold(refund);
             return true;
+        }
 
         state.AddGold(price);
         return false;
+    }
+
+    public static int GetItemPrice(RunProgressionState state, RunItemDefinition item, ItemEconomySettings economy) =>
+        item == null ? 0 : RunItemRunEffects.ApplyCost(
+            (economy ?? new ItemEconomySettings()).GetPrice(item.Tier),
+            RunItemRunEffects.ItemPriceMultiplier(state));
+
+    /// <summary>판매가 — 101 고물상이면 40%(판매 직전 보유 기준).</summary>
+    public static int GetSellPrice(RunProgressionState state, RunItemDefinition item, ItemEconomySettings economy)
+    {
+        ItemEconomySettings e = economy ?? new ItemEconomySettings();
+        return item == null ? 0 : Mathf.RoundToInt(e.GetPrice(item.Tier) * RunItemRunEffects.SellRate(state, e.SellRate));
     }
 
     public bool TrySellItem(
@@ -443,11 +466,11 @@ public sealed class RunEconomyService
         if (state == null || item == null)
             return false;
 
+        int sellPrice = GetSellPrice(state, item, itemEconomy);
         if (!state.Inventory.Sell(item))
             return false;
 
-        ItemEconomySettings economy = itemEconomy ?? new ItemEconomySettings();
-        state.AddGold(economy.GetSellPrice(item));
+        state.AddGold(sellPrice);
         return true;
     }
 
@@ -471,8 +494,8 @@ public sealed class RunEconomyService
             Mathf.Max(1f, economy.RerollCostMultiplier),
             Mathf.Max(0, rerollCount));
 
-        // 런 증강 「아이템 리롤 가격 할인」
-        int cost = Mathf.Max(0, Mathf.FloorToInt(baseCost * multiplier * state.Augments.RerollCostMultiplier));
+        // 런 증강 「아이템 리롤 가격 할인」 + 164 VIP(퍼센트 합산)
+        int cost = RunItemRunEffects.ApplyCost(Mathf.FloorToInt(baseCost * multiplier), RunItemRunEffects.ItemRerollMultiplier(state));
         if (!state.TrySpendGold(cost))
             return false;
 

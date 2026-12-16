@@ -551,7 +551,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         RunAugmentShop shop = session.AugmentShop;
         if (shop == null) return;
         GUILayout.Label("증강 상점 — 6칸 · 상시 증강만 · 균일 랜덤 · 구매하면 그 칸 교체 · 리롤은 6칸 전부 (아이템 상점과 리롤 독립)", bodyStyle);
-        GUILayout.Label($"Next Reroll Cost: {shop.GetNextRerollCost()}G / Count {shop.RerollCount}", bodyStyle);
+        GUILayout.Label($"Next Reroll Cost: {shop.GetNextRerollCost(session.Progression)}G / Count {shop.RerollCount}", bodyStyle);
         if (GUILayout.Button("Pay & Reroll (증강 6칸)", GUILayout.Height(36f)))
         {
             shop.TryReroll(session.Progression, out string message);
@@ -624,7 +624,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         {
             RunItemDefinition item = offer[i];
             if (item == null) continue;
-            int price = Mathf.FloorToInt(session.ItemEconomy.GetPrice(item.Tier) * session.Progression.Augments.ShopPriceMultiplier);
+            int price = RunEconomyService.GetItemPrice(session.Progression, item, session.ItemEconomy);
             GUILayout.BeginHorizontal(GUI.skin.box);
             GUILayout.Label($"[{item.Tier}] {item.DisplayName}{NativeItemPendingLabel(item)}", bodyStyle, GUILayout.ExpandWidth(true));
             GUILayout.Label($"{price}G", bodyStyle, GUILayout.Width(80f));
@@ -674,7 +674,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
                 GUILayout.EndHorizontal();
                 continue;
             }
-            int price = RunSkillRewardService.GetShopPrice(line);
+            int price = RunItemRunEffects.ApplyCost(RunSkillRewardService.GetShopPrice(line), RunItemRunEffects.OtherGoldCostMultiplier(session.Progression));
             GUILayout.Label($"[{RunFlowTestSession.GetLineName(line)}] {skill.SkillName} — 보유: {session.DescribeCopies(skill)}", bodyStyle, GUILayout.ExpandWidth(true));
             GUILayout.Label($"{price}G", bodyStyle, GUILayout.Width(70f));
             int slot = i;
@@ -1043,7 +1043,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
                 GUILayout.BeginHorizontal();
                 GUILayout.Label($"{i + 1}. [{item.Tier}] {item.DisplayName}{NativeItemPendingLabel(item)}", smallStyle, GUILayout.ExpandWidth(true));
                 int index = i;
-                if (GUILayout.Button($"Sell +{session.ItemEconomy.GetSellPrice(item)}G", GUILayout.Width(110f)))
+                if (GUILayout.Button($"Sell +{RunEconomyService.GetSellPrice(session.Progression, item, session.ItemEconomy)}G", GUILayout.Width(110f)))
                 {
                     session.TrySellOwnedItem(index, out string message);
                     lastAction = message;

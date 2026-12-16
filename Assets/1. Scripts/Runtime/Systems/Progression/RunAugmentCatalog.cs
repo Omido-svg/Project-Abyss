@@ -127,6 +127,9 @@ public sealed class RunAugmentInventory
     public float GoldGainMultiplier => 1f + Sum(RunAugmentEffect.GoldGainPercent) / 100f;
     public float ShopPriceMultiplier => 1f - Math.Min(90, Sum(RunAugmentEffect.ShopDiscountPercent)) / 100f;
     public float RerollCostMultiplier => 1f - Math.Min(90, Sum(RunAugmentEffect.RerollDiscountPercent)) / 100f;
+    // 아이템 할인(흥정 · VIP)과 합산할 때 쓰는 원래 퍼센트 — RunItemRunEffects
+    public int SumShopDiscountPercent => Sum(RunAugmentEffect.ShopDiscountPercent);
+    public int SumRerollDiscountPercent => Sum(RunAugmentEffect.RerollDiscountPercent);
 }
 
 public sealed class RunAugmentOfferService
@@ -223,10 +226,12 @@ public sealed class RunAugmentShop
     }
 
     public int GetPrice(RunAugmentDefinition aug, RunProgressionState state) =>
-        aug == null ? 0 : (int)Math.Floor(RunAugmentCatalog.GetShopPrice(aug.Tier) * (state?.Augments.ShopPriceMultiplier ?? 1f));
+        aug == null ? 0 : RunItemRunEffects.ApplyCost(RunAugmentCatalog.GetShopPrice(aug.Tier), RunItemRunEffects.AugmentPriceMultiplier(state));
 
-    public int GetNextRerollCost() =>
-        (int)Math.Floor(RunAugmentCatalog.ShopRerollBaseCost * Math.Pow(RunAugmentCatalog.ShopRerollMultiplier, RerollCount));
+    public int GetNextRerollCost(RunProgressionState state = null) =>
+        RunItemRunEffects.ApplyCost(
+            (int)Math.Floor(RunAugmentCatalog.ShopRerollBaseCost * Math.Pow(RunAugmentCatalog.ShopRerollMultiplier, RerollCount)),
+            RunItemRunEffects.OtherGoldCostMultiplier(state));
 
     public bool TryBuy(int index, RunProgressionState state, out string message)
     {
@@ -246,11 +251,11 @@ public sealed class RunAugmentShop
     public bool TryReroll(RunProgressionState state, out string message)
     {
         message = string.Empty;
-        int cost = GetNextRerollCost();
+        int cost = GetNextRerollCost(state);
         if (state == null || !state.TrySpendGold(cost)) { message = $"리롤 골드 부족: 필요 {cost}G"; return false; }
         RerollCount++;
         FillAll();                         // 6칸 전부 다시
-        message = $"증강 리롤: -{cost}G / 다음 {GetNextRerollCost()}G";
+        message = $"증강 리롤: -{cost}G / 다음 {GetNextRerollCost(state)}G";
         return true;
     }
 }

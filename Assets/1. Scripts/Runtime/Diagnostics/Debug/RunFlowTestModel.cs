@@ -87,7 +87,7 @@ public sealed class RunFlowTestAvatarState
     private readonly RunProgressionState progression;
 
     public int CurrentHp { get; private set; }
-    public int MaximumHp => CanonicalBaseMaximumHp + (progression?.MaximumHpBonus ?? 0);
+    public int MaximumHp => CanonicalBaseMaximumHp + (progression?.TotalMaximumHpBonus ?? 0);
     public IReadOnlyList<RunFlowTestPart> Parts => parts;
 
     private readonly List<RunFlowTestPart> parts = new()
@@ -169,6 +169,12 @@ public sealed class RunFlowTestAvatarState
     public void Heal(int amount)
     {
         CurrentHp = Mathf.Clamp(CurrentHp + Mathf.Max(0, amount), 1, MaximumHp);
+    }
+
+    /// <summary>최대 체력이 줄었을 때(아이템 판매) 현재 체력을 새 최대치로 깎는다.</summary>
+    public void ClampToMaximum()
+    {
+        CurrentHp = Mathf.Clamp(CurrentHp, 1, MaximumHp);
     }
 
     public void SetPartState(int index, RunFlowTestPartState state)
@@ -401,6 +407,39 @@ public sealed class RunFlowTestSession : IDisposable
     // ---------------- 상점 공통 정비 (13a · 규칙서 16.3) ----------------
 
     private bool shopMaintenanceUsed;
+    private bool shopFreeRerollAvailable;   // 69 단골 — 상점마다 첫 리롤 무료
+
+    // ---------------- 아이템 런 효과 (첫 묶음 12-16) ----------------
+
+    // 62 두꺼운 가죽 — 얻으면 현재 체력도 +60 · 팔면 최대치가 줄어 현재 체력을 깎는다(12-16 사용자)
+    private void OnItemAcquired(RunItemDefinition item)
+    {
+        if (item != null && item.ItemId == RunItemIds.ThickHide)
+            Avatar?.Heal(RunItemRunEffects.ThickHideMaximumHp);
+    }
+
+    private void OnItemSold(RunItemDefinition item) => Avatar?.ClampToMaximum();
+
+    /// <summary>전투 승리 직후 아이템 효과 — 63 숨 고르기(회복) · 99 현상금(엘리트 · 보스 골드).</summary>
+    public void ApplyVictoryItemEffects(RunFlowTestNodeType node)
+    {
+        int heal = RunItemRunEffects.VictoryHeal(Progression);
+        if (heal > 0)
+        {
+            Avatar.Heal(heal);
+            Log($"숨 고르기: 체력 +{heal}");
+        }
+
+        if (node == RunFlowTestNodeType.EliteBattle || node == RunFlowTestNodeType.BossBattle)
+        {
+            int bounty = RunItemRunEffects.EliteOrBossGoldBonus(Progression);
+            if (bounty > 0)
+            {
+                Progression.AddGold(bounty);
+                Log($"현상금: +{bounty}G");
+            }
+        }
+    }
 
     public static bool IsShopNode(RunFlowTestNodeType? node) =>
         node == RunFlowTestNodeType.GoldShop || node == RunFlowTestNodeType.HealthShop;
@@ -562,7 +601,9 @@ public sealed class RunFlowTestSession : IDisposable
         }
 
         SkillDefinition skill = smithyShelf[slot];
-        int price = RunSkillRewardService.GetShopPrice(skill.ActionType);
+        int price = RunItemRunEffects.ApplyCost(
+            RunSkillRewardService.GetShopPrice(skill.ActionType),
+            RunItemRunEffects.OtherGoldCostMultiplier(Progression));   // 164 VIP
         if (!Progression.TrySpendGold(price))
         {
             message = $"골드 부족: {skill.SkillName} {price}G";
@@ -813,6 +854,8 @@ public sealed class RunFlowTestSession : IDisposable
         EconomySettings.Normalize();
         Economy = new RunEconomyService(EconomySettings);
         Avatar = new RunFlowTestAvatarState(Progression);
+        Progression.Inventory.Acquired += OnItemAcquired;
+        Progression.Inventory.Sold += OnItemSold;
         BuildTransientItemCatalog();
         ResetAll();
     }
@@ -898,7 +941,17 @@ public sealed class RunFlowTestSession : IDisposable
         Log($"노드 진입: {GetNodeDisplayName(node)}");
 
         if (IsShopNode(node))
+        {
             shopMaintenanceUsed = false;   // 상점마다 들어가면 무료 정비 1회
+            int interest = RunItemRunEffects.ShopEntryInterest(Progression);   // 103 이자 — 골드 상점 · 제련소 둘 다
+            if (interest > 0)
+            {
+                Progression.AddGold(interest);
+                Log($"이자: +{interest}G");
+            }
+        }
+        if (node == RunFlowTestNodeType.GoldShop)
+            shopFreeRerollAvailable = RunItemRunEffects.HasFreeFirstReroll(Progression);
         if (node == RunFlowTestNodeType.HealthShop)
             OpenSmithy();                  // 제련소 — 무료 사본 1회 · 스킬 매대 3칸
 
@@ -994,7 +1047,7 @@ public sealed class RunFlowTestSession : IDisposable
     public void RefreshGoldShopOffer()
     {
         currentShopOffer.Clear();
-        int count = ItemEconomy.RollShopSlotCount();
+        int count = ItemEconomy.RollShopSlotCount() + RunItemRunEffects.ShopSlotBonus(Progression);   // 104 매대 확장
         List<RunItemDefinition> offer = itemOfferService.CreateOffer(
             RunItemOfferSource.Shop,
             Progression.Inventory,
@@ -1015,6 +1068,8 @@ public sealed class RunFlowTestSession : IDisposable
         }
 
         RunItemDefinition item = currentShopOffer[index];
+        int paidPrice = RunEconomyService.GetItemPrice(Progression, item, ItemEconomy);
+        int refund = RunItemRunEffects.PurchaseRefund(Progression);
         if (!Economy.TryBuyItem(Progression, item, ItemEconomy))
         {
             message = $"구매 실패: {item?.DisplayName ?? "<null>"} / 골드 또는 상태 확인";
@@ -1030,7 +1085,7 @@ public sealed class RunFlowTestSession : IDisposable
         if (refill != null)
             currentShopOffer.Insert(index, refill);
 
-        message = $"구매 완료: {item.DisplayName} ({Mathf.FloorToInt(ItemEconomy.GetPrice(item.Tier) * Progression.Augments.ShopPriceMultiplier)}G)" +
+        message = $"구매 완료: {item.DisplayName} ({paidPrice}G{(refund > 0 ? $" · 상인의 덤 +{refund}G" : string.Empty)})" +
                   (refill != null ? $" → 새 상품 {refill.DisplayName}" : " → 채울 상품 없음");
         Log(message);
         return true;
@@ -1047,7 +1102,7 @@ public sealed class RunFlowTestSession : IDisposable
         }
 
         RunItemDefinition item = owned[index];
-        int sellPrice = ItemEconomy.GetSellPrice(item);
+        int sellPrice = RunEconomyService.GetSellPrice(Progression, item, ItemEconomy);
         if (!Economy.TrySellItem(Progression, item, ItemEconomy))
         {
             message = "판매 실패";
@@ -1062,6 +1117,16 @@ public sealed class RunFlowTestSession : IDisposable
     public bool TryRerollGoldShop(out string message)
     {
         message = string.Empty;
+        if (shopFreeRerollAvailable && ActiveNode == RunFlowTestNodeType.GoldShop)
+        {
+            // 69 단골 — 공짜 리롤은 1.5배 누적에 넣지 않는다(12-16 사용자)
+            shopFreeRerollAvailable = false;
+            RefreshGoldShopOffer();
+            message = "리롤 완료: 단골 — 무료";
+            Log(message);
+            return true;
+        }
+
         if (!Economy.TryPayGoldShopReroll(
                 Progression,
                 Mathf.Max(0, TestRerollBaseCost),
@@ -1082,8 +1147,12 @@ public sealed class RunFlowTestSession : IDisposable
 
     public int GetNextRerollCost()
     {
+        if (shopFreeRerollAvailable && ActiveNode == RunFlowTestNodeType.GoldShop)
+            return 0;
         float multiplier = Mathf.Pow(ItemEconomy.RerollCostMultiplier, GoldShopRerollCount);
-        return Mathf.Max(0, Mathf.FloorToInt(Mathf.Max(0, TestRerollBaseCost) * multiplier * Progression.Augments.RerollCostMultiplier));
+        return RunItemRunEffects.ApplyCost(
+            Mathf.FloorToInt(Mathf.Max(0, TestRerollBaseCost) * multiplier),
+            RunItemRunEffects.ItemRerollMultiplier(Progression));
     }
 
     public void EnableTestOnlyCurrentHpGoldRate(bool enabled)

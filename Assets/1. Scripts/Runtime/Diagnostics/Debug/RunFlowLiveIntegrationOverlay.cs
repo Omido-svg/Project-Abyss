@@ -210,6 +210,8 @@ public sealed class RunFlowLiveIntegrationOverlay : MonoBehaviour
             return;
         }
 
+        session.ApplyVictoryItemEffects(result.Node);   // 63 숨 고르기 · 99 현상금
+
         switch (result.Node)
         {
             case RunFlowTestNodeType.NormalBattle:
