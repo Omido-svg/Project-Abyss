@@ -87,6 +87,16 @@ public sealed class RunInventory
         return owned.Remove(item); // 판 직업 아이템도 획득 이력은 유지한다.
     }
 
+    public bool Owns(RunItemDefinition item)
+    {
+        if (item == null) return false;
+        string id = GetId(item);
+        foreach (RunItemDefinition owned in this.owned)
+            if (owned != null && string.Equals(GetId(owned), id, StringComparison.OrdinalIgnoreCase))
+                return true;
+        return false;
+    }
+
     public bool HasEverAcquired(RunItemDefinition item) =>
         item != null && acquiredHistory.Contains(GetId(item));
 
@@ -131,6 +141,11 @@ public sealed class RunItemOfferService
                     continue;
                 if (inventory?.HasEverAcquired(item) == true)
                     continue;
+            }
+            else if (inventory?.Owns(item) == true)
+            {
+                // 12-16 사용자: 같은 공용 아이템은 한 번에 하나 — 지금 가진 공용은 안 뜬다(판 것 · 합성 재료로 쓴 것은 다시 뜰 수 있다).
+                continue;
             }
 
             if (source == RunItemOfferSource.BossClassChoice &&

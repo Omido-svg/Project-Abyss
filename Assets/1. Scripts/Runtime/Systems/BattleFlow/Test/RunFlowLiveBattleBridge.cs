@@ -19,6 +19,7 @@ public sealed class RunFlowLiveBattleBridge : MonoBehaviour
 
     private Character mutatedSourcePrefab;
     private List<CharacterItem> originalItems;
+    private int lastRunItemEffectCount;
     private List<CharacterAugment> originalAugments;
     private bool sourceRestored;
     private bool activeHandoff;
@@ -114,7 +115,8 @@ public sealed class RunFlowLiveBattleBridge : MonoBehaviour
             $"EmotionConfigured={emotionConfigured}, " +
             $"Character={session.SelectedCharacterKey}, " +
             $"Inventory={session.Progression?.Inventory?.Owned?.Count ?? 0}, " +
-            $"CombatItemsInjected={injected}",
+            $"CombatItemsInjected={injected}, " +
+            $"RunItemEffects={lastRunItemEffectCount}",
             this);
     }
 
@@ -366,6 +368,12 @@ public sealed class RunFlowLiveBattleBridge : MonoBehaviour
                 injected++;
             }
         }
+
+        // 12-16 S5 아이템 효과 틀 — 규칙서 16장 아이템의 전투 효과를 적용기 하나로 올린다(구 R7-11 경로와 별개 · 위 injected 계산에 안 넣는다).
+        RunItemApplier itemApplier = RunItemApplier.Create(inventory);
+        lastRunItemEffectCount = itemApplier.EffectCount;
+        if (itemApplier.HasAnyCombatEffect)
+            merged.Add(itemApplier);
 
         // 11-24 런 증강(전투 후 보상 · 스탯형) — 속도 · 위세 획득량 · 최대체력 · 턴 시작 방어도를 전투 빌드에 올린다.
         // 원본 증강 목록(originalAugments)은 복원용으로 그대로 두고, 합친 목록만 전투에 쓴다.

@@ -463,7 +463,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
             bool skillOffer = session.PrepareSkillRewardOffer();
             if (!skillOffer && !turnLimit)
                 session.BackToNodeMap();
-            lastAction = $"Victory: +{gained}G" + (elite ? " + Mock Item" : string.Empty) +
+            lastAction = $"Victory: +{gained}G" + (elite ? " + Item" : string.Empty) +
                          (skillOffer ? " / 스킬 3택 1 대기" : string.Empty) +
                          (turnLimit ? " / 증강 3택 1 대기" : string.Empty);
         }
@@ -936,7 +936,15 @@ public sealed class RunFlowTestHarness : MonoBehaviour
 
         if (session.Progression.Stage < 3)
         {
-            if (session.CurrentBossOffer.Count == 0)
+            if (session.BossOfferPreparedEmpty)
+            {
+                if (GUILayout.Button("직업 아이템 없음(미구현) → Stage Clear", GUILayout.Height(48f)))
+                {
+                    session.CompleteBossStageWithoutClassItem(out string message);
+                    lastAction = message;
+                }
+            }
+            else if (session.CurrentBossOffer.Count == 0)
             {
                 if (GUILayout.Button("Simulate Boss Victory → Build Class Item 3-Choice", GUILayout.Height(48f)))
                 {
@@ -947,7 +955,7 @@ public sealed class RunFlowTestHarness : MonoBehaviour
             }
             else
             {
-                GUILayout.Label("Choose 1 Class Mock Item", headerStyle);
+                GUILayout.Label("Choose 1 Class Item", headerStyle);
                 for (int i = 0; i < session.CurrentBossOffer.Count; i++)
                 {
                     RunItemDefinition item = session.CurrentBossOffer[i];

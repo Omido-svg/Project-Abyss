@@ -796,6 +796,8 @@ public sealed class RunFlowTestSession : IDisposable
     }
 
     public IReadOnlyList<RunItemDefinition> CurrentBossOffer => currentBossOffer;
+    // 보스 보상 3택 1을 만들었는데 풀이 비었다(직업 아이템이 아직 구현 안 됨) — 아이템 없이 스테이지를 넘긴다.
+    public bool BossOfferPreparedEmpty { get; private set; }
     public IReadOnlyList<string> History => history;
 
     private readonly List<RunItemDefinition> transientItems = new();
@@ -852,12 +854,12 @@ public sealed class RunFlowTestSession : IDisposable
         smithyRandom = null;
         Array.Clear(smithyShelf, 0, smithyShelf.Length);
         currentBossOffer.Clear();
+        BossOfferPreparedEmpty = false;
         history.Clear();
         Phase = RunFlowTestPhase.CharacterSelect;
         EconomySettings.HasCurrentHpToGoldRate = false;
         EconomySettings.CurrentHpToGoldRate = 0f;
         EconomySettings.Normalize();
-        RefreshTransientClassKeys();
         Log("새 테스트 런 시작: Stage 1 / Gold 0 / HP Full");
     }
 
@@ -871,7 +873,6 @@ public sealed class RunFlowTestSession : IDisposable
         skillLoadout = null;
         Progression.PlayerSkillLoadout = null;
         pendingSkillOffer.Clear();
-        RefreshTransientClassKeys();
         Phase = RunFlowTestPhase.EmotionSelect;
         Log($"캐릭터 선택: {SelectedCharacterKey}");
     }
@@ -955,7 +956,7 @@ public sealed class RunFlowTestSession : IDisposable
 
         if (offer.Count <= 0 || offer[0] == null)
         {
-            Log("엘리트 Mock Item 지급 실패: eligible transient item 없음");
+            Log("엘리트 아이템 지급 실패: 풀에 구현된 아이템 없음");
             return null;
         }
 
@@ -964,7 +965,7 @@ public sealed class RunFlowTestSession : IDisposable
             return null;
 
         MockEliteBonusRewardCount++;
-        Log($"엘리트 추가 보상(Mock Item): {item.DisplayName}");
+        Log($"엘리트 추가 보상(아이템): {item.DisplayName}");
         return item;
     }
 
@@ -1110,7 +1111,9 @@ public sealed class RunFlowTestSession : IDisposable
             SelectedCharacterKey,
             3);
         currentBossOffer.AddRange(offer);
-        Log($"보스 직업 아이템 3택 생성: {currentBossOffer.Count}개");
+        BossOfferPreparedEmpty = currentBossOffer.Count == 0;
+        Log($"보스 직업 아이템 3택 생성: {currentBossOffer.Count}개" +
+            (BossOfferPreparedEmpty ? " — 구현된 직업 아이템 없음, 아이템 없이 클리어" : string.Empty));
     }
 
     public bool ChooseBossClassItemAndCompleteStage(int index, out string message)
@@ -1140,9 +1143,29 @@ public sealed class RunFlowTestSession : IDisposable
         Progression.AdvanceStage();
         GenerateStageMap();
         currentBossOffer.Clear();
+        BossOfferPreparedEmpty = false;
         ActiveNode = null;
         Phase = RunFlowTestPhase.NodeMap;
         message = $"Stage {clearedStage} 클리어: {item.DisplayName} 획득 + HP 전회복 → Stage {Progression.Stage}";
+        Log(message);
+        return true;
+    }
+
+    public bool CompleteBossStageWithoutClassItem(out string message)
+    {
+        message = string.Empty;
+        if (Progression.Stage >= 3 || !BossOfferPreparedEmpty)
+            return false;
+
+        int clearedStage = Progression.Stage;
+        Avatar.FullHeal();
+        Progression.AdvanceStage();
+        GenerateStageMap();
+        currentBossOffer.Clear();
+        BossOfferPreparedEmpty = false;
+        ActiveNode = null;
+        Phase = RunFlowTestPhase.NodeMap;
+        message = $"Stage {clearedStage} 클리어: 직업 아이템 없음(미구현) + HP 전회복 → Stage {Progression.Stage}";
         Log(message);
         return true;
     }
@@ -1219,52 +1242,11 @@ public sealed class RunFlowTestSession : IDisposable
     }
 
 
+    // 12-16 S5 — Mock 아이템 대신 규칙서 16장 160종 카탈로그. 효과가 구현된 아이템만 매대 · 보상 · 합성 풀에 나온다(사용자).
     private void BuildTransientItemCatalog()
     {
-        transientCatalog = ScriptableObject.CreateInstance<RunItemCatalog>();
-        transientCatalog.name = "RunFlowTest_TransientCatalog";
-
-        int serial = 0;
-        AddTransientTier(RunItemTier.Tier1, 3, ref serial);
-        AddTransientTier(RunItemTier.Tier2, 3, ref serial);
-        AddTransientTier(RunItemTier.Tier3, 2, ref serial);
-        AddTransientTier(RunItemTier.Tier4, 2, ref serial);
-        AddTransientTier(RunItemTier.Tier5, 2, ref serial);
-        AddTransientTier(RunItemTier.Class, 10, ref serial);
-
-        transientCatalog.Items.AddRange(transientItems);
+        transientCatalog = CanonicalRunItemCatalog.CreateRuntimeCatalog(true, transientItems);
         itemOfferService = new RunItemOfferService(transientCatalog, ItemEconomy);
-    }
-
-    private void AddTransientTier(RunItemTier tier, int count, ref int serial)
-    {
-        for (int i = 0; i < count; i++)
-        {
-            serial++;
-            RunItemDefinition item = ScriptableObject.CreateInstance<RunItemDefinition>();
-            item.name = $"RunFlowTest_Item_{serial:00}";
-            item.ItemId = $"runflow_test_{tier}_{serial}";
-            item.DisplayName = tier == RunItemTier.Class
-                ? $"{SelectedCharacterKey} 직업 Mock {i + 1}"
-                : $"{tier} Mock Item {i + 1}";
-            item.Tier = tier;
-            item.CharacterKey = tier == RunItemTier.Class ? SelectedCharacterKey : string.Empty;
-            item.Description = "RunFlowTestScene 전용 transient item. 실제 효과 값은 Phase E 콘텐츠가 아니다.";
-            transientItems.Add(item);
-        }
-    }
-
-    private void RefreshTransientClassKeys()
-    {
-        for (int i = 0; i < transientItems.Count; i++)
-        {
-            RunItemDefinition item = transientItems[i];
-            if (item == null || item.Tier != RunItemTier.Class)
-                continue;
-
-            item.CharacterKey = SelectedCharacterKey;
-            item.DisplayName = $"{(string.IsNullOrWhiteSpace(SelectedCharacterKey) ? "Class" : SelectedCharacterKey)} 직업 Mock {i + 1}";
-        }
     }
 
     private static void Check(List<string> destination, bool passed, string label)
