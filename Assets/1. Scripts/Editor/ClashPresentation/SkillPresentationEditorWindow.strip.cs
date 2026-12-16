@@ -64,13 +64,16 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 }
             }
             Rect box=GUILayoutUtility.GetRect(10,185,GUILayout.ExpandWidth(true));
+            PanTimeline(box,true,rows.Length);
             GUI.BeginGroup(box);
             var evt=Event.current;
             var mouse=evt.mousePosition;
-            float width=box.width-82;
+            float width=Mathf.Max(1,box.width-82);
             int length=Mathf.Max(1,Roll.EndFrame-Roll.StartFrame);
             float step=width*zoom/length;
-            pan=Mathf.Clamp(pan,0,width*(zoom-1));
+            // IMGUI supplies a placeholder width on Layout and Used. Never clamp the stored pan to it.
+            if(evt.type==EventType.Repaint && box.width>82)
+                pan=Mathf.Clamp(pan,-width*.35f,width*(zoom-1+.35f));
             float At(int f)=>76+(f-Roll.StartFrame)*step-pan;
             int frame=Mathf.Clamp(Roll.StartFrame+Mathf.RoundToInt((mouse.x-76+pan)/step),Roll.StartFrame,Roll.EndFrame);
             bool over=new Rect(76,0,width+6,box.height).Contains(mouse);
@@ -78,7 +81,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 zoom=Mathf.Clamp(zoom*Mathf.Pow(1.12f,-evt.delta.y),1,10);
                 pan=(frame-Roll.StartFrame)*width*zoom/length-mouse.x+76;evt.Use();Repaint();
             }
-            if(over&&evt.type==EventType.MouseDrag&&evt.button==2){pan-=evt.delta.x;evt.Use();Repaint();}
+
             if(over&&(evt.type==EventType.DragUpdated||evt.type==EventType.DragPerform)&&DragAndDrop.GetGenericData("AbyssShot")==this){
                 DragAndDrop.visualMode=DragAndDropVisualMode.Copy;
                 if(evt.type==EventType.DragPerform){DragAndDrop.AcceptDrag();Drop(frame);}

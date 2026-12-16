@@ -23,10 +23,62 @@ namespace ProjectAbyss.Editor.ClashPresentation
             }
         }
 
+        bool showUnassigned;
+        SkillDefinition assignment;
+        SkillPresentationSO assigning;
+        void DrawAssignmentShelf(){
+            if(!registry)return;
+            int mode=GUILayout.Toolbar(showUnassigned?1:0,new[]{"전투 · 공용 "+registry.SkillPresentations.Count,"미배정 "+registry.UnassignedPresentations.Count});
+            if((mode==1)!=showUnassigned){
+                showUnassigned=mode==1;libraryScroll=Vector2.zero;assignment=null;
+                searchFilter="";categoryFilter="전체";category=0;characterFilter="All";
+            }
+            if(!showUnassigned)return;
+            if(!selectedSkill || !registry.UnassignedPresentations.Contains(selectedSkill)){
+                EditorGUILayout.HelpBox("아래에서 미배정 연출을 선택하세요. 전투에는 사용되지 않습니다.",MessageType.Info);return;
+            }
+            if(assigning!=selectedSkill){assigning=selectedSkill;assignment=null;}
+            GUILayout.Label(selectedSkill.DisplayName,EditorStyles.boldLabel);
+            GUILayout.Label("연결할 전투 스킬  ·  SkillDefinition",EditorStyles.miniLabel);
+            assignment=(SkillDefinition)EditorGUILayout.ObjectField(assignment,typeof(SkillDefinition),false);
+            if(!assignment)return;
+            var reason=CheckBinding(registry,selectedSkill,assignment);
+            if(reason!=null){EditorGUILayout.HelpBox(reason,MessageType.Warning);return;}
+            GUILayout.Label(assignment.SkillId,EditorStyles.wordWrappedMiniLabel);
+            if(GUILayout.Button("선택한 스킬에 연결") && EditorUtility.DisplayDialog("연출 배정",
+                $"{selectedSkill.DisplayName} → {assignment.SkillName}\\n{selectedSkill.SkillId} → {assignment.SkillId}\\n기존 Hit와 애니메이션을 유지하고 전투 목록으로 이동합니다.","연결","취소")){
+                AssignPresentation(registry,selectedSkill,assignment);
+                assignment=null;showUnassigned=false;
+                RunValidation();GUIUtility.ExitGUI();
+            }
+        }
+
+        static string CheckBinding(SkillPresentationRegistrySO catalog,SkillPresentationSO clip,SkillDefinition target){
+            if(!clip||!target||!catalog||!catalog.UnassignedPresentations.Contains(clip))return "미배정 연출과 스킬을 선택하세요.";
+            if(string.IsNullOrWhiteSpace(target.SkillId))return "스킬 ID가 비어 있습니다.";
+            if(target.PresentationAsset && target.PresentationAsset is SkillPresentationSO bound && bound!=clip)return "스킬에 이미 전용 연출이 연결되어 있습니다.";
+            if(catalog.FindSkillPresentation(target.SkillId,target.SkillName))return "ID 또는 이름에 이미 연결된 연출이 있습니다.";
+            if(clip.RollSegments.Count>0 && target.ActionType!=ActionType.Preparation && target.ActionType!=ActionType.Prestige && clip.RollSegments.Count<target.EffectiveRollCount)return "연출 굴림 수가 부족합니다. 먼저 굴림을 추가하세요.";
+            return null;
+        }
+
+        static void AssignPresentation(SkillPresentationRegistrySO catalog,SkillPresentationSO clip,SkillDefinition target){
+            string reason=CheckBinding(catalog,clip,target);
+            if(reason!=null)throw new InvalidOperationException(reason);
+            Undo.RegisterCompleteObjectUndo(new UnityEngine.Object[]{catalog,clip},"Assign skill presentation");
+            clip.SkillId=target.SkillId.Trim();
+            catalog.UnassignedPresentations.Remove(clip);
+            catalog.SkillPresentations.Add(clip);
+            catalog.InvalidateLookup();
+            EditorUtility.SetDirty(clip);EditorUtility.SetDirty(catalog);
+            AssetDatabase.SaveAssetIfDirty(clip);AssetDatabase.SaveAssetIfDirty(catalog);
+        }
+
         void DrawShelf()
         {
             shelf=GUILayout.Toolbar(shelf,new[]{"스킬","샷 프리셋","보관함"});
             if(shelf==0){
+                DrawAssignmentShelf();
                 searchFilter=EditorGUILayout.TextField(searchFilter,EditorStyles.toolbarSearchField);
                 var categories=new[]{"전체","평타","결투","도사림","위세"};
                 category=GUILayout.Toolbar(category,categories);
@@ -144,7 +196,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
         {
             if(!registry)return;
             int errors=0,warnings=0;
-            foreach(var s in registry.SkillPresentations.Where(x=>x)){
+            foreach(var s in registry.SkillPresentations.Concat(registry.UnassignedPresentations).Where(x=>x)){
                 foreach(var issue in PresentationValidator.ValidateSkillPresentation(s)){
                     if(issue.Severity==ValidationSeverity.Error)errors++;else warnings++;
                     Debug.Log($"{s.name}  {issue.Code}  {issue.Message}",s);
@@ -156,7 +208,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                     }
                 }
             }
-            status=$"{registry.SkillPresentations.Count}개 검사   오류 {errors}   기타 {warnings}   ·   Console에서 상세 확인";
+            status=$"전투·공용 {registry.SkillPresentations.Count}개 · 미배정 {registry.UnassignedPresentations.Count}개 검사   오류 {errors}   기타 {warnings}   ·   Console에서 상세 확인";
             ShowNotification(new GUIContent(status));
         }
     }

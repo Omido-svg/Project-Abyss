@@ -110,7 +110,17 @@ namespace ProjectAbyss.Editor.ClashPresentation
             registry.ReactionProfiles.Add(bilyarProfile);
             registry.ReactionProfiles.Add(msProfile);
             registry.ReactionProfiles.Add(hifumiProfile);
-            registry.SkillPresentations.Clear();
+            // Retain authored multi-weapon chains and their linked timelines when rebuilding pilots.
+            var retained = new HashSet<SkillPresentationSO>();
+            foreach (var skill in registry.SkillPresentations)
+            {
+                if (!skill || !skill.HasWeaponFollowUp) continue;
+                retained.Add(skill);
+                if (skill.FollowUpBaekuSkill) retained.Add(skill.FollowUpBaekuSkill);
+                if (skill.FollowUpJeokseolSkill) retained.Add(skill.FollowUpJeokseolSkill);
+                if (skill.FollowUpNakilSkill) retained.Add(skill.FollowUpNakilSkill);
+            }
+            registry.SkillPresentations.RemoveAll(s => !retained.Contains(s));
 
             var specs = new List<CanonicalSkillSpec>();
             AddBilyarCanonicalSpecs(specs);
@@ -124,6 +134,8 @@ namespace ProjectAbyss.Editor.ClashPresentation
                     : (spec.CharacterKey == "yujin" ? MSSkillsDir : HifumiSkillsDir);
                 string assetPath = $"{folder}/{spec.FileName}.asset";
 
+                var existing=AssetDatabase.LoadAssetAtPath<SkillPresentationSO>(assetPath);
+                if(existing && (retained.Contains(existing) || registry.UnassignedPresentations.Contains(existing)))continue;
                 SkillPresentationSO asset = BuildFromSpec(assetPath, spec, bloodSplash);
                 registry.SkillPresentations.Add(asset);
                 totalRolls += asset.RollSegments.Count;

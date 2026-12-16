@@ -59,7 +59,30 @@ namespace ProjectAbyss.Editor.ClashPresentation
             else
             {
                 matchedSkill = FindSkillDefinitionById(asset.SkillId);
-                if (matchedSkill == null)
+                var catalog=Resources.Load<SkillPresentationRegistrySO>("SkillPresentationRegistry");
+                bool pending=catalog && catalog.UnassignedPresentations.Contains(asset) && !catalog.SkillPresentations.Contains(asset);
+                if (matchedSkill && asset.SkillId.StartsWith("yujin.", System.StringComparison.Ordinal))
+                {
+                    string suffix = asset.SkillId == "yujin.prestige.certain_execution" ? "repeat"
+                        : matchedSkill.ActionType != ActionType.NormalAttack && matchedSkill.ActionType != ActionType.Duel ? null
+                        : matchedSkill.Color == SkillColor.Blue ? "blue"
+                        : matchedSkill.ActionType == ActionType.Duel ? "duel_red" : "normal_red";
+                    bool swap = asset.SkillId == "yujin.preparation.hwanhyeong.attack" || asset.SkillId == "yujin.preparation.hwanhyeong.defense";
+                    if (suffix != null || swap)
+                    {
+                        foreach (var weapon in new[] { YujinWeaponType.Baeku, YujinWeaponType.Jeokseol, YujinWeaponType.Nakil })
+                        {
+                            var expected = swap ? "yujin.preparation.hwanhyeong." + weapon.ToString().ToLowerInvariant()
+                                : SkillPresentationRegistrySO.WeaponTemplateId(weapon, suffix);
+                            var target = asset.ResolveWeaponFollowUp(weapon);
+                            if (!target || target.SkillId != expected || !catalog || catalog.FindSkillPresentation(expected) != target ||
+                                target.HasWeaponFollowUp || target.RollSegments == null || target.RollSegments.Count == 0)
+                                issues.Add(new PresentationValidationIssue { Severity = ValidationSeverity.Error,
+                                    Code = "WRONG_WEAPON_TEMPLATE", Message = $"{weapon} 공용 연출을 확인하세요. 필요 ID {expected}" });
+                        }
+                    }
+                }
+                if (matchedSkill == null && !pending && !(catalog && catalog.IsWeaponTemplate(asset)))
                 {
                     issues.Add(new PresentationValidationIssue
                     {
@@ -71,9 +94,14 @@ namespace ProjectAbyss.Editor.ClashPresentation
             }
 
             // 2. Roll segments presence (Lead-In + Shared Weapon Follow-Up wrapper skills delegate rolls to FollowUp skills!)
-            if (asset.HasLeadInClips && asset.HasWeaponFollowUp && (asset.RollSegments == null || asset.RollSegments.Count == 0))
+            if (asset.HasWeaponFollowUp)
             {
-                for (int li = 0; li < asset.LeadInClips.Count; li++)
+                if (!asset.FollowUpBaekuSkill || !asset.FollowUpJeokseolSkill || !asset.FollowUpNakilSkill)
+                    issues.Add(new PresentationValidationIssue { Severity = ValidationSeverity.Error, Code = "INCOMPLETE_WEAPON_SET", Message = "백우·적설·낙일 연출을 모두 연결하세요." });
+            }
+            if (asset.HasWeaponFollowUp && (asset.RollSegments == null || asset.RollSegments.Count == 0))
+            {
+                for (int li = 0; li < (asset.LeadInClips?.Count ?? 0); li++)
                 {
                     var lc = asset.LeadInClips[li];
                     if (lc == null || lc.Clip == null)

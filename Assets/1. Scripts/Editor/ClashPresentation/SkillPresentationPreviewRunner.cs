@@ -74,6 +74,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
         private BattleClashPresentationCoordinator coordinator;
         private BattlePresentationContext activeContext;
         private SkillPresentationSO activeComposedSkill;
+        private SkillPresentationSO composedOpponent;
         private IEnumerator activeRoutine;
         private readonly Stack<IEnumerator> coroutineStack = new();
 
@@ -337,7 +338,9 @@ namespace ProjectAbyss.Editor.ClashPresentation
 
             ResetActorPositions();
             attackerHandle.SkillPresentation = effectiveSkill;
-            defenderHandle.SkillPresentation = defenderSkill ?? effectiveSkill;
+            if (defenderSkill && defenderSkill.HasWeaponFollowUp)
+                composedOpponent = defenderSkill.ComposeWithWeaponFollowUp(previewFollowUpWeapon);
+            defenderHandle.SkillPresentation = composedOpponent ? composedOpponent : defenderSkill ?? effectiveSkill;
             attackerHandle.IsDeadInPresentation = false;
             defenderHandle.IsDeadInPresentation = false;
 
@@ -415,11 +418,15 @@ namespace ProjectAbyss.Editor.ClashPresentation
             attackerHandle.IsDeadInPresentation = false;
             defenderHandle.IsDeadInPresentation = false;
 
+            var definition = PresentationValidator.FindSkillDefinitionById(attackerSkill.SkillId);
+            bool usesOpponent = !definition ||
+                (definition.ActionType != ActionType.Preparation &&
+                 (definition.ActionType != ActionType.Prestige || definition.ResolvePrestigeInCombat));
             var exchanges = new List<ClashExchangeSnapshot>();
             int segCount = effectiveSkill.RollSegments != null ? effectiveSkill.RollSegments.Count : 0;
             if (segCount == 0)
             {
-                exchanges.Add(ClashExchangeSnapshot.CreatePreviewMock(0, 0, 0, ClashExchangeOutcome.OneSidedFirst, hasDamage: true, displayDamage: 20));
+                exchanges.Add(ClashExchangeSnapshot.CreatePreviewMock(0, 0, 0, ClashExchangeOutcome.OneSidedFirst, hasDamage: usesOpponent, displayDamage: usesOpponent ? 20 : 0));
             }
             else
             {
@@ -427,7 +434,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 {
                     var seg = effectiveSkill.RollSegments[i];
                     int rIdx = seg != null ? seg.RollIndex : i;
-                    bool hasDmg = seg == null || !seg.IsNonDamageRoll;
+                    bool hasDmg = usesOpponent && (seg == null || !seg.IsNonDamageRoll);
                     exchanges.Add(ClashExchangeSnapshot.CreatePreviewMock(
                         i,
                         rIdx,
@@ -445,7 +452,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 ActionExecutionId = 998000,
                 Config = config != null ? config : ClashPresentationConfigSO.CreateRuntimeDefaults(),
                 First = attackerHandle,
-                Second = defenderHandle,
+                Second = usesOpponent ? defenderHandle : null,
                 IsPreviewMode = true,
                 OverrideCinemachineBrain = previewBrain,
                 OverrideOutputChannel = PreviewCameraChannel,
@@ -511,6 +518,11 @@ namespace ProjectAbyss.Editor.ClashPresentation
             coroutineStack.Clear();
             activeRoutine = null;
             activeContext = null;
+            if (composedOpponent)
+            {
+                UnityEngine.Object.DestroyImmediate(composedOpponent);
+                composedOpponent = null;
+            }
             if (activeComposedSkill != null)
             {
                 UnityEngine.Object.DestroyImmediate(activeComposedSkill);

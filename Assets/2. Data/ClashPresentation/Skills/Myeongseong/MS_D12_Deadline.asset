@@ -25,9 +25,9 @@ MonoBehaviour:
     WeaponState: 32
     TriggerWeaponEventFrame: 58
     TriggerWeaponEventState: 35
-  FollowUpBaekuSkill: {fileID: 11400000, guid: 832af87d5bba78046b3889851e534926, type: 2}
-  FollowUpJeokseolSkill: {fileID: 11400000, guid: 8f66120f00191fd4b99d6a887d85bc26, type: 2}
-  FollowUpNakilSkill: {fileID: 11400000, guid: 42452b6413d822d49b2819c8de6df353, type: 2}
+  FollowUpBaekuSkill: {fileID: 11400000, guid: bfdb6380c4c88b0448058f6ec901d1ec, type: 2}
+  FollowUpJeokseolSkill: {fileID: 11400000, guid: 80c6ac11e7769404ea5ac67c47d02076, type: 2}
+  FollowUpNakilSkill: {fileID: 11400000, guid: 33412dc9f8a07d24b8b8573299314a17, type: 2}
   DefaultClip: {fileID: 7400000, guid: 823d6720315c34f4e9db6157fa528b98, type: 2}
   InitialWeaponState: 32
   FinalWeaponState: 37
@@ -95,3 +95,6 @@ MonoBehaviour:
   LastRollToRetreatBlend: -1
   RollSegments: []
   GlobalEvents: []
+  references:
+    version: 2
+    RefIds: []

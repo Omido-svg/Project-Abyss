@@ -58,7 +58,8 @@ namespace ProjectAbyss.Editor.ClashPresentation
         private int dragEventIndex = -1;
         private bool isOrbitingViewport;
         private bool isPanningViewport;
-        private bool isPanningTimeline;
+        private int panControl;
+        private float trackPanRemainder;
         private bool isDraggingStartPos;
         private bool previewStagingOneSided = true;
         private YujinWeaponType previewFollowUpWeapon = YujinWeaponType.Baeku;
@@ -104,11 +105,18 @@ namespace ProjectAbyss.Editor.ClashPresentation
         [MenuItem("Tools/Project Abyss/Skill Presentation Editor")]
         public static void OpenWindow()
         {
-            var win = GetWindow<SkillPresentationEditorWindow>("Skill Cinematic Editor");
-            win.classic = false;
+            OpenMode(true);
+        }
+
+        static void OpenMode(bool presentation)
+        {
+            var win = GetWindow<SkillPresentationEditorWindow>();
+            win.SetEditorMode(presentation);
             win.needPose = true;
             win.minSize = new Vector2(1180f, 680f);
             win.Show();
+            win.Focus();
+            win.Repaint();
         }
 
         private void OnEnable()
@@ -133,6 +141,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
 
         private void OnUndoRedo()
         {
+            registry?.InvalidateLookup();
             needPose=true;
             if(selectedSkill && EditorUtility.IsDirty(selectedSkill)) MarkSkillDirty();
             RunValidation();
@@ -286,7 +295,8 @@ namespace ProjectAbyss.Editor.ClashPresentation
         private void DrawLeftLibraryPane(float width)
         {
             EditorGUILayout.BeginVertical(GUI.skin.box, GUILayout.Width(width), GUILayout.ExpandHeight(true));
-            EditorGUILayout.LabelField("Skill Library", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("스킬 라이브러리", EditorStyles.boldLabel);
+            DrawAssignmentShelf();
 
             EditorGUILayout.BeginHorizontal();
             searchFilter = EditorGUILayout.TextField(searchFilter);
@@ -392,7 +402,28 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 bool isNoRollSkill = IsNoRollSkill(selectedSkill);
                 SkillCategoryKind selCatLeft = ResolveSkillCategory(selectedSkill);
                 EditorGUILayout.Space(4f);
-                if (isNoRollSkill)
+                if (selectedSkill.HasWeaponFollowUp)
+                {
+                    EditorGUILayout.LabelField("무기별 공용 연출", EditorStyles.boldLabel);
+                    previewFollowUpWeapon = (YujinWeaponType)EditorGUILayout.EnumPopup("미리보기 무기", previewFollowUpWeapon);
+                    var shared = selectedSkill.ResolveWeaponFollowUp(previewFollowUpWeapon);
+                    if (shared)
+                    {
+                        string lead = selectedSkill.HasLeadInClips
+                            ? string.Join(" → ", selectedSkill.LeadInClips.FindAll(c => c != null && c.Clip).ConvertAll(c => c.Clip.name)) + " → "
+                            : "";
+                        EditorGUILayout.HelpBox(lead + shared.DisplayName + " · " + shared.RollSegments.Count + "구간\nSpace로 전체 재생. 공용 연출을 수정하면 연결된 모든 스킬에 반영됩니다.", MessageType.Info);
+                        if (GUILayout.Button("공용 타임라인 열기"))
+                        {
+                            selectedSkill = shared;
+                            selectedRollIndex = currentFrame = 0;
+                            selectedEventIndex = selectedHitMarkerIndex = -1;
+                            RunValidation();
+                            GUIUtility.ExitGUI();
+                        }
+                    }
+                }
+                else if (isNoRollSkill)
                 {
                     string catName = GetCategoryLabel(selCatLeft);
                     EditorGUILayout.LabelField($"{catName} 연출 구간 (굴림 없음)", EditorStyles.boldLabel);
@@ -1088,6 +1119,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             // Middle-mouse drag pan & Ctrl+Wheel zoom across the entire Timeline viewport
             Rect scrollOuterRect = EditorGUILayout.BeginVertical(GUILayout.ExpandHeight(true));
             HandleTimelinePanAndZoom(scrollOuterRect);
+            contentWidth=Mathf.Max(contentWidth,scrollOuterRect.width*1.35f-labelColWidth);
 
             timelineScroll = EditorGUILayout.BeginScrollView(timelineScroll, true, true);
             Rect canvasRect = GUILayoutUtility.GetRect(labelColWidth + contentWidth, totalHeight);
@@ -1177,7 +1209,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                     EditorGUI.DrawRect(mr, hm.AppliesCombatDamage ? new Color(1f, 0.25f, 0.25f) : new Color(1f, 0.65f, 0.2f));
                     if (m == selectedHitMarkerIndex)
                         EditorGUI.DrawRect(new Rect(mr.x - 1f, mr.y - 1f, mr.width + 2f, 2f), Color.white);
-                    if (Event.current.type == EventType.MouseDown && mr.Contains(Event.current.mousePosition))
+                    if (Event.current.type == EventType.MouseDown && Event.current.button==0 && mr.Contains(Event.current.mousePosition))
                     {
                         selectedHitMarkerIndex = m;
                 ShowPage(5);
@@ -1201,7 +1233,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 if (e == selectedEventIndex)
                     EditorGUI.DrawRect(new Rect(evRect.x, evRect.y, evRect.width, 2f), Color.white);
 
-                if (Event.current.type == EventType.MouseDown && evRect.Contains(Event.current.mousePosition))
+                if (Event.current.type == EventType.MouseDown && Event.current.button==0 && evRect.Contains(Event.current.mousePosition))
                 {
                     selectedEventIndex = e;
                 ShowPage(6);
@@ -1225,30 +1257,71 @@ namespace ProjectAbyss.Editor.ClashPresentation
             EditorGUILayout.EndVertical();
         }
 
+        void SetEditorMode(bool presentation)
+        {
+            classic=presentation;
+            titleContent=new GUIContent(presentation?"Skill Presentation Editor":"Skill Cinematic Editor");
+            needPose=true;
+            if(panControl!=0 && GUIUtility.hotControl==panControl)GUIUtility.hotControl=0;
+            panControl=0;
+        }
+
+        void PanTimeline(Rect area, bool strip, int rows=0)
+        {
+            var e=Event.current;
+            int id=GUIUtility.GetControlID(0x534B504E,FocusType.Passive,area);
+            if(e.type==EventType.MouseDown && e.button==2 && area.Contains(e.mousePosition) && GUIUtility.hotControl==0){
+                panControl=GUIUtility.hotControl=id;
+                trackPanRemainder=0;
+                e.Use();
+            }
+            if(panControl!=id || GUIUtility.hotControl!=id)return;
+            EditorGUIUtility.AddCursorRect(area,MouseCursor.Pan,id);
+            if(e.rawType==EventType.MouseUp || e.type==EventType.Ignore || (e.type==EventType.KeyDown && e.keyCode==KeyCode.Escape)){
+                GUIUtility.hotControl=panControl=0;
+                if(e.type!=EventType.Ignore)e.Use();
+            }else if(e.type==EventType.MouseDrag){
+                if(strip){
+                    pan-=e.delta.x;
+                    trackPanRemainder-=e.delta.y;
+                    int offset=(int)(trackPanRemainder/29);
+                    firstRow=Mathf.Clamp(firstRow+offset,0,Mathf.Max(0,rows-5));
+                    trackPanRemainder-=offset*29;
+                }else{
+                    timelineScroll=Vector2.Max(Vector2.zero,timelineScroll-e.delta);
+                }
+                Repaint();e.Use();
+            }
+        }
+
         private void HandleTimelinePanAndZoom(Rect viewportRect)
         {
-            Event e = Event.current;
-            if (e == null) return;
+            PanTimeline(viewportRect,false);
+            Event e=Event.current;
+            if (e.type == EventType.ScrollWheel && e.control && viewportRect.Contains(e.mousePosition))
 
-            if (e.type == EventType.MouseDown && e.button == 2 && viewportRect.Contains(e.mousePosition))
-            {
-                isPanningTimeline = true;
-                e.Use();
-            }
-            else if (e.type == EventType.MouseDrag && isPanningTimeline)
-            {
-                timelineScroll.x = Mathf.Max(0f, timelineScroll.x - e.delta.x);
-                timelineScroll.y = Mathf.Max(0f, timelineScroll.y - e.delta.y);
-                Repaint();
-                e.Use();
-            }
-            else if ((e.type == EventType.MouseUp && e.button == 2 && isPanningTimeline) ||
-                     (e.rawType == EventType.MouseUp && isPanningTimeline))
-            {
-                isPanningTimeline = false;
-                e.Use();
-            }
-            else if (e.type == EventType.ScrollWheel && e.control && viewportRect.Contains(e.mousePosition))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             {
                 pixelsPerFrame = Mathf.Clamp(pixelsPerFrame - e.delta.y * 0.6f, 2.5f, 20f);
                 Repaint();
@@ -1278,7 +1351,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
         private void HandleTimelineMouse(Rect rulerRect, Rect trackArea, RollSegmentData seg, int totalFrames)
         {
             Event e = Event.current;
-            if (e.type == EventType.MouseDown && rulerRect.Contains(e.mousePosition))
+            if (e.type == EventType.MouseDown && e.button==0 && rulerRect.Contains(e.mousePosition))
             {
                 activeDrag = DragTargetKind.Playhead;
                 UpdateDragFrame(e.mousePosition.x, trackArea.x, seg, totalFrames);
@@ -1368,7 +1441,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             EditorGUI.DrawRect(divider,Teal);
             EditorGUILayout.LabelField(selectedSkill?selectedSkill.DisplayName:"스킬 선택",EditorStyles.boldLabel);
             if(page==2 && GUILayout.Button("샷 · 이동 · 키프레임 편집으로 이동")){
-                classic=false;panel=0;shelf=1;needPose=true;GUIUtility.ExitGUI();
+                SetEditorMode(false);panel=0;shelf=1;needPose=true;GUIUtility.ExitGUI();
             }
             if(page==6 && Cut==null)EditorGUILayout.HelpBox("타임라인에서 이벤트를 선택하거나 추가하세요.", MessageType.Info);
             if((page==5||page==6)&&Roll==null)EditorGUILayout.HelpBox("먼저 굴림을 선택하세요.", MessageType.Info);
@@ -2190,9 +2263,10 @@ namespace ProjectAbyss.Editor.ClashPresentation
             if (registry == null || registry.SkillPresentations == null)
                 return list;
 
-            for (int i = 0; i < registry.SkillPresentations.Count; i++)
+            var listSource=showUnassigned && !ignoreFilters?registry.UnassignedPresentations:registry.SkillPresentations;
+            for (int i = 0; i < listSource.Count; i++)
             {
-                var sp = registry.SkillPresentations[i];
+                var sp = listSource[i];
                 if (sp == null) continue;
                 if (!ignoreFilters && !MatchesFilter(sp)) continue;
                 list.Add(sp);
@@ -2265,7 +2339,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
         private static string GetSkillInlineTag(SkillPresentationSO sp, SkillCategoryKind cat)
         {
             if (cat != SkillCategoryKind.Other)
-                return sp != null && sp.HasWeaponFollowUp ? $"[{GetCategoryLabel(cat)}·예비]" : $"[{GetCategoryLabel(cat)}]";
+                return sp != null && sp.HasLeadInClips ? $"[{GetCategoryLabel(cat)}·예비]" : $"[{GetCategoryLabel(cat)}]";
 
             string id = (sp?.SkillId ?? "").ToLowerInvariant();
             if (id.EndsWith(".blue")) return "[BLUE]";
@@ -2292,7 +2366,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
         {
             if (sp == null) return "";
             if (sp.HasWeaponFollowUp)
-                return "[예비→3종]";
+                return sp.HasLeadInClips ? "[예비→3종]" : "[무기별]";
             // 도사림과 위세는 굴림이 없으므로 굴림 수 배지를 표시하지 않습니다.
             if (cat == SkillCategoryKind.Preparation || cat == SkillCategoryKind.Prestige)
                 return "";
@@ -2397,7 +2471,8 @@ namespace ProjectAbyss.Editor.ClashPresentation
                 if (dup != null && registry != null && !dstPath.Contains("/Editor/"))
                 {
                     Undo.RecordObject(registry, "Register Duplicated SkillPresentation");
-                    registry.SkillPresentations.Add(dup);
+                    if(registry.UnassignedPresentations.Contains(selectedSkill))registry.UnassignedPresentations.Add(dup);
+                    else registry.SkillPresentations.Add(dup);
                     registry.InvalidateLookup();
                     EditorUtility.SetDirty(registry);
                 }

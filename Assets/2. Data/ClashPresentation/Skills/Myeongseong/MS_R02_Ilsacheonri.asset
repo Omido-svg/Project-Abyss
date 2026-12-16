@@ -16,9 +16,9 @@ MonoBehaviour:
   CharacterKey: yujin
   DisplayName: "\uC77C\uC0AC\uCC9C\uB9AC(\u4E00\u7009\u5343\u91CC)"
   LeadInClips: []
-  FollowUpBaekuSkill: {fileID: 0}
-  FollowUpJeokseolSkill: {fileID: 0}
-  FollowUpNakilSkill: {fileID: 0}
+  FollowUpBaekuSkill: {fileID: 11400000, guid: 7022548a82df60841a0ac4e91565df58, type: 2}
+  FollowUpJeokseolSkill: {fileID: 11400000, guid: 65d38ba53f0f7b5438c0a67d5a54feae, type: 2}
+  FollowUpNakilSkill: {fileID: 11400000, guid: d02baf84483260b4eb60420b939e8f5e, type: 2}
   DefaultClip: {fileID: 7400000, guid: 22fe2ea7e26ddd34089aeabcbdd13bfc, type: 2}
   InitialWeaponState: 10
   FinalWeaponState: 0
@@ -159,7 +159,45 @@ MonoBehaviour:
       ImpactSfx: {fileID: 0}
       ImpactSfxVolume: 1
     Events:
-    - EventId: cam_bk_rep0
+    - Muted: 0
+      Strength: 1
+      Range: 5
+      NoiseHz: 16
+      Tint: {r: 1, g: 1, b: 1, a: 1}
+      Graphic: {fileID: 0}
+      HideHud: 0
+      CanvasNames: 
+      EffectProfile: {fileID: 0}
+      Envelope:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Sync: 0
+      Marker: 
+      OffsetTime: 0
+      Shot:
+        rid: -2
+      EventId: cam_bk_rep0
       DisplayName: "CM \uBC31\uC6B0 \uC0AC\uACA9 \uD06C\uB85C\uC2A4\uD30C\uC774\uC5B4"
       EventType: 7
       TriggerFrame: 7
@@ -256,7 +294,45 @@ MonoBehaviour:
       HitStopDuration: 0.05
       HitStopScope: 0
       CustomPayload: 
-    - EventId: cam_bk_rep1
+    - Muted: 0
+      Strength: 1
+      Range: 5
+      NoiseHz: 16
+      Tint: {r: 1, g: 1, b: 1, a: 1}
+      Graphic: {fileID: 0}
+      HideHud: 0
+      CanvasNames: 
+      EffectProfile: {fileID: 0}
+      Envelope:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Sync: 0
+      Marker: 
+      OffsetTime: 0
+      Shot:
+        rid: -2
+      EventId: cam_bk_rep1
       DisplayName: "CM \uBC31\uC6B0 \uD53C\uD0C4 \uC90C"
       EventType: 7
       TriggerFrame: 11
@@ -353,7 +429,45 @@ MonoBehaviour:
       HitStopDuration: 0.05
       HitStopScope: 0
       CustomPayload: 
-    - EventId: vfx_bk_mz_r
+    - Muted: 0
+      Strength: 1
+      Range: 5
+      NoiseHz: 16
+      Tint: {r: 1, g: 1, b: 1, a: 1}
+      Graphic: {fileID: 0}
+      HideHud: 0
+      CanvasNames: 
+      EffectProfile: {fileID: 0}
+      Envelope:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Sync: 0
+      Marker: 
+      OffsetTime: 0
+      Shot:
+        rid: -2
+      EventId: vfx_bk_mz_r
       DisplayName: "\uBC31\uC6B0 \uC624\uB978\uC190 \uCD1D\uAD6C \uC12C\uAD11"
       EventType: 4
       TriggerFrame: 11
@@ -450,7 +564,45 @@ MonoBehaviour:
       HitStopDuration: 0.05
       HitStopScope: 0
       CustomPayload: 
-    - EventId: vfx_bk_mz_l
+    - Muted: 0
+      Strength: 1
+      Range: 5
+      NoiseHz: 16
+      Tint: {r: 1, g: 1, b: 1, a: 1}
+      Graphic: {fileID: 0}
+      HideHud: 0
+      CanvasNames: 
+      EffectProfile: {fileID: 0}
+      Envelope:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Sync: 0
+      Marker: 
+      OffsetTime: 0
+      Shot:
+        rid: -2
+      EventId: vfx_bk_mz_l
       DisplayName: "\uBC31\uC6B0 \uC67C\uC190 \uCD1D\uAD6C \uC12C\uAD11"
       EventType: 4
       TriggerFrame: 11
@@ -547,7 +699,45 @@ MonoBehaviour:
       HitStopDuration: 0.05
       HitStopScope: 0
       CustomPayload: 
-    - EventId: cam_bk_ret
+    - Muted: 0
+      Strength: 1
+      Range: 5
+      NoiseHz: 16
+      Tint: {r: 1, g: 1, b: 1, a: 1}
+      Graphic: {fileID: 0}
+      HideHud: 0
+      CanvasNames: 
+      EffectProfile: {fileID: 0}
+      Envelope:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Sync: 0
+      Marker: 
+      OffsetTime: 0
+      Shot:
+        rid: -2
+      EventId: cam_bk_ret
       DisplayName: "CM \uAE30\uBCF8 \uCE74\uBA54\uB77C \uBCF5\uADC0"
       EventType: 7
       TriggerFrame: 22
@@ -644,7 +834,45 @@ MonoBehaviour:
       HitStopDuration: 0.05
       HitStopScope: 0
       CustomPayload: 
-    - EventId: stage_fx_0_Release
+    - Muted: 0
+      Strength: 1
+      Range: 5
+      NoiseHz: 16
+      Tint: {r: 1, g: 1, b: 1, a: 1}
+      Graphic: {fileID: 0}
+      HideHud: 0
+      CanvasNames: 
+      EffectProfile: {fileID: 0}
+      Envelope:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Sync: 0
+      Marker: 
+      OffsetTime: 0
+      Shot:
+        rid: -2
+      EventId: stage_fx_0_Release
       DisplayName: "\uC794\uAD11 \uD655\uC0B0"
       EventType: 4
       TriggerFrame: 14
@@ -742,3 +970,8 @@ MonoBehaviour:
       HitStopScope: 0
       CustomPayload: 
   GlobalEvents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

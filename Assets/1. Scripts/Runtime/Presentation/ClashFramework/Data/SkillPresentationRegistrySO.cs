@@ -19,6 +19,26 @@ namespace ProjectAbyss.Presentation.Clash
         [Header("Registered Skill Presentations")]
         public List<SkillPresentationSO> SkillPresentations = new();
 
+        [Header("Unassigned presentations (excluded from battle lookup)")]
+        public List<SkillPresentationSO> UnassignedPresentations = new();
+
+        static string WeaponKey(YujinWeaponType weapon)=>weapon switch{
+            YujinWeaponType.Nakil=>"nakil",
+            YujinWeaponType.Jeokseol=>"jeokseol",
+            _=>"baeku"
+        };
+
+        public static string WeaponTemplateId(YujinWeaponType weapon,string suffix)
+            => $"yujin.weapon.{WeaponKey(weapon)}.{suffix}";
+
+        public bool IsWeaponTemplate(SkillPresentationSO asset){
+            if(!asset || FindSkillPresentation(asset.SkillId)!=asset)return false;
+            foreach(var weapon in new[]{YujinWeaponType.Baeku,YujinWeaponType.Jeokseol,YujinWeaponType.Nakil})
+                foreach(var suffix in new[]{"normal_red","duel_red","blue","repeat"})
+                    if(string.Equals(WeaponTemplateId(weapon,suffix),asset.SkillId,StringComparison.OrdinalIgnoreCase))return true;
+            return false;
+        }
+
         [Header("Registered Character Reaction Profiles")]
         public List<CharacterReactionProfileSO> ReactionProfiles = new();
 
@@ -67,8 +87,8 @@ namespace ProjectAbyss.Presentation.Clash
             if (action?.Skill == null)
                 return null;
 
-            // 1. Direct SkillPresentationSO if assigned on SkillDefinition.PresentationAsset
-            if (action.Skill.Definition?.PresentationAsset is SkillPresentationSO direct)
+            var direct = action.Skill.Definition?.PresentationAsset as SkillPresentationSO;
+            if (direct && !(action.Owner is Yujin))
                 return direct;
 
             string id = action.Skill.Definition?.SkillId ?? string.Empty;
@@ -93,64 +113,65 @@ namespace ProjectAbyss.Presentation.Clash
                 }
             }
 
-            // 3. Read-only weapon-dynamic resolution for Myeongseong (Yujin) special weapon-bound skills
-            //    (일사천리 -> 백우/적설/낙일 반복 루프, 범용 환형 -> 현재 무기 환형)
-            if (action.Owner is Yujin yujinSpecial && yujinSpecial.YujinMechanic != null)
+            if (action.Owner is Yujin actor && actor.YujinMechanic != null)
             {
-                string weaponKey = yujinSpecial.YujinMechanic.CurrentWeapon switch
+                var mechanic = actor.YujinMechanic;
+                bool switching = id == "yujin.preparation.hwanhyeong.attack" || id == "yujin.preparation.hwanhyeong.defense";
+                var weapon = mechanic.CurrentWeapon;
+                if (switching)
                 {
-                    YujinWeaponType.Nakil => "nakil",
-                    YujinWeaponType.Jeokseol => "jeokseol",
-                    _ => "baeku"
-                };
-
-                if (string.Equals(id, "yujin.prestige.certain_execution", StringComparison.OrdinalIgnoreCase))
-                {
-                    SkillPresentationSO repeatTemplate = FindSkillPresentation($"yujin.weapon.{weaponKey}.repeat");
-                    if (repeatTemplate != null)
-                        return repeatTemplate;
+                    if (Enum.TryParse(action.Slot?.PlanningChoiceId, true, out YujinWeaponType chosen) &&
+                        Enum.IsDefined(typeof(YujinWeaponType), chosen))
+                        weapon = chosen;
+                    else if (mechanic.HasPendingWeapon)
+                        weapon = mechanic.PendingWeapon;
                 }
+                return ResolveYujin(id, action.ActionType, action.Skill.Definition?.Color == SkillColor.Blue,
+                    weapon, direct, action.Skill.SkillName);
+            }
+            return direct ? direct : FindSkillPresentation(id, action.Skill.SkillName);
+        }
 
-                if (string.Equals(id, "yujin.preparation.hwanhyeong.attack", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(id, "yujin.preparation.hwanhyeong.defense", StringComparison.OrdinalIgnoreCase))
+        public SkillPresentationSO ResolveYujin(string id, ActionType type, bool blue, YujinWeaponType weapon,
+            SkillPresentationSO direct = null, string displayName = null)
+        {
+            var source = direct ? direct : FindSkillPresentation(id);
+            if (source && source.HasWeaponFollowUp)
+            {
+                var target = source.ResolveWeaponFollowUp(weapon);
+                if (!target) return null;
+                if (!Application.isPlaying) return source.ComposeWithWeaponFollowUp(weapon);
+                var key = (source, target);
+                if (!compositions.TryGetValue(key, out var combined) || !combined)
                 {
-                    SkillPresentationSO hwanTemplate = FindSkillPresentation($"yujin.preparation.hwanhyeong.{weaponKey}");
-                    if (hwanTemplate != null)
-                        return hwanTemplate;
+                    combined = source.ComposeWithWeaponFollowUp(weapon);
+                    combined.hideFlags = HideFlags.DontSave;
+                    compositions[key] = combined;
                 }
+                return combined;
             }
+            if (source) return source;
+            if (type != ActionType.NormalAttack && type != ActionType.Duel)
+                return FindSkillPresentation(id, displayName);
+            string suffix = blue ? "blue" : type == ActionType.Duel ? "duel_red" : "normal_red";
+            return FindSkillPresentation(WeaponTemplateId(weapon, suffix));
+        }
 
-            // 4. Lookup by SkillDefinition.SkillId or SkillName in registry
-            SkillPresentationSO exact = FindSkillPresentation(id, action.Skill.SkillName);
-            if (exact != null)
+        private readonly Dictionary<(SkillPresentationSO, SkillPresentationSO), SkillPresentationSO> compositions = new();
+
+        private void OnDisable()
+        {
+            foreach (var copy in compositions.Values)
             {
-                // 예비동작(장부 정리, 눈속임, 주필, 덫 던지기 등) + 현재 장착 무기 공통 평타/결투 자동 합성
-                if (exact.HasWeaponFollowUp && action.Owner is Yujin yujinFollowUp && yujinFollowUp.YujinMechanic != null)
-                    return exact.ComposeWithWeaponFollowUp(yujinFollowUp.YujinMechanic.CurrentWeapon);
-                return exact;
+                if (!copy)
+                    continue;
+
+                if (Application.isPlaying)
+                    Destroy(copy);
+                else
+                    DestroyImmediate(copy);
             }
-
-            // 5. Read-only fallback for Myeongseong (Yujin) weapon-driven attack skills (Rule 18.1: Baeku=3, Jeokseol=2, Nakil=1)
-            if (action.Owner is Yujin yujin && yujin.YujinMechanic != null)
-            {
-                string weaponKey = yujin.YujinMechanic.CurrentWeapon switch
-                {
-                    YujinWeaponType.Nakil => "nakil",
-                    YujinWeaponType.Jeokseol => "jeokseol",
-                    _ => "baeku"
-                };
-
-                bool isBlue = action.Skill.Definition != null && action.Skill.Definition.Color == SkillColor.Blue;
-                string suffix = isBlue
-                    ? "blue"
-                    : (action.ActionType == ActionType.Duel ? "duel_red" : "normal_red");
-
-                SkillPresentationSO weaponTemplate = FindSkillPresentation($"yujin.weapon.{weaponKey}.{suffix}");
-                if (weaponTemplate != null)
-                    return weaponTemplate;
-            }
-
-            return null;
+            compositions.Clear();
         }
 
         public CharacterReactionProfileSO FindReactionProfile(Character character)

@@ -26,10 +26,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
         [MenuItem("Tools/Project Abyss/Skill Cinematic Editor")]
         public static void OpenCinematic()
         {
-            OpenWindow();
-            var window = GetWindow<SkillPresentationEditorWindow>();
-            window.classic = false;
-            window.needPose = true;
+            OpenMode(false);
         }
 
         void CreateGUI()
@@ -40,8 +37,8 @@ namespace ProjectAbyss.Editor.ClashPresentation
             {
                 bar.Add(new UnityEditor.UIElements.ToolbarButton(()=>{action();Repaint();}){text=label,tooltip=tip});
             }
-            Tool("시네마틱","샷 편집과 타임라인",()=>{classic=false;needPose=true;});
-            Tool("상세 설정  F2","기존 스킬·굴림·마커 설정",()=>{classic=true;ShowPage(0);});
+            Tool("시네마틱","샷 편집과 타임라인",()=>{SetEditorMode(false);needPose=true;});
+            Tool("프레젠테이션  F2","기존 스킬·굴림·마커 설정",()=>{SetEditorMode(true);ShowPage(0);});
             bar.Add(new UnityEditor.UIElements.ToolbarSpacer());
             Tool("새 스킬","새 프레젠테이션 생성",()=>{CreateNewSkillPresentationAsset();Pick(selectedSkill);});
             Tool("복제","현재 에셋 복사",()=>{DuplicateSelectedSkill();Pick(selectedSkill);});
@@ -54,7 +51,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             Tool("돌진 샘플","원본과 분리된 빌야르 촬영 예제 열기",()=>{
                 var example=AssetDatabase.LoadAssetAtPath<SkillPresentationSO>("Assets/2. Data/ClashPresentation/Editor/Samples/ChargeStudy.asset");
                 if(!example){ShowNotification(new GUIContent("ChargeStudy 에셋이 없습니다"));return;}
-                classic=false;shelf=1;panel=0;Pick(example);
+                SetEditorMode(false);shelf=1;panel=0;Pick(example);
             });
             Tool("단축키   F1","키보드 도움말",()=>help=!help);
             rootVisualElement.Add(bar);
@@ -113,7 +110,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
             if (previewRunner==null) return;
             var key=Event.current;
             if(key.type==EventType.KeyDown && !EditorGUIUtility.editingTextField){
-                if(key.keyCode==KeyCode.F2){classic=!classic;needPose=true;key.Use();GUIUtility.ExitGUI();}
+                if(key.keyCode==KeyCode.F2){SetEditorMode(!classic);needPose=true;key.Use();GUIUtility.ExitGUI();}
                 if(classic && key.keyCode==KeyCode.F1){help=!help;key.Use();}
                 if(classic && key.alt && (int)key.keyCode>=(int)KeyCode.Alpha1 && (int)key.keyCode<=(int)KeyCode.Alpha8){
                     ShowPage((int)key.keyCode-(int)KeyCode.Alpha1);key.Use();

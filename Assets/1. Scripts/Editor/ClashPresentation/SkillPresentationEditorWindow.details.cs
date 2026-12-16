@@ -48,7 +48,7 @@ namespace ProjectAbyss.Editor.ClashPresentation
                         using(new EditorGUI.DisabledScope(true))EditorGUILayout.ObjectField("반응 동작",defenderReactions?defenderReactions.ResolveReaction(reaction,Roll.CustomReactionKey):null,typeof(AnimationClip),false);
                         EditorGUILayout.HelpBox("공격 동작을 바꿔도 Hit 프레임은 유지됩니다. 상대 동작은 반응 프로필과 실제 합 결과에 따라 달라집니다.",MessageType.Info);
                         foreach(var h in Roll.HitMarkers)if(GUILayout.Button($"{h.MarkerId}    {h.Frame}f"))Seek(h.Frame);
-                        if(GUILayout.Button("상세 설정 열기"))classic=true;
+                        if(GUILayout.Button("상세 설정 열기"))SetEditorMode(true);
                         return;
                     }
                     var ev=Cut;
