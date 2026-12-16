@@ -26637,7 +26637,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 126a7beb68f696d46a33afe0fa593b7d, type: 2}
   equippedItems: []
   equippedAugments: []
-  partHitPoints: 180
+  partHitPoints: 100
   startingWeapon: 0
 --- !u!1 &1916743039
 GameObject:
@@ -29739,7 +29739,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: d1cf9da0e7b9f1645adef9d684f92c62, type: 2}
   equippedItems: []
   equippedAugments: []
-  partHitPoints: 180
+  partHitPoints: 100
 --- !u!114 &2094296671
 MonoBehaviour:
   m_ObjectHideFlags: 0

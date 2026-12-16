@@ -6,7 +6,7 @@ public class Olaf : Character, ICharacterAuthoringTarget
 
     [Header("Body Parts")]
     [SerializeField, Min(1)]
-    private int partHitPoints = 180;
+    private int partHitPoints = 100; // 규칙서 12.2 — 플레이어 부위 체력 100
 
     private readonly List<BodyPart> bodyParts = new();
 

@@ -70,7 +70,7 @@ public sealed class HifumiCharacterVerificationCaseProvider :
             "히후미 통합 메커닉 등록",
             CharacterVerificationCategory.Passive,
             CharacterVerificationExecutionMode.IsolatedRuntime,
-            "HifumiMechanic 생성·등록·Owner 연결과 최대 HP 500 구성을 검사합니다.");
+            "HifumiMechanic 생성·등록·Owner 연결과 부위 체력 100 × 4 · 전체 체력 600(× 1.5, 규칙서 12.2) 구성을 검사합니다.");
 
         yield return CharacterVerificationCaseDefinition.Create(
             BoneDamageRules,
@@ -268,15 +268,15 @@ public sealed class HifumiCharacterVerificationCaseProvider :
             mechanic != null &&
             mechanic.IsRegistered &&
             mechanic.Owner == hifumi &&
-            hpSum == 500 &&
-            hifumi.MaxCombatHP == 500;
+            hpSum == 400 &&
+            hifumi.MaxCombatHP == 600;
 
         return valid
             ? context.Pass(
-                "HifumiMechanic 등록 + 4부위 총 HP 500",
+                "HifumiMechanic 등록 + 부위 400 · 전체 HP 600",
                 $"Registered / HP={hifumi.MaxCombatHP}")
             : context.Fail(
-                "HifumiMechanic 등록 + 4부위 총 HP 500",
+                "HifumiMechanic 등록 + 부위 400 · 전체 HP 600",
                 $"Mechanic={(mechanic == null ? "NULL" : "Present")}, " +
                 $"Registered={mechanic?.IsRegistered}, PartsHP={hpSum}, MaxHP={hifumi?.MaxCombatHP}");
     }

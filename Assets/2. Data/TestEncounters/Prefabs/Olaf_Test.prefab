@@ -254,7 +254,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: d1cf9da0e7b9f1645adef9d684f92c62, type: 2}
   equippedItems: []
   equippedAugments: []
-  partHitPoints: 180
+  partHitPoints: 100
 --- !u!114 &7226958623971327456
 MonoBehaviour:
   m_ObjectHideFlags: 0

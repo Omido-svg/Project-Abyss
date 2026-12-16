@@ -788,7 +788,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: b41399cd0a2ef74418efd4d2ba62bd24, type: 2}
   equippedItems: []
   equippedAugments: []
-  partHitPoints: 125
+  partHitPoints: 100
 --- !u!136 &3116194915926481435
 CapsuleCollider:
   m_ObjectHideFlags: 0

@@ -78,6 +78,17 @@ public sealed class CharacterTargetModel
             Array.Empty<TargetPoint>();
     }
 
+    /// <summary>
+    /// 규칙서 12.2 — 플레이어 전체 체력 = 부위 체력 합 × 1.5(100 × 4 × 1.5 = 600). 부위 체력은 그대로 둔다.
+    /// 엘리트 · 보스 배수는 EliteEnemy가 따로 건다.
+    /// </summary>
+    public const float PlayerWholeHpMultiplier = 1.5f;
+
+    private static ICombatTargetModel CreateBodyPartModel(CharacterData data) =>
+        data != null && data.CombatantTier == CombatantTier.Player
+            ? new ScaledBodyPartTargetModel(PlayerWholeHpMultiplier)
+            : new BodyPartTargetModel();
+
     public static ICombatTargetModel CreateDefault(
         Character owner,
         CharacterData data)
@@ -90,7 +101,7 @@ public sealed class CharacterTargetModel
         switch (mode)
         {
             case CharacterTargetMode.BodyParts:
-                return new BodyPartTargetModel();
+                return CreateBodyPartModel(data);
 
             case CharacterTargetMode.SingleHP:
                 return new SingleHpTargetModel(
@@ -102,7 +113,7 @@ public sealed class CharacterTargetModel
         if (owner?.BodyParts != null &&
             owner.BodyParts.Count > 0)
         {
-            return new BodyPartTargetModel();
+            return CreateBodyPartModel(data);
         }
 
         return new SingleHpTargetModel(

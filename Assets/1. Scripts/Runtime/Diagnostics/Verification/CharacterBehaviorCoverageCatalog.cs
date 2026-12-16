@@ -893,7 +893,7 @@ public static class CharacterBehaviorCoverageCatalog
                 CharacterVerificationScenarioTools.GetUsablePart(target);
 
             // 낙일 추격은 최대 5회의 고위력 추가타를 연속 적용한다.
-            // 기본 180 HP 부위를 그대로 사용하면 마지막 추가타 도중 대상이
+            // 기본 부위 체력을 그대로 사용하면 마지막 추가타 도중 대상이
             // 사망하면서 YujinMechanic.OnKillResolved가 살수의 감을 1 되돌려준다.
             // 그러면 실제로는 코인마다 1씩 정상 소비했어도 순감소량만 보고
             // 5 소비가 아닌 4 소비로 오판할 수 있다. 이 검증은 추격 자체의

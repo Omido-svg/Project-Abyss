@@ -1551,7 +1551,7 @@ MonoBehaviour:
   equippedItems: []
   equippedAugments:
   - {fileID: 11400000, guid: 7e2e9f7eb1f565342b8432de76931154, type: 2}
-  partHitPoints: 180
+  partHitPoints: 100
   startingWeapon: 0
   baekuPhysicalType: 0
   jeokseolPhysicalType: 2

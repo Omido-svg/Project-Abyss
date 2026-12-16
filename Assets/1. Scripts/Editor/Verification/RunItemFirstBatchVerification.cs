@@ -119,6 +119,57 @@ public static class RunItemFirstBatchVerification
             Check("G8 매대 확장 +1", RunItemRunEffects.ShopSlotBonus(state) == 0 &&
                   RunItemRunEffects.ShopSlotBonus(StateWith(Make(RunItemIds.ShelfExtension))) == 1);
 
+            // ── 선제의 날 — 첫 턴에만 +1 (12-16 Play에서 굴림 범위로 판정이 안 돼 따로 잰다) ──
+            var bladeGo = new GameObject("ItemBatch1_BladeOwner");
+            created.Add(bladeGo);
+            var bladeOwner = bladeGo.AddComponent<Olaf>();
+            var otherGo = new GameObject("ItemBatch1_Other");
+            created.Add(otherGo);
+            var other = otherGo.AddComponent<Olaf>();
+            var blade = new ItemFirstTurnRollMechanic(1);
+            var bf = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public;
+            typeof(CombatMechanic).GetField("owner", bf).SetValue(blade, bladeOwner);
+            var turnProp = typeof(ItemFirstTurnMechanic).GetProperty("CurrentTurn", bf);
+            var mine = new BattleAction { Slot = new ActionSlot { ActionId = 960001, Owner = bladeOwner } };
+            var theirs = new BattleAction { Slot = new ActionSlot { ActionId = 960002, Owner = other } };
+            turnProp.SetValue(blade, 1);
+            int t1 = blade.ModifyRoll(mine, 10), t1Other = blade.ModifyRoll(theirs, 10);
+            turnProp.SetValue(blade, 2);
+            int t2 = blade.ModifyRoll(mine, 10);
+            Check($"B1 선제의 날 1턴 +1 · 2턴 0 · 남의 굴림 0 ({t1}/{t2}/{t1Other})", t1 == 11 && t2 == 10 && t1Other == 10);
+
+            // ── 규칙서 12.2 체력 (12-16 Play에서 전투 쪽이 옛 값이던 것 수정) ──
+            bool partsOk = true;
+            foreach (var path in new[] {
+                "Assets/2. Data/TestEncounters/Prefabs/Olaf_Test.prefab",
+                "Assets/2. Data/TestEncounters/Prefabs/Yujin_Test.prefab",
+                "Assets/2. Data/TestEncounters/Prefabs/Hifumi_Test.prefab" })
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var ch = prefab != null ? prefab.GetComponent<Character>() : null;
+                var prop = ch != null ? new SerializedObject(ch).FindProperty("partHitPoints") : null;
+                if (prop == null || prop.intValue != 100) { partsOk = false; Debug.LogError($"[ItemBatch1] {path} partHitPoints={(prop == null ? "-" : prop.intValue.ToString())}"); }
+            }
+            Check("V1 플레이어 테스트 프리팹 3종 부위 체력 100", partsOk);
+
+            var playerData = ScriptableObject.CreateInstance<CharacterData>();
+            created.Add(playerData);
+            playerData.CombatantTier = CombatantTier.Player;
+            playerData.TargetMode = CharacterTargetMode.BodyParts;
+            var playerModel = CharacterTargetModel.CreateDefault(null, playerData) as ScaledBodyPartTargetModel;
+            Check("V2 플레이어 전체 체력 = 100 × 4 × 1.5 = 600",
+                playerModel != null && Mathf.Approximately(playerModel.WholeHpMultiplier, 1.5f) &&
+                playerModel.ScaleForVerification(400) == 600);
+            var enemyData = ScriptableObject.CreateInstance<CharacterData>();
+            created.Add(enemyData);
+            enemyData.CombatantTier = CombatantTier.NormalEnemy;
+            enemyData.TargetMode = CharacterTargetMode.BodyParts;
+            Check("V3 플레이어가 아니면 배수 없음", CharacterTargetModel.CreateDefault(null, enemyData) is BodyPartTargetModel);
+
+            var eliteData = AssetDatabase.LoadAssetAtPath<CharacterData>("Assets/2. Data/Characters/Enemies/EliteEnemy/CharacterData/EliteEnemy Data.asset");
+            Check("V4 Run Flow 엘리트 흐트러짐 최대 240",
+                eliteData != null && StaggerGaugeMaximumResolver.Resolve(eliteData, true, null) == 240);
+
             // ── 최대 체력 · 런 세션 ──
             session = new RunFlowTestSession();
             int baseMax = session.Avatar.MaximumHp;
