@@ -441,8 +441,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5b8ea709ac7e90479ac6371d20c747c, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   attachments:
   - Target: {fileID: 4546729136016232410}
     Bone: {fileID: 7885748533077275107}
@@ -3390,6 +3390,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1589299835926700502}
     m_Modifications:
+    - target: {fileID: 868905067495258529, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.10290368
+      objectReference: {fileID: 0}
+    - target: {fileID: 868905067495258529, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.11605525
+      objectReference: {fileID: 0}
+    - target: {fileID: 1333842057393242698, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.09499299
+      objectReference: {fileID: 0}
+    - target: {fileID: 1333842057393242698, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.15129955
+      objectReference: {fileID: 0}
+    - target: {fileID: 3313894755624339000, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.04776229
+      objectReference: {fileID: 0}
+    - target: {fileID: 3313894755624339000, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.05839315
+      objectReference: {fileID: 0}
+    - target: {fileID: 3572469601438957774, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3572469601438957774, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: fbbf8d5a21d764647950c2f509e22d4b, type: 2}
     - target: {fileID: 3832446770298442496, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -3445,6 +3477,38 @@ PrefabInstance:
     - target: {fileID: 4495796001810614714, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
       propertyPath: m_Name
       value: Bilyar_CombatVisual
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289264363004829459, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.11749965
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289264363004829459, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0650828
+      objectReference: {fileID: 0}
+    - target: {fileID: 6677676623645329800, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.092954956
+      objectReference: {fileID: 0}
+    - target: {fileID: 6677676623645329800, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.007787033
+      objectReference: {fileID: 0}
+    - target: {fileID: 8065373512446726856, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.015960803
+      objectReference: {fileID: 0}
+    - target: {fileID: 8065373512446726856, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.01887709
+      objectReference: {fileID: 0}
+    - target: {fileID: 9065157643245273385, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.03679616
+      objectReference: {fileID: 0}
+    - target: {fileID: 9065157643245273385, guid: 6a08cd119882f3c42bccf6a897ff0ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.017449396
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

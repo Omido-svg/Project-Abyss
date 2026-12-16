@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 692cff7a488661d4591e4ebd65fced45, type: 3}
+  m_Name: MS_D14_SpreadRumor
+  m_EditorClassIdentifier: 
+  SkillId: yujin.duel.spread_rumor
+  CharacterKey: yujin
+  DisplayName: "\uD638\uC678"
+  LeadInClips:
+  - Clip: {fileID: 7400000, guid: 823d6720315c34f4e9db6157fa528b98, type: 2}
+    StartFrame: 0
+    EndFrame: 130
+    PlaybackSpeed: 1.15
+    BlendInSeconds: 0.08
+    BlendOutSeconds: 0.12
+    WeaponState: 33
+    TriggerWeaponEventFrame: 58
+    TriggerWeaponEventState: 36
+  FollowUpBaekuSkill: {fileID: 11400000, guid: 832af87d5bba78046b3889851e534926, type: 2}
+  FollowUpJeokseolSkill: {fileID: 11400000, guid: 8f66120f00191fd4b99d6a887d85bc26, type: 2}
+  FollowUpNakilSkill: {fileID: 11400000, guid: 42452b6413d822d49b2819c8de6df353, type: 2}
+  DefaultClip: {fileID: 7400000, guid: 823d6720315c34f4e9db6157fa528b98, type: 2}
+  InitialWeaponState: 33
+  FinalWeaponState: 37
+  CameraRigPrefab: {fileID: 0}
+  CameraRigAnchor: 0
+  DefaultClashDistance: 3.8
+  DefaultAttackDistance: 4
+  IsRangedSkill: 1
+  PositionAnchor: 3
+  DefaultFacingMode: 0
+  ReturnPolicy: 0
+  ApproachCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  RetreatCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  AlignToGround: 1
+  DefaultRootMotionPolicy: 0
+  ApproachClipOverride: {fileID: 0}
+  RetreatClipOverride: {fileID: 0}
+  ApproachToFirstRollBlend: -1
+  LastRollToRetreatBlend: -1
+  RollSegments: []
+  GlobalEvents: []

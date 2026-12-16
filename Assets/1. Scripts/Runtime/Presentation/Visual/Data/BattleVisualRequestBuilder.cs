@@ -1,9 +1,33 @@
 using UnityEngine;
 using System.Collections.Generic;
+using ProjectAbyss.Presentation.Clash;
 
 public class BattleVisualRequestBuilder
 {
-public BattleVisualRequest Build(
+    private static SkillPresentationRegistrySO cachedPlayablesRegistry;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCachedPlayablesRegistry()
+    {
+        cachedPlayablesRegistry = null;
+    }
+
+    private static bool HasPlayablesPresentation(BattleAction action)
+    {
+        if (action?.Skill == null)
+            return false;
+
+        if (action.Skill.Definition?.PresentationAsset is SkillPresentationSO)
+            return true;
+
+        if (cachedPlayablesRegistry == null)
+            cachedPlayablesRegistry = Resources.Load<SkillPresentationRegistrySO>("SkillPresentationRegistry");
+
+        return cachedPlayablesRegistry != null &&
+               cachedPlayablesRegistry.FindForAction(action) != null;
+    }
+
+    public BattleVisualRequest Build(
         BattleAction action,
         List<ClashRollVisualStep> clashSteps,
         List<int> hitDamages,
@@ -11,16 +35,22 @@ public BattleVisualRequest Build(
         int? targetPartHpBefore = null,
         int? targetPartHpAfter = null,
         DamageContext damageContext = null,
-        bool useActionDamageContextFallback = true)
+        bool useActionDamageContextFallback = true,
+        bool allowWithoutVisualDefinition = false)
     {
         if (action == null)
             return null;
 
-        SkillVisualDefinition visualDefinition =
-            ResolveVisualDefinition(action);
+        bool hasPlayables = allowWithoutVisualDefinition || HasPlayablesPresentation(action);
 
-        if (visualDefinition == null ||
-            !visualDefinition.HasTimelineCutscene)
+        SkillVisualDefinition visualDefinition =
+            ResolveVisualDefinition(action, suppressMissingError: hasPlayables);
+
+        bool hasLegacyTimeline =
+            visualDefinition != null &&
+            visualDefinition.HasTimelineCutscene;
+
+        if (!hasLegacyTimeline && !hasPlayables)
         {
             Debug.LogError(
                 "[BattleVisualRequestBuilder] Timeline-only 요청 생성을 중단합니다. " +
@@ -78,9 +108,12 @@ public BattleVisualRequest Build(
         NormalizeTargetImpacts(request);
         ResolveWorldPosition(request);
 
-        BattleVisualValidator.ValidateRequest(
-            request,
-            logWarnings: true);
+        if (!hasPlayables)
+        {
+            BattleVisualValidator.ValidateRequest(
+                request,
+                logWarnings: true);
+        }
 
         return request;
     }
@@ -95,12 +128,19 @@ public BattleVisualRequest Build(
         if (first == null)
             return null;
 
-        SkillVisualDefinition sequenceVisual =
-            ResolveVisualDefinition(first) ??
-            ResolveVisualDefinition(second);
+        bool hasPlayables =
+            HasPlayablesPresentation(first) ||
+            HasPlayablesPresentation(second);
 
-        if (sequenceVisual == null ||
-            !sequenceVisual.HasTimelineCutscene)
+        SkillVisualDefinition sequenceVisual =
+            ResolveVisualDefinition(first, suppressMissingError: hasPlayables) ??
+            ResolveVisualDefinition(second, suppressMissingError: hasPlayables);
+
+        bool hasLegacyTimeline =
+            sequenceVisual != null &&
+            sequenceVisual.HasTimelineCutscene;
+
+        if (!hasLegacyTimeline && !hasPlayables)
         {
             Debug.LogError(
                 "[BattleVisualRequestBuilder] 합 Timeline 요청 생성을 중단합니다. " +
@@ -190,7 +230,9 @@ public BattleVisualRequest Build(
                                 : null,
                         damageContext: context,
                         useActionDamageContextFallback:
-                            hasHpDamage);
+                            hasHpDamage,
+                        allowWithoutVisualDefinition:
+                            hasPlayables);
 
                     if (attackRequest != null)
                     {
@@ -235,6 +277,24 @@ public BattleVisualRequest Build(
                             exchange.IsTie,
                         WasCancelled =
                             exchange.WasCancelled,
+                        WasDefenseResolution =
+                            exchange.WasDefenseResolution,
+                        IsDuelExchange =
+                            exchange.IsDuelExchange,
+                        TieRerollCount =
+                            exchange.TieRerollCount,
+                        FirstRollIndex =
+                            exchange.FirstRollResult != null
+                                ? exchange.FirstRollResult.RollIndex
+                                : exchange.ExchangeIndex,
+                        SecondRollIndex =
+                            exchange.SecondRollResult != null
+                                ? exchange.SecondRollResult.RollIndex
+                                : exchange.ExchangeIndex,
+                        FirstRollType =
+                            exchange.FirstRollType,
+                        SecondRollType =
+                            exchange.SecondRollType,
                         MomentumBefore =
                             exchange.MomentumBefore,
                         MomentumAfter =
@@ -255,9 +315,12 @@ public BattleVisualRequest Build(
 
         ResolveWorldPosition(request);
 
-        BattleVisualValidator.ValidateRequest(
-            request,
-            logWarnings: true);
+        if (!hasPlayables)
+        {
+            BattleVisualValidator.ValidateRequest(
+                request,
+                logWarnings: true);
+        }
 
         return request;
     }
@@ -641,7 +704,8 @@ public BattleVisualRequest Build(
     }
 
     private SkillVisualDefinition ResolveVisualDefinition(
-        BattleAction action)
+        BattleAction action,
+        bool suppressMissingError = false)
     {
         if (action == null)
             return null;
@@ -653,11 +717,14 @@ public BattleVisualRequest Build(
         if (visual != null)
             return visual;
 
-        Debug.LogError(
-            "[BattleVisualRequestBuilder] Timeline-only 정책 위반: " +
-            "모든 전투 스킬은 Presentation extension에 " +
-            "SkillVisualDefinition을 연결해야 합니다. " +
-            $"Skill={action.Skill?.SkillName ?? "NULL"}.");
+        if (!suppressMissingError)
+        {
+            Debug.LogError(
+                "[BattleVisualRequestBuilder] Timeline-only 정책 위반: " +
+                "모든 전투 스킬은 Presentation extension에 " +
+                "SkillVisualDefinition을 연결해야 합니다. " +
+                $"Skill={action.Skill?.SkillName ?? "NULL"}.");
+        }
 
         return null;
     }

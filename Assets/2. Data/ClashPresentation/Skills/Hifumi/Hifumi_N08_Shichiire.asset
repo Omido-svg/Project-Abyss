@@ -1,0 +1,1474 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 692cff7a488661d4591e4ebd65fced45, type: 3}
+  m_Name: Hifumi_N08_Shichiire
+  m_EditorClassIdentifier: 
+  SkillId: hifumi.normal.shichiire
+  CharacterKey: hifumi
+  DisplayName: "\uC804\uB2F9 \uC7A1\uD788\uAE30(\u8CEA\u5165\u308C)"
+  LeadInClips: []
+  FollowUpBaekuSkill: {fileID: 0}
+  FollowUpJeokseolSkill: {fileID: 0}
+  FollowUpNakilSkill: {fileID: 0}
+  DefaultClip: {fileID: 7400000, guid: 08c78b2a449fdbb4cbe27ffb3172f7f0, type: 2}
+  InitialWeaponState: 3
+  FinalWeaponState: 0
+  CameraRigPrefab: {fileID: 5933463730159255430, guid: c14b59a0a397715408099f10d4c36b60, type: 3}
+  CameraRigAnchor: 0
+  DefaultClashDistance: 2.2
+  DefaultAttackDistance: 0.65
+  IsRangedSkill: 0
+  PositionAnchor: 0
+  DefaultFacingMode: 0
+  ReturnPolicy: 0
+  ApproachCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  RetreatCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  AlignToGround: 1
+  DefaultRootMotionPolicy: 0
+  ApproachClipOverride: {fileID: 0}
+  RetreatClipOverride: {fileID: 0}
+  ApproachToFirstRollBlend: -1
+  LastRollToRetreatBlend: -1
+  RollSegments:
+  - RollIndex: 0
+    RollId: hifumi.normal.shichiire_r0
+    Label: "Roll 1 (\uC808\uB2E8)"
+    IsNonDamageRoll: 0
+    Clip: {fileID: 0}
+    StartFrame: 22
+    DisableSlowMarker: 0
+    SlowFrame: 28
+    HitFrame: 39
+    EndFrame: 47
+    BlendInSeconds: 0.08
+    BlendOutSeconds: 0.08
+    BasePlaybackSpeed: 1
+    SlowMotionSpeed: 0.1
+    OneSidedPlaybackSpeed: 1.38
+    ClashDistanceOverride: 0
+    AttackDistanceOverride: 0
+    AttackerOffset: {x: 0, y: 0, z: 0}
+    TargetOffset: {x: 0, y: 0, z: 0}
+    FacingMode: 0
+    PositionAnchor: 0
+    OverrideRootMotionPolicy: 0
+    RootMotionPolicy: 0
+    EnableChargeMovement: 0
+    ChargeStartFrame: 0
+    ChargeEndFrame: 0
+    ChargeImpactDistance: 0.8
+    ChargeCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    KeepChargeEndPositionForNextRoll: 1
+    WeaponState: 3
+    DefaultImpactSocket: 2
+    DefaultReaction: 3
+    CustomReactionKey: 
+    HitMarkers:
+    - MarkerId: r0_hit0
+      Frame: 39
+      AppliesCombatDamage: 1
+      ImpactSocket: 2
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      ReactionType: 3
+      CustomReactionKey: 
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      TriggerCameraShake: 1
+      CameraShakeForce: 0.25
+      ImpactVfxDefinition: {fileID: 11400000, guid: 2c4e00942f01fb74293f88c097c7e6a1, type: 2}
+      ImpactVfxPrefab: {fileID: 2642002547837007334, guid: 44e2cfb83baa2ed418b78c650fa1db96, type: 3}
+      ImpactSfx: {fileID: 0}
+      ImpactSfxVolume: 1
+    Events:
+    - EventId: r0_trail
+      DisplayName: Weapon Trail
+      EventType: 3
+      TriggerFrame: 28
+      DurationFrames: 19
+      Condition: 1
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 0
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 1
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 1
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 0}
+      VfxScale: 1
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 20
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: 875a0b69
+      DisplayName: Roll 1 Camera
+      EventType: 7
+      TriggerFrame: 23
+      DurationFrames: 0
+      Condition: 0
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 0
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 1
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 1
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 0}
+      VfxScale: 1
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 1
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: CM_HF_Quick_SideLow
+      CameraBlendStyle: 3
+      CameraBlendDuration: 0.135
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: c1b8c8ad
+      DisplayName: Iai Draw Glint
+      EventType: 4
+      TriggerFrame: 27
+      DurationFrames: 8
+      Condition: 0
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 8
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 1
+      CancelOnClashLose: 0
+      StopOnSegmentEnd: 0
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 369426329939929840, guid: 97c515f03e2d1c445a365bbec71fbd7f, type: 3}
+      VfxScale: 0.56966406
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: 7d99f26a
+      DisplayName: Roll 1 Slash 1
+      EventType: 4
+      TriggerFrame: 37
+      DurationFrames: 10
+      Condition: 1
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 2
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 0
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 0
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 7783347174041225938, guid: 7a3e0b5fd81854f46b66b9f6a993981e, type: 3}
+      VfxScale: 0.69625604
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: stage_fx_0_Gather
+      DisplayName: "\uAE30\uC6B4 \uBAA8\uC73C\uAE30"
+      EventType: 4
+      TriggerFrame: 30
+      DurationFrames: 15
+      Condition: 0
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 12
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0.055, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 0
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 0
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 2672042545461520361, guid: 2873a50b322032c46812c34092794a5e, type: 3}
+      VfxScale: 0.62
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+  - RollIndex: 1
+    RollId: hifumi.normal.shichiire_r1
+    Label: "Roll 2 (\uAD00\uD1B5)"
+    IsNonDamageRoll: 0
+    Clip: {fileID: 0}
+    StartFrame: 47
+    DisableSlowMarker: 0
+    SlowFrame: 64
+    HitFrame: 74
+    EndFrame: 83
+    BlendInSeconds: 0.08
+    BlendOutSeconds: 0.08
+    BasePlaybackSpeed: 1
+    SlowMotionSpeed: 0.1
+    OneSidedPlaybackSpeed: 1.38
+    ClashDistanceOverride: 0
+    AttackDistanceOverride: 0
+    AttackerOffset: {x: 0, y: 0, z: 0}
+    TargetOffset: {x: 0, y: 0, z: 0}
+    FacingMode: 0
+    PositionAnchor: 0
+    OverrideRootMotionPolicy: 0
+    RootMotionPolicy: 0
+    EnableChargeMovement: 0
+    ChargeStartFrame: 0
+    ChargeEndFrame: 0
+    ChargeImpactDistance: 0.8
+    ChargeCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    KeepChargeEndPositionForNextRoll: 1
+    WeaponState: 3
+    DefaultImpactSocket: 2
+    DefaultReaction: 1
+    CustomReactionKey: 
+    HitMarkers:
+    - MarkerId: r1_hit0
+      Frame: 74
+      AppliesCombatDamage: 1
+      ImpactSocket: 2
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      ReactionType: 1
+      CustomReactionKey: 
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      TriggerCameraShake: 1
+      CameraShakeForce: 0.25
+      ImpactVfxDefinition: {fileID: 11400000, guid: 2c4e00942f01fb74293f88c097c7e6a1, type: 2}
+      ImpactVfxPrefab: {fileID: 2642002547837007334, guid: 44e2cfb83baa2ed418b78c650fa1db96, type: 3}
+      ImpactSfx: {fileID: 0}
+      ImpactSfxVolume: 1
+    Events:
+    - EventId: r1_trail
+      DisplayName: Weapon Trail
+      EventType: 3
+      TriggerFrame: 64
+      DurationFrames: 19
+      Condition: 1
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 0
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 1
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 1
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 0}
+      VfxScale: 1
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 20
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: 834c6592
+      DisplayName: Roll 2 Camera
+      EventType: 7
+      TriggerFrame: 48
+      DurationFrames: 0
+      Condition: 0
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 0
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 1
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 1
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 0}
+      VfxScale: 1
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 1
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: CM_HF_Quick_CloseSlash
+      CameraBlendStyle: 3
+      CameraBlendDuration: 0.135
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: 39637eb7
+      DisplayName: Roll 2 Slash 1
+      EventType: 4
+      TriggerFrame: 72
+      DurationFrames: 10
+      Condition: 1
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 2
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 0
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 0
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 7783347174041225938, guid: 7a3e0b5fd81854f46b66b9f6a993981e, type: 3}
+      VfxScale: 0.7568
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+  - RollIndex: 2
+    RollId: hifumi.normal.shichiire_r2
+    Label: "Roll 3 (\uAD00\uD1B5)"
+    IsNonDamageRoll: 0
+    Clip: {fileID: 0}
+    StartFrame: 83
+    DisableSlowMarker: 0
+    SlowFrame: 91
+    HitFrame: 94
+    EndFrame: 112
+    BlendInSeconds: 0.08
+    BlendOutSeconds: 0.08
+    BasePlaybackSpeed: 1
+    SlowMotionSpeed: 0.1
+    OneSidedPlaybackSpeed: 1.38
+    ClashDistanceOverride: 0
+    AttackDistanceOverride: 0
+    AttackerOffset: {x: 0, y: 0, z: 0}
+    TargetOffset: {x: 0, y: 0, z: 0}
+    FacingMode: 0
+    PositionAnchor: 0
+    OverrideRootMotionPolicy: 0
+    RootMotionPolicy: 0
+    EnableChargeMovement: 0
+    ChargeStartFrame: 0
+    ChargeEndFrame: 0
+    ChargeImpactDistance: 0.8
+    ChargeCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    KeepChargeEndPositionForNextRoll: 1
+    WeaponState: 3
+    DefaultImpactSocket: 2
+    DefaultReaction: 1
+    CustomReactionKey: 
+    HitMarkers:
+    - MarkerId: r2_hit0
+      Frame: 94
+      AppliesCombatDamage: 1
+      ImpactSocket: 2
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      ReactionType: 1
+      CustomReactionKey: 
+      HitStopDuration: 0.08
+      HitStopScope: 0
+      TriggerCameraShake: 1
+      CameraShakeForce: 0.4
+      ImpactVfxDefinition: {fileID: 11400000, guid: 2c4e00942f01fb74293f88c097c7e6a1, type: 2}
+      ImpactVfxPrefab: {fileID: 5389688302398561120, guid: cf322da0a8327f346937907a4c6a5e43, type: 3}
+      ImpactSfx: {fileID: 0}
+      ImpactSfxVolume: 1
+    Events:
+    - EventId: r2_trail
+      DisplayName: Weapon Trail
+      EventType: 3
+      TriggerFrame: 92
+      DurationFrames: 15
+      Condition: 1
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 0
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 1
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 1
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 0}
+      VfxScale: 1
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 20
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: 8231dd67
+      DisplayName: Roll 3 Camera
+      EventType: 7
+      TriggerFrame: 84
+      DurationFrames: 0
+      Condition: 0
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 0
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 1
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 1
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 0}
+      VfxScale: 1
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 1
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: CM_HF_Quick_FinishTight
+      CameraBlendStyle: 3
+      CameraBlendDuration: 0.135
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: 57f3ee0b
+      DisplayName: Roll 3 Slash 1
+      EventType: 4
+      TriggerFrame: 92
+      DurationFrames: 10
+      Condition: 1
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 2
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 0
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 0
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 1220883332835363904, guid: b9b6ef560ed1456488f7b972c17eaf55, type: 3}
+      VfxScale: 0.9116
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+    - EventId: stage_fx_2_Release
+      DisplayName: "\uC794\uAD11 \uD655\uC0B0"
+      EventType: 4
+      TriggerFrame: 96
+      DurationFrames: 12
+      Condition: 0
+      ConditionTag: 
+      TargetSide: 0
+      Socket: 12
+      CustomSocketName: 
+      LocalOffset: {x: 0, y: 0.075, z: 0}
+      LocalEulerOffset: {x: 0, y: 0, z: 0}
+      AttachToSocket: 0
+      CancelOnClashLose: 1
+      StopOnSegmentEnd: 0
+      VfxDefinition: {fileID: 0}
+      VfxPrefab: {fileID: 4598438265222023664, guid: 88dd0d5ddedf81441ba9360b77a8ffcd, type: 3}
+      VfxScale: 0.57
+      AudioClip: {fileID: 0}
+      Volume: 1
+      Pitch: 1
+      ScalePitchWithSlowMo: 1
+      CameraMode: 0
+      CameraPreset: 0
+      CameraDistance: 6
+      CameraFovDelta: 0
+      CameraShakeForce: 0.3
+      CinemachineCameraKey: 
+      CameraBlendStyle: 0
+      CameraBlendDuration: 0.22
+      CameraBlendCustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      CameraFollowTarget: 0
+      CameraFollowSocket: 2
+      CameraLookAtTarget: 0
+      CameraLookAtSocket: 2
+      CameraReturnToOverviewOnEnd: 0
+      WeaponState: 0
+      ReactionType: 0
+      CustomReactionKey: 
+      MoveDeltaLocal: {x: 0, y: 0, z: 0}
+      MoveCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      FacingMode: 0
+      BlendShapeName: 
+      BlendShapeWeight: 100
+      ShaderPropertyName: _HitFlash
+      ShaderFloatValue: 1
+      ShaderColorValue: {r: 1, g: 1, b: 1, a: 1}
+      UseShaderColor: 0
+      HitStopDuration: 0.05
+      HitStopScope: 0
+      CustomPayload: 
+  GlobalEvents: []

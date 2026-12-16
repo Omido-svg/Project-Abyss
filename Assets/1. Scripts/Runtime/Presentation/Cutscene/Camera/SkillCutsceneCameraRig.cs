@@ -220,13 +220,28 @@ public sealed class SkillCutsceneCameraRig :
 
     private void ResolveBrain()
     {
-        if (brain == null)
+        if (brain != null)
+            return;
+
+        // 런타임에서는 반드시 메인 카메라의 CinemachineBrain을 최우선 선택 (에디터 프리뷰의 숨겨진 Brain 오염 방지)
+        Camera mainCam = Camera.main;
+        if (mainCam != null)
         {
-            brain =
-                FindFirstObjectByType<
-                    CinemachineBrain>(
-                        FindObjectsInactive
-                            .Include);
+            brain = mainCam.GetComponent<CinemachineBrain>();
+            if (brain != null)
+                return;
+        }
+
+        CinemachineBrain[] allBrains = FindObjectsByType<CinemachineBrain>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < allBrains.Length; i++)
+        {
+            CinemachineBrain candidate = allBrains[i];
+            if (candidate == null) continue;
+            if ((candidate.gameObject.hideFlags & HideFlags.HideAndDontSave) != 0)
+                continue;
+
+            brain = candidate;
+            return;
         }
     }
 
@@ -327,4 +342,32 @@ public sealed class SkillCutsceneCameraRig :
 
         return definition;
     }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        // Prefab 편집 화면에서 월드 좌표계 기준 아군(-X) / 적군(+X) / 카메라(-Z) 기준을 시각적으로 표시
+        Matrix4x4 prevMatrix = Gizmos.matrix;
+        Gizmos.matrix = transform.localToWorldMatrix;
+
+        // 중앙 원점 (0, 0, 0) 및 바닥 기준선
+        Gizmos.color = new Color(1f, 0.85f, 0.25f, 0.7f);
+        Gizmos.DrawLine(new Vector3(-1.2f, 0.02f, 0f), new Vector3(1.2f, 0.02f, 0f));
+
+        // 아군 기준 위치 (-X, 파란색)
+        Gizmos.color = new Color(0.25f, 0.65f, 1f, 0.85f);
+        Gizmos.DrawWireCube(new Vector3(-1.0f, 0.85f, 0f), new Vector3(0.45f, 1.7f, 0.45f));
+
+        // 적군 기준 위치 (+X, 빨간색)
+        Gizmos.color = new Color(1f, 0.35f, 0.35f, 0.85f);
+        Gizmos.DrawWireCube(new Vector3(1.0f, 0.85f, 0f), new Vector3(0.45f, 1.7f, 0.45f));
+
+        // 기본 시청자/카메라 방향 (-Z, 초록색 화살표)
+        Gizmos.color = new Color(0.3f, 0.95f, 0.55f, 0.8f);
+        Gizmos.DrawLine(new Vector3(0f, 0.05f, 0f), new Vector3(0f, 0.05f, -2.5f));
+        Gizmos.DrawSphere(new Vector3(0f, 0.05f, -2.5f), 0.08f);
+
+        Gizmos.matrix = prevMatrix;
+    }
+#endif
 }

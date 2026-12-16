@@ -7,6 +7,16 @@ public sealed class BattleClashVisualExchange
     public bool IsOneSided;
     public bool IsTie;
     public bool WasCancelled;
+    public bool WasDefenseResolution;
+    public bool IsDuelExchange;
+    public int TieRerollCount;
+
+    // 기존 전투 시스템(ClashExchangeResult / RollResult)에서 확정된 실제 스킬 굴림 Index.
+    // 합 교환 번호(ExchangeIndex)와 분리하여 동적 굴림 구간 선택에 그대로 사용한다.
+    public int FirstRollIndex;
+    public int SecondRollIndex;
+    public CombatRollType FirstRollType;
+    public CombatRollType SecondRollType;
 
     // 실제 전투 계산 시점의 교환별 기세 스냅샷이다.
     // 전투 로직은 선계산되지만 UI는 이 값을 사용해 각 굴림 직후 순서대로 재생한다.

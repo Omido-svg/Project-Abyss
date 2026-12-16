@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 949cf0ff62f46974e89bc1a554325618, type: 3}
+  m_Name: Myeongseong_ReactionProfile
+  m_EditorClassIdentifier: 
+  CharacterKey: yujin
+  DisplayName: "\uCC9C\uBA85 (\uBA85\uC131)"
+  IdleClip: {fileID: 7400000, guid: ddada5fcb904e694d9f2031ca4f4d8f3, type: 2}
+  CombatMoveClip: {fileID: 7400000, guid: 9832e0834f4714242b77326ac7288d6e, type: 2}
+  CombatRetreatClip: {fileID: 7400000, guid: e75b5833a95f2a24ba4ce4f109d631bf, type: 2}
+  ApproachStartTime: 0
+  ApproachEndTime: 0
+  ApproachPlaybackSpeed: 1.15
+  RetreatStartTime: 0.63
+  RetreatEndTime: 4.15
+  RetreatPlaybackSpeed: 2.4
+  RetreatMoveStartTime: 1.05
+  RetreatMoveEndTime: 3.2
+  ClashLoseClip: {fileID: 7400000, guid: 91bbcdf1f6f279243930fcea52bd9243, type: 2}
+  BlockClip: {fileID: 0}
+  DodgeClip: {fileID: 0}
+  LightHitClip: {fileID: 7400000, guid: 48c1cddd5ec93a543ab758c5b56cc772, type: 2}
+  HeavyHitClip: {fileID: 7400000, guid: 48c1cddd5ec93a543ab758c5b56cc772, type: 2}
+  SlashHitClip: {fileID: 7400000, guid: 48c1cddd5ec93a543ab758c5b56cc772, type: 2}
+  BluntHitClip: {fileID: 7400000, guid: 48c1cddd5ec93a543ab758c5b56cc772, type: 2}
+  KnockbackClip: {fileID: 7400000, guid: 91bbcdf1f6f279243930fcea52bd9243, type: 2}
+  StaggerClip: {fileID: 7400000, guid: 099c9acb5ee019e4fa7f271fcffa8d94, type: 2}
+  PartBreakClip: {fileID: 7400000, guid: 4ca4f66d6781ff848906c39a283dbf88, type: 2}
+  DeathClip: {fileID: 7400000, guid: 5cf0fed4abf6c114f89ab825fc9329bf, type: 2}
+  ConsecutiveHitPolicy: 1
+  DefaultReactionBlendIn: 0.05
+  ShortConsecutiveHitBlendIn: 0.03
+  ConsecutiveHitSpeedBoost: 1.18
+  CustomReactions:
+  - Key: BattleEnter
+    Clip: {fileID: 7400000, guid: bb640b4557dde5e469360839564e1f66, type: 2}
+    BlendIn: 0.06
+    PlaybackSpeed: 1
+  - Key: CombatMove_Nakil
+    Clip: {fileID: 7400000, guid: 463d28c44ccf79f41addfdb7d591acb9, type: 2}
+    BlendIn: 0.06
+    PlaybackSpeed: 1
+  - Key: CombatMove_Baeku
+    Clip: {fileID: 7400000, guid: 9832e0834f4714242b77326ac7288d6e, type: 2}
+    BlendIn: 0.06
+    PlaybackSpeed: 1
+  - Key: CombatMove_Jeokseol
+    Clip: {fileID: 7400000, guid: b4da4f1c1a56f7f4dac1bd7c72392617, type: 2}
+    BlendIn: 0.06
+    PlaybackSpeed: 1

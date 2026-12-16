@@ -71,6 +71,9 @@ public partial class BattleAnimationDirector : MonoBehaviour
 
                 case BattleVisualCleanupPhase.AttackerAnimation:
                 {
+                    if (activeStepwiseSession != null && !playback.IsCancellationRequested)
+                        break;
+
                     CharacterView preservedReactionView =
                         playback.IsCancellationRequested
                             ? null
@@ -199,6 +202,9 @@ public partial class BattleAnimationDirector : MonoBehaviour
 
                     if (wasVisible && actionAnnounceUI != null)
                         actionAnnounceUI.HideImmediate();
+
+                    if (activeStepwiseSession != null && !playback.IsCancellationRequested)
+                        break;
 
                     // UnityEngine.Object에 ?.를 사용하면 파괴된 객체도 CLR null이 아니어서
                     // MissingReferenceException이 발생할 수 있다. Unity의 오버로드된 null 검사를 사용한다.

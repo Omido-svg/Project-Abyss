@@ -128,6 +128,8 @@ public partial class BattleAnimationDirector : MonoBehaviour
     private void OnDestroy()
     {
         CancelActivePlayback();
+        sharedPlayablesVfxController?.DisposePool();
+        sharedPlayablesAudioController?.Dispose();
     }
 
     private void ResolveReferences()
@@ -374,6 +376,8 @@ public partial class BattleAnimationDirector : MonoBehaviour
 
         playback.IsCancellationRequested = true;
 
+        playablesClashCoordinator?.RequestCancel();
+        ForceClearStepwiseSessionImmediate();
         skillCutsceneDirector?.Cancel();
 
         StopAllCoroutines();
@@ -472,9 +476,18 @@ public partial class BattleAnimationDirector : MonoBehaviour
     private IEnumerator PlayInternal(
         BattleVisualPlaybackState playback)
     {
+        if (activeStepwiseSession != null)
+            yield return FlushStaleStepwiseSessionIfNeeded(playback?.Request);
+
         if (playback?.Request?.HasClashSequence == true)
         {
             yield return PlayClashSequenceInternal(playback);
+            yield break;
+        }
+
+        if (ShouldUsePlayablesForStandalone(playback?.Request))
+        {
+            yield return PlayStandaloneWithPlayables(playback);
             yield break;
         }
 
@@ -755,6 +768,12 @@ public partial class BattleAnimationDirector : MonoBehaviour
             request.Attacker == null ||
             request.Target == null)
         {
+            yield break;
+        }
+
+        if (ShouldUsePlayablesClashForSequence(request))
+        {
+            yield return PlayClashSequenceWithPlayables(playback);
             yield break;
         }
 
