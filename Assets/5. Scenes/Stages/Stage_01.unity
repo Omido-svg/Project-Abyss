@@ -17189,7 +17189,7 @@ MonoBehaviour:
   clipPlaneOffset: 0.04
   reflectLayers:
     serializedVersion: 2
-    m_Bits: 4294967275
+    m_Bits: 4294967243
   renderShadows: 0
   maxRenderDistance: 320
   maxCameraDistanceToWater: 35

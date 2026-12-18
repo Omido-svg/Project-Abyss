@@ -25,7 +25,8 @@ Material:
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
-  disabledShaderPasses: []
+  disabledShaderPasses:
+  - PA_Outline
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -35,7 +36,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 1c6be7376581e3f4fa3d4f50f604eed2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 10dc5b57946639349906277f1700a31e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -63,7 +64,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RoughnessMap:
-        m_Texture: {fileID: 2800000, guid: b21799c98d7106b4f8c7148c152dc46f, type: 3}
+        m_Texture: {fileID: 2800000, guid: d5a20329c311cc04daa72006b64b0fd2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
