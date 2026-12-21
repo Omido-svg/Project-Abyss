@@ -63,6 +63,12 @@ public class BattleVisualRequest
     public bool IsClashSequence;
     public List<BattleClashVisualExchange> ClashExchanges = new();
 
+    // R6-Ic Stepwise 교환 연속 연출 메타데이터 (Presentation 전용 — 전투 로직 수정 없음)
+    public ClashResultContext StepwiseRootContext;
+    public bool IsStepwiseExchange;
+    public bool StepwiseExpectMoreExchanges;
+    public int StepwiseExchangeOrderIndex;
+
     public bool HasMomentumTimeline;
     public int MomentumAtSequenceStart;
     public int MomentumAfterSequence;

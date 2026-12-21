@@ -163,3 +163,6 @@ InitTestScene*.unity*
 #
 # Those would prevent GitHub-side inspection of ScriptableObject, prefab,
 # scene and GUID reference graphs.
+
+# Local Unity performance captures, test player and audit reports
+/PerformanceAudit/

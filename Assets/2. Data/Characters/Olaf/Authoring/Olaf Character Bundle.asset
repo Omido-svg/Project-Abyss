@@ -20,8 +20,8 @@ MonoBehaviour:
   combatLoadout: {fileID: 11400000, guid: aa867f91465455d4b9c77fd4450ea019, type: 2}
   characterPrefab: {fileID: 8201016950708553361, guid: 118c7124273a79d40b501f3dd44f7ec1, type: 3}
   presentationProfile: {fileID: 11400000, guid: 8b73c2f992017504c92293dbe0f48bc3, type: 2}
-  animatorController: {fileID: 9100000, guid: 8396239eabf98ac4787eb4682559e3e9, type: 2}
-  avatar: {fileID: 9000000, guid: 94efb0b38c24977489a9282dcf7b7068, type: 2}
+  animatorController: {fileID: 9100000, guid: fbbf8d5a21d764647950c2f509e22d4b, type: 2}
+  avatar: {fileID: 0}
   overrideAnimatorController: 1
   overrideAvatar: 1
   overrideLoadout: 0

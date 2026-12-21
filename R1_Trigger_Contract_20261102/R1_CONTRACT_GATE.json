@@ -1,0 +1,8 @@
+{
+    "GeneratedUtc": "2026-12-15T04:43:15.5382802Z",
+    "Pass": 14,
+    "Fail": 1,
+    "Failures": [
+        "C11 checkpoint intent only; unsupported execution stays rejected AfterDamageResultCommitted declared but not enabled in queue"
+    ]
+}

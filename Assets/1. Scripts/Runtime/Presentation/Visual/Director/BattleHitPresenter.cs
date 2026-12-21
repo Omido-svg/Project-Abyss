@@ -57,7 +57,8 @@ internal sealed class BattleHitPresenter
         int? damageOverride = null,
         int exchangeIndex = -1,
         bool isClash = false,
-        bool isOneSided = false)
+        bool isOneSided = false,
+        bool allowNullVisual = false)
     {
         if (playback == null ||
             playback.IsCancellationRequested ||
@@ -72,9 +73,12 @@ internal sealed class BattleHitPresenter
         BattleVisualRequest request =
             playback.Request;
 
+        bool hasHitFrameDamage = visual != null
+            ? visual.HasHitFrameDamage
+            : allowNullVisual;
+
         if (request == null ||
-            visual == null ||
-            !visual.HasHitFrameDamage ||
+            !hasHitFrameDamage ||
             damagePresenter == null)
         {
             return;
@@ -108,6 +112,7 @@ internal sealed class BattleHitPresenter
         }
 
         bool useExplicitVisualFx =
+            visual == null ||
             visual.UseExplicitVisualFxTracks;
 
         // 위치 기반 VFX는 해당 view/target이 있을 때만 재생한다.
@@ -393,8 +398,7 @@ internal sealed class BattleHitPresenter
         SkillVisualDefinition visual,
         int hitIndex)
     {
-        if (impact == null ||
-            visual == null)
+        if (impact == null)
         {
             return HitReactionKey.HeavyHit;
         }
@@ -414,7 +418,9 @@ internal sealed class BattleHitPresenter
             return HitReactionKey.PartBreak;
         }
 
-        return visual.TargetReaction;
+        return visual != null
+            ? visual.TargetReaction
+            : HitReactionKey.HeavyHit;
     }
 
     private static HitReactionKey ResolveTargetReaction(
@@ -430,8 +436,7 @@ internal sealed class BattleHitPresenter
                 hitIndex);
         }
 
-        if (request == null ||
-            visual == null)
+        if (request == null)
         {
             return HitReactionKey.HeavyHit;
         }
@@ -440,9 +445,9 @@ internal sealed class BattleHitPresenter
             request.HitDamages != null &&
             request.HitDamages.Count > 0
                 ? request.HitDamages.Count
-                : Mathf.Max(
-                    1,
-                    visual.ExpectedHitFrameCount);
+                : (visual != null
+                    ? Mathf.Max(1, visual.ExpectedHitFrameCount)
+                    : 1);
 
         bool isFinalHit =
             hitIndex >= expectedHitCount - 1;
@@ -453,6 +458,8 @@ internal sealed class BattleHitPresenter
         if (isFinalHit && request.BrokePart)
             return HitReactionKey.PartBreak;
 
-        return visual.TargetReaction;
+        return visual != null
+            ? visual.TargetReaction
+            : HitReactionKey.HeavyHit;
     }
 }

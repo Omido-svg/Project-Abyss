@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511ccf4db9e420f46adddc8cc9a22517, type: 3}
+  m_Name: ClashPresentationConfig
+  m_EditorClassIdentifier: 
+  DefaultClashDistance: 2.4
+  DefaultOneSidedDistance: 2.1
+  ApproachSpeed: 6.2
+  RetreatSpeed: 5.6
+  ApproachMaxDuration: 1.1
+  RetreatMaxDuration: 1.2
+  ArriveThreshold: 0.04
+  LocomotionBlendIn: 0.08
+  ApproachToFirstRollBlend: 0.12
+  LastRollToRetreatBlend: 0.15
+  SyncMinSpeedScale: 0.72
+  SyncMaxSpeedScale: 1.45
+  DefaultSlowMotionSpeed: 0.1
+  PreHitSafetyMarginSeconds: 0.025
+  SyncTimeoutSeconds: 2.5
+  TieReactionDuration: 0.42
+  NonDamageWinFollowThrough: 0.35
+  PostHitRecoveryWindow: 0.16
+  ExchangeTransitionBlend: 0.08
+  MissingClipFallbackDuration: 0.18
+  DefaultOneSidedSpeedMultiplier: 1.35
+  OneSidedInterRollBlend: 0.06
+  MaxHitStopDuration: 0.25
+  AudioSourcePoolSize: 8
+  VfxPoolMaxPerPrefab: 8

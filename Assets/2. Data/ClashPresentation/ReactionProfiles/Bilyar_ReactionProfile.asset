@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 949cf0ff62f46974e89bc1a554325618, type: 3}
+  m_Name: Bilyar_ReactionProfile
+  m_EditorClassIdentifier: 
+  CharacterKey: olaf
+  DisplayName: "\uBE4C\uC57C\uB974"
+  IdleClip: {fileID: 7400000, guid: 393b967692ff6354383914189957fb91, type: 2}
+  CombatMoveClip: {fileID: 7400000, guid: 787c0b452b270254fa0ffedf4d3cdbf6, type: 2}
+  CombatRetreatClip: {fileID: 7400000, guid: 3dd10b70029174c41b675af6bf70dfb4, type: 2}
+  ApproachStartTime: 0.8
+  ApproachEndTime: 5.5
+  ApproachPlaybackSpeed: 1.15
+  RetreatStartTime: 0.33
+  RetreatEndTime: 2.15
+  RetreatPlaybackSpeed: 1.45
+  RetreatMoveStartTime: 0.65
+  RetreatMoveEndTime: 1.52
+  ClashLoseClip: {fileID: 7400000, guid: 37710be222997f14990f92b18bc045ba, type: 2}
+  BlockClip: {fileID: 0}
+  DodgeClip: {fileID: 0}
+  LightHitClip: {fileID: 7400000, guid: b2c26095cd9eac246ba9045333af49f0, type: 2}
+  HeavyHitClip: {fileID: 7400000, guid: b2c26095cd9eac246ba9045333af49f0, type: 2}
+  SlashHitClip: {fileID: 7400000, guid: b2c26095cd9eac246ba9045333af49f0, type: 2}
+  BluntHitClip: {fileID: 7400000, guid: b2c26095cd9eac246ba9045333af49f0, type: 2}
+  KnockbackClip: {fileID: 7400000, guid: 37710be222997f14990f92b18bc045ba, type: 2}
+  StaggerClip: {fileID: 7400000, guid: af05f3c63fb8a4c4cab450644e49db39, type: 2}
+  PartBreakClip: {fileID: 7400000, guid: a55cc327b5671ab47a024ed9087bb7e7, type: 2}
+  DeathClip: {fileID: 7400000, guid: 88fb723eecd3f4748a09e74ce8046aab, type: 2}
+  ConsecutiveHitPolicy: 1
+  DefaultReactionBlendIn: 0.05
+  ShortConsecutiveHitBlendIn: 0.03
+  ConsecutiveHitSpeedBoost: 1.18
+  CustomReactions:
+  - Key: BattleEnter
+    Clip: {fileID: 7400000, guid: 539b681339256944db412b5979ffd725, type: 2}
+    BlendIn: 0.06
+    PlaybackSpeed: 1
