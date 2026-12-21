@@ -211,6 +211,8 @@ public sealed class OlafDuelRuntimeSkill : DataDuelSkill
     {
         base.Execute(action);
         action?.Owner?.GetMechanic<OlafRulebreakerMechanic>()?.Execute(action);
+        // 규칙서 17.3 광기 소비 결투(방패 깨물기 · 베르세르크스강그르) — 굴림 전에 한 번.
+        action?.Owner?.GetMechanic<OlafMadnessMechanic>()?.ExecuteDuel(action);
     }
 
     public override int GetMomentumPushBonus(BattleAction action) => 0;

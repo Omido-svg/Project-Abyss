@@ -56,6 +56,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a54688b66db5474a80b2b4e871b407e, type: 2}
   - {fileID: 11400000, guid: 10e00c86a15bc59429d6c376fb80607d, type: 2}
   - {fileID: 11400000, guid: ec186728b972c2f40a7c7ae15aaa18f9, type: 2}
+  - {fileID: 11400000, guid: b5dcafe54e87479386a39d0382d863f4, type: 2}
+  - {fileID: 11400000, guid: b57e0ddd82b141fdad95e3216e290f8a, type: 2}
   PrestigeSkillPool:
   - {fileID: 11400000, guid: d944f90c5a346bd46896d80f70a22260, type: 2}
   - {fileID: 11400000, guid: 5a8949af28612984f97b8167c040c398, type: 2}

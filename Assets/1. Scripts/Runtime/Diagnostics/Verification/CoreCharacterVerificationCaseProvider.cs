@@ -848,7 +848,7 @@ public sealed class CoreCharacterVerificationCaseProvider :
         // (구 11 / 12 / 12는 옛 장착 세트 크기.) 규칙서에 카드가 생기거나 빠지면 여기를 고친다.
         return kind switch
         {
-            CharacterAuthoringKind.Olaf => 37,
+            CharacterAuthoringKind.Olaf => 39, // 12-16 광기 소비 결투 2장(방패 깨물기 · 베르세르크스강그르) 추가 37 → 39
             CharacterAuthoringKind.Yujin => 29,
             CharacterAuthoringKind.Hifumi => 22,
             _ => 0

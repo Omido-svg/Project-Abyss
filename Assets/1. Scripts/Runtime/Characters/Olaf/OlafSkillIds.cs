@@ -44,6 +44,9 @@ public static class OlafSkillIds
     public const string BloodOathDuel = "olaf.duel.blood_oath";
     public const string PaybackAll = "olaf.duel.payback_all";
     public const string SingleCombat = "olaf.duel.single_combat";
+    // 12-16 규칙서 17.3 광기 소비 결투 2장 — 런타임 = OlafMadnessMechanic.
+    public const string ShieldBite = "olaf.duel.shield_bite";
+    public const string Berserksgangr = "olaf.duel.berserksgangr";
 
     // Preparation 2 common + 7 Olaf
     public const string Crouch = "common.preparation.crouch";
@@ -82,7 +85,8 @@ public static class OlafSkillIds
         Standard, Tenacious, SingleCut, MadBite, BloodCharge, HoldOn,
         SelfCut, NoRetreat, HeadOn, Fortify, ProtectSelf,
         CatchOffGuard, AllIn, BloodPrice, AbsorbBlood, WhateverComes,
-        HonorableFight, BloodOathDuel, PaybackAll, SingleCombat
+        HonorableFight, BloodOathDuel, PaybackAll, SingleCombat,
+        ShieldBite, Berserksgangr
     };
 
     public static readonly string[] CanonicalPreparation =

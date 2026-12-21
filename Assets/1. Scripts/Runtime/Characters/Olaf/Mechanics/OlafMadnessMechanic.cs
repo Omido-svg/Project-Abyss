@@ -22,6 +22,11 @@ public sealed class OlafMadnessMechanic :
     private readonly HashSet<DamageContext> passiveHitContexts=new();
     private readonly HashSet<BodyPartBreakEventContext> passiveCountedBreakEvents=new();
 
+    // 규칙서 17.3 광기 소비 결투 — 이번 턴 이 행동이 실제로 소비한 결과. 턴 종료에 비운다.
+    public const int ShieldBiteMadnessCost = 2;
+    private readonly HashSet<BattleAction> shieldBiteSucceeded = new();
+    private readonly Dictionary<BattleAction, int> berserksgangrConsumed = new();
+
     public int CurrentMadness => madness;
     public int MaxMadness => MaxMadnessValue;
     public bool IsBlooming => madness >= MaxMadnessValue;
@@ -56,6 +61,11 @@ public sealed class OlafMadnessMechanic :
             () => battleEvent.OnActionEnd += OnActionEnd,
             () => battleEvent.OnActionEnd -= OnActionEnd,
             "OnActionEnd");
+
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnEnd += OnTurnEnd,
+            () => battleEvent.OnTurnEnd -= OnTurnEnd,
+            "OnTurnEnd");
     }
 
     public override void OnUnregister()
@@ -64,6 +74,14 @@ public sealed class OlafMadnessMechanic :
         bleedingExplosionActions.Clear();
         passiveHitContexts.Clear();
         passiveCountedBreakEvents.Clear();
+        shieldBiteSucceeded.Clear();
+        berserksgangrConsumed.Clear();
+    }
+
+    private void OnTurnEnd(int turn)
+    {
+        shieldBiteSucceeded.Clear();
+        berserksgangrConsumed.Clear();
     }
 
     public override int ModifyRoll(BattleAction action, int roll)
@@ -71,7 +89,111 @@ public sealed class OlafMadnessMechanic :
         if (action?.Owner != owner)
             return roll;
 
-        return roll + PassivePowerBonus;
+        return roll + PassivePowerBonus + GetBerserksgangrPowerOffset(action);
+    }
+
+    // ---------------------------------------------------------------
+    // 규칙서 17.3 광기 소비 결투
+    // ---------------------------------------------------------------
+
+    private static bool IsSkill(BattleAction action, string skillId) =>
+        action?.Skill?.Definition?.SkillId == skillId;
+
+    /// <summary>베르세르크스강그르 — 광기 소비량 구간 → 최종 굴림 수(0~1 = 2 · 2~3 = 3 · 4~5 = 4 · 6~8 = 5).</summary>
+    public static int GetBerserksgangrRollCount(int consumedMadness) =>
+        consumedMadness >= 6 ? 5 :
+        consumedMadness >= 4 ? 4 :
+        consumedMadness >= 2 ? 3 : 2;
+
+    // 소비 전(계획 · 합 시작 시 굴림 수 읽기)에는 지금 광기로, 소비 뒤에는 기록한 소비량으로 —
+    // 합 시작 때 읽은 굴림 수와 사용시 실제 소비 결과가 같은 구간이 된다.
+    private int GetBerserksgangrMadness(BattleAction action) =>
+        berserksgangrConsumed.TryGetValue(action, out int consumed) ? consumed : madness;
+
+    public bool IsBerserksgangrTopTier(BattleAction action) =>
+        IsSkill(action, OlafSkillIds.Berserksgangr) &&
+        berserksgangrConsumed.TryGetValue(action, out int consumed) &&
+        consumed >= MaxMadnessValue;
+
+    public override int ModifyExchangeRollCount(BattleAction action, int rollCount)
+    {
+        if (action?.Owner != owner || !IsSkill(action, OlafSkillIds.Berserksgangr))
+            return rollCount;
+
+        // 에셋 기본 굴림 수(2)에서 구간 굴림 수로 — 앞서 빠진 굴림(팔 약화 등)은 그대로 유지.
+        int sheetCount = Mathf.Max(1, action.Skill.ExchangeRollCount);
+        int tierCount = GetBerserksgangrRollCount(GetBerserksgangrMadness(action));
+        return Mathf.Max(1, rollCount + tierCount - sheetCount);
+    }
+
+    // 위력 = 최종 굴림 수의 곡선값. 에셋은 2굴림 값(13~20)이라 굴림 수만큼 곡선 차이를 뺀다
+    // (3굴림 −1 · 4굴림 −3 · 5굴림 −4).
+    private int GetBerserksgangrPowerOffset(BattleAction action)
+    {
+        if (!IsSkill(action, OlafSkillIds.Berserksgangr) ||
+            !berserksgangrConsumed.TryGetValue(action, out int consumed))
+            return 0;
+
+        int tierCount = GetBerserksgangrRollCount(consumed);
+        if (!PowerFormulaService.TryGetCurveValue(tierCount, out int tierCurve) ||
+            !PowerFormulaService.TryGetCurveValue(2, out int sheetCurve))
+            return 0;
+        return tierCurve - sheetCurve;
+    }
+
+    /// <summary>결투 사용시(굴림 전 한 번) — OlafDuelRuntimeSkill.Execute가 부른다.</summary>
+    public void ExecuteDuel(BattleAction action)
+    {
+        if (action?.Owner != owner)
+            return;
+
+        if (IsSkill(action, OlafSkillIds.ShieldBite))
+        {
+            // 1번째 사용시 광기 2 소비 시도 — 실패하면 공포 · 추가 출혈만 불발.
+            if (!TryConsumeMadness(ShieldBiteMadnessCost))
+                return;
+            shieldBiteSucceeded.Add(action);
+            Character target = action.Target;
+            if (target != null && !target.IsDead)
+            {
+                battleContext?.EffectResolver?.ApplyCharacterStatus(
+                    EffectRequest.CharacterStatus(
+                        owner,
+                        target,
+                        new OlafFearStatus(OlafFearStatus.DefaultDuration),
+                        action));
+            }
+            return;
+        }
+
+        if (IsSkill(action, OlafSkillIds.Berserksgangr))
+        {
+            // 전투 시작시 광기 전부 소비 → 소비량 기록(굴림 수 · 위력 · 최고 구간 출혈이 이 값을 읽는다).
+            if (berserksgangrConsumed.ContainsKey(action))
+                return;
+            int consumed = madness;
+            madness = 0;
+            berserksgangrConsumed[action] = consumed;
+        }
+    }
+
+    // 방패 깨물기 — 소비 성공한 이 스킬의 실제 교환 승리마다 상대 출혈 1(② 2).
+    private void ApplyShieldBiteWinBleeding(ClashExchangeResult exchange, BattleAction myAction)
+    {
+        if (!shieldBiteSucceeded.Contains(myAction) ||
+            exchange.IsOneSided ||
+            exchange.WinnerAction != myAction)
+            return;
+
+        Character target = exchange.DamageContext?.Target ?? myAction.Target;
+        BodyPart part = exchange.DamageContext?.Target != null
+            ? exchange.DamageContext.TargetPart
+            : myAction.TargetPart;
+        if (target == null || target.IsDead)
+            return;
+
+        int level = battleContext?.SkillUpgrades?.GetLevel(myAction.Skill.Definition) ?? 0;
+        ApplyBleeding(target, part, level >= 2 ? 2 : 1, myAction, exchange.ExchangeIndex);
     }
 
     public override int ModifyDamageTaken(DamageContext context, int damage)
@@ -213,7 +335,10 @@ public sealed class OlafMadnessMechanic :
         // not every nominally won exchange. Include independently resolved
         // secondary weight-target hits, but never manufacture hits from a
         // cancelled/defensive exchange with no applied DamageContext.
-        int hitBleeding = IsBlooming ? 2 : 1;
+        // 베르세르크스강그르 최고 구간(광기 8 전량 소비) — 적중마다 출혈 +1(소비 뒤라 만개 값이 아니라 기본값 1에 더한다).
+        int hitBleeding = (IsBlooming ? 2 : 1) +
+                          (IsBerserksgangrTopTier(myAction) ? 1 : 0);
+        ApplyShieldBiteWinBleeding(exchange, myAction);
         ApplyPassiveHitBleeding(exchange,myAction,
             exchange.DamageContext,hitBleeding);
         if(exchange.SecondaryDamageContexts!=null)

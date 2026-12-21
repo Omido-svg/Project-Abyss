@@ -1074,6 +1074,12 @@ public static class CharacterVerificationForcedScenarioRunner
             case "olaf.duel.blood_oath":                // 자기 출혈 전부 소모 → 구간(5~9 / 10+)
                 rule?.AddBleeding(owner, ownerPart, 10);
                 break;
+            case "olaf.duel.shield_bite":               // 광기 2 소비 성공 → 공포 · 승리 출혈
+                madness?.AddMadness(3);
+                break;
+            case "olaf.duel.berserksgangr":             // 광기 8 전량 소비 → 5굴림 · 최고 구간 출혈 +1
+                madness?.AddMadness(OlafMadnessMechanic.MaxMadnessValue);
+                break;
             case "olaf.duel.fortify":                   // 대상 출혈 2씩 소모 · 3굴림 = 힘 · 신속 보유
                 rule?.AddBleeding(target, targetPart, 4);
                 owner.ApplyStatus(StatusEffectFactory.CreateCanonical0922(StatusEffectId.Strength, 1, 1),

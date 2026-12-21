@@ -1,0 +1,224 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85a262093fed2b45a6f05cb3a256be9, type: 3}
+  m_Name: Olaf_D_23
+  m_EditorClassIdentifier: 
+  phaseASchemaVersion: 1
+  skillId: olaf.duel.berserksgangr
+  SkillName: "\ubca0\ub974\uc138\ub974\ud06c\uc2a4\uac15\uadf8\ub974"
+  ActionType: 1
+  Color: 1
+  BasePowerRule: 3
+  BasePower: 12
+  BasePowerFlatAdjustment: 0
+  PhysicalType: 2
+  CanBreakPart: 1
+  BreakMode: 1
+  GainPrestige: 1
+  Rulebreaker:
+    Enabled: 0
+    EnergyCostReductionPerCommittedUse: 0
+    MinimumEnergyCost: 0
+    MirrorThisSkillToOpponentOnDuelMatch: 0
+    IgnoreOwnerRollModifiers: 0
+    ExplodeBleedingOncePerAction: 0
+    BleedingExplosionMultiplier: 0
+    SuppressFriendlyOneSidedHitsOnSameTargetSlot: 0
+    ConsumeAllOwnerBleedingOnExecute: 0
+    BreakAuthorityBleedingThreshold: 0
+    IgnoreWeakenPrerequisiteBleedingThreshold: 0
+    RequirePreviousTurnLastStand: 0
+    ApplyCurrentLastStandPowerBonus: 0
+    CurrentLastStandPowerBonus: 0
+    ApplyCurrentDisadvantageOrWorsePowerBonus: 0
+    CurrentDisadvantageOrWorsePowerBonus: 0
+    GrantInfiniteAttackSlotSpeedThisTurn: 0
+  AttackWeight:
+    Weight: 1
+    TargetingModel: 0
+    SecondaryPartMode: 0
+    SecondaryDamageMultiplier: 1
+    AllowBrokenSecondaryParts: 1
+  Description: "[CANONICAL_1216] \uaddc\uce59\uc11c 17.3 \uad11\uae30 \uc18c\ube44 \uacb0\ud22c \u2014 RED \u00b7 \ud30c\uad34\ud615 \u00b7 \ube5b 2. \uc804\ud22c \uc2dc\uc791\uc2dc \uad11\uae30 \uc804\ubd80 \uc18c\ube44 \u2192 0~1 = 2\uad74\ub9bc \u00b7 2~3 = 3 \u00b7 4~5 = 4 \u00b7 6~8 = 5. \uc704\ub825 = \ucd5c\uc885 \uad74\ub9bc \uc218 \uace1\uc120\uac12(13~20 / 12~19 / 10~17 / 9~16 \u2014 \uc5d0\uc14b\uc740 2\uad74\ub9bc \uac12, \ub098\uba38\uc9c0\ub294 OlafMadnessMechanic\uc774 \uad74\ub9bc\ub9c8\ub2e4 \ube80\ub2e4). \uad11\uae30 8 \uc804\ub7c9\uc774\uba74 \uc801\uc911\ub9c8\ub2e4 \ucd9c\ud608 +1. \uad74\ub9bc \ud0c0\uc785 \uc804\ubd80 \uad00\ud1b5(17.7)."
+  Keywords: []
+  Rolls:
+  - Index: 0
+    Type: 0
+    OverridePhysicalType: 1
+    PhysicalType: 2
+    DiceMode: 0
+    MinPower: 13
+    MaxPower: 20
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  - Index: 1
+    Type: 0
+    OverridePhysicalType: 1
+    PhysicalType: 2
+    DiceMode: 0
+    MinPower: 13
+    MaxPower: 20
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  - Index: 2
+    Type: 0
+    OverridePhysicalType: 1
+    PhysicalType: 2
+    DiceMode: 0
+    MinPower: 13
+    MaxPower: 20
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  - Index: 3
+    Type: 0
+    OverridePhysicalType: 1
+    PhysicalType: 2
+    DiceMode: 0
+    MinPower: 13
+    MaxPower: 20
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  - Index: 4
+    Type: 0
+    OverridePhysicalType: 1
+    PhysicalType: 2
+    DiceMode: 0
+    MinPower: 13
+    MaxPower: 20
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  ExchangeRollCount: 2
+  RollReusePolicy: 0
+  MultiRollPenalty:
+    Enabled: 0
+    PreviewText: 
+    Timing: 2
+    TriggerAfterRollIndex: 0
+    EffectEntries: []
+    Effects: []
+  ResolvePrestigeInCombat: 0
+  OverrideCanClash: 0
+  CanClashValue: 0
+  PreparationTiming: 0
+  PreparationTier: 0
+  ResolverType: 0
+  DiceMin: 1
+  DiceMax: 8
+  CoinCount: 1
+  CoinFrontChance: 0.5
+  CoinFrontValue: 1
+  CoinBackValue: 0
+  CoinFrontIsCritical: 0
+  ChinchiroArashiBonus: 6
+  ChinchiroShigoroBonus: 6
+  ChinchiroHifumiPenalty: 1
+  ChinchiroHifumiSelfDamage: 1
+  EffectEntries: []
+  Effects: []
+  OverrideEnergyCost: 1
+  EnergyCost: 2
+  UpgradeProfile: {fileID: 11400000, guid: a4d3dd3122a4466da3816d56c469e469, type: 2}
+  OverrideResourceRules: 0
+  RequireFullPrestige: 0
+  PrestigeCost: 0
+  ConsumeAllPrestige: 0
+  CustomResourceKey: 
+  CustomResourceCost: 0
+  ConsumeAllCustomResource: 0
+  OverridePrestigeUsePolicy: 0
+  PrestigeUsePolicy: 1
+  presentationAsset: {fileID: 11400000, guid: 32a9aace37ddfde4e99811ca5140a367, type: 2}

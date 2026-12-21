@@ -18,7 +18,7 @@ using UnityEngine;
 /// </summary>
 public static class SkillCorpusVerification
 {
-    public const int OriginalSkillCount=166;
+    public const int OriginalSkillCount=168; // 12-16 빌야르 광기 소비 결투 2장(Olaf_D_22 · D_23) 166 → 168
     public const int Stage1NewSkillCount=37; // 11-23 잡몹 빈 칸 임시 카드 14장 추가(19 → 33) · 12-16 탱커 엄호 · 공격 결투 4장(33 → 37)
     public const int ExpectedTotalSkillCount=OriginalSkillCount+Stage1NewSkillCount;
     public const int OriginalMetadataOnlyCount=18;

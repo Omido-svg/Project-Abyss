@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328de06246c382a408e76c933cd8386b, type: 3}
+  m_Name: Olaf_D_23_TEMP_BALANCE_V1_Upgrade
+  m_EditorClassIdentifier: ProjectAbyss.Runtime::SkillUpgradeProfile
+  BaseCostOverride: 0
+  Upgrade1:
+    DesignNote: "[CANONICAL_1216] \uaddc\uce59\uc11c 17.3 \uac15\ud654 \u2460 \uc704\ub825 +1"
+    CostOverride: 0
+    BasePowerDelta: 1
+    AllRollMinPowerDelta: 1
+    AllRollMaxPowerDelta: 1
+    PerRollPowerDelta: 
+    EnergyCostDelta: 0
+    PrestigeCostDelta: 0
+    CustomResourceCostDelta: 0
+    EffectPayloads: []
+  Upgrade2:
+    DesignNote: "[CANONICAL_1216] \uaddc\uce59\uc11c 17.3 \uac15\ud654 \u2461 \uc704\ub825 +2"
+    CostOverride: 0
+    BasePowerDelta: 2
+    AllRollMinPowerDelta: 2
+    AllRollMaxPowerDelta: 2
+    PerRollPowerDelta: 
+    EnergyCostDelta: 0
+    PrestigeCostDelta: 0
+    CustomResourceCostDelta: 0
+    EffectPayloads: []

@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85a262093fed2b45a6f05cb3a256be9, type: 3}
+  m_Name: Olaf_D_22
+  m_EditorClassIdentifier: 
+  phaseASchemaVersion: 1
+  skillId: olaf.duel.shield_bite
+  SkillName: "\ubc29\ud328 \uae68\ubb3c\uae30"
+  ActionType: 1
+  Color: 1
+  BasePowerRule: 3
+  BasePower: 14
+  BasePowerFlatAdjustment: 0
+  PhysicalType: 2
+  CanBreakPart: 0
+  BreakMode: 0
+  GainPrestige: 1
+  Rulebreaker:
+    Enabled: 0
+    EnergyCostReductionPerCommittedUse: 0
+    MinimumEnergyCost: 0
+    MirrorThisSkillToOpponentOnDuelMatch: 0
+    IgnoreOwnerRollModifiers: 0
+    ExplodeBleedingOncePerAction: 0
+    BleedingExplosionMultiplier: 0
+    SuppressFriendlyOneSidedHitsOnSameTargetSlot: 0
+    ConsumeAllOwnerBleedingOnExecute: 0
+    BreakAuthorityBleedingThreshold: 0
+    IgnoreWeakenPrerequisiteBleedingThreshold: 0
+    RequirePreviousTurnLastStand: 0
+    ApplyCurrentLastStandPowerBonus: 0
+    CurrentLastStandPowerBonus: 0
+    ApplyCurrentDisadvantageOrWorsePowerBonus: 0
+    CurrentDisadvantageOrWorsePowerBonus: 0
+    GrantInfiniteAttackSlotSpeedThisTurn: 0
+  AttackWeight:
+    Weight: 1
+    TargetingModel: 0
+    SecondaryPartMode: 0
+    SecondaryDamageMultiplier: 1
+    AllowBrokenSecondaryParts: 1
+  Description: "[CANONICAL_1216] \uaddc\uce59\uc11c 17.3 \uad11\uae30 \uc18c\ube44 \uacb0\ud22c \u2014 RED \u00b7 \uc720\ud2f8\ud615 \u00b7 2\uad74\ub9bc \u00b7 \ube5b 1 \u00b7 14 \u00b7 16~21 / 12~25. 1\ubc88\uc9f8 \uc0ac\uc6a9\uc2dc \uad11\uae30 2 \uc18c\ube44 \uc2dc\ub3c4 \u2192 \uc131\uacf5\ud558\uba74 \uc0c1\ub300 \uacf5\ud3ec 3\ud134(12-16 \uc0ac\uc6a9\uc790) \u00b7 \uc774 \uc2a4\ud0ac\uc758 \uc2e4\uc81c \uad50\ud658 \uc2b9\ub9ac\ub9c8\ub2e4 \uc0c1\ub300 \ucd9c\ud608 1(\u2461 2). Runtime=OlafMadnessMechanic. \uad74\ub9bc \ud0c0\uc785 \uad00\ud1b5 \u00b7 \uad00\ud1b5(17.7)."
+  Keywords: []
+  Rolls:
+  - Index: 0
+    Type: 0
+    OverridePhysicalType: 1
+    PhysicalType: 2
+    DiceMode: 0
+    MinPower: 16
+    MaxPower: 21
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  - Index: 1
+    Type: 0
+    OverridePhysicalType: 1
+    PhysicalType: 2
+    DiceMode: 0
+    MinPower: 12
+    MaxPower: 25
+    RngSource: 0
+    CoinFrontChance: 0.5
+    CoinBackPower: 4
+    CoinFrontPower: 12
+    CoinFrontIsCritical: 0
+    SlotMinimum: 1
+    SlotMaximum: 9
+    ChinchiroHifumiPower: -4
+    ChinchiroBlankPower: 3
+    ChinchiroMokuPower: 7
+    ChinchiroShigoroPower: 20
+    ChinchiroArashiPower: 24
+    JudgmentModifier: 0
+    ReuseValueAcrossAction: 0
+    EffectEntries: []
+    OnWinEffectEntries: []
+    OnLoseEffectEntries: []
+    OnWinEffects: []
+    OnLoseEffects: []
+  ExchangeRollCount: 2
+  RollReusePolicy: 0
+  MultiRollPenalty:
+    Enabled: 0
+    PreviewText: 
+    Timing: 2
+    TriggerAfterRollIndex: 0
+    EffectEntries: []
+    Effects: []
+  ResolvePrestigeInCombat: 0
+  OverrideCanClash: 0
+  CanClashValue: 0
+  PreparationTiming: 0
+  PreparationTier: 0
+  ResolverType: 0
+  DiceMin: 1
+  DiceMax: 8
+  CoinCount: 1
+  CoinFrontChance: 0.5
+  CoinFrontValue: 1
+  CoinBackValue: 0
+  CoinFrontIsCritical: 0
+  ChinchiroArashiBonus: 6
+  ChinchiroShigoroBonus: 6
+  ChinchiroHifumiPenalty: 1
+  ChinchiroHifumiSelfDamage: 1
+  EffectEntries: []
+  Effects: []
+  OverrideEnergyCost: 1
+  EnergyCost: 1
+  UpgradeProfile: {fileID: 11400000, guid: bc79c98f6bf64024b1848f442b7a12dc, type: 2}
+  OverrideResourceRules: 0
+  RequireFullPrestige: 0
+  PrestigeCost: 0
+  ConsumeAllPrestige: 0
+  CustomResourceKey: 
+  CustomResourceCost: 0
+  ConsumeAllCustomResource: 0
+  OverridePrestigeUsePolicy: 0
+  PrestigeUsePolicy: 1
+  presentationAsset: {fileID: 11400000, guid: 32a9aace37ddfde4e99811ca5140a367, type: 2}
