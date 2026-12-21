@@ -35,14 +35,18 @@ public sealed class RunAugmentDefinition
 
 public static class RunAugmentCatalog
 {
-    // 티어 확률(11-24 사용자: 스테이지와 무관, 티어마다 확률만 다르게). 값은 임시.
-    public const int Tier1Weight = 60;
-    public const int Tier2Weight = 30;
-    public const int Tier3Weight = 10;
+    // 턴제한 3택 1 티어 확률 — 스테이지별(규칙서 16.4 · 12-21 확정). 1 / 2 / 3티어 %.
+    //   1스테이지 70 / 25 / 5 · 2스테이지 50 / 35 / 15 · 3스테이지 30 / 45 / 25
+    public static (int tier1, int tier2, int tier3) GetTierWeights(int stage) => stage switch
+    {
+        <= 1 => (70, 25, 5),
+        2 => (50, 35, 15),
+        _ => (30, 45, 25)
+    };
 
-    // 증강 상점 판매가(임시, 티어별).
+    // 증강 상점 판매가(티어별 · 규칙서 16.4).
     public const int ShopSlotCount = 6;
-    public const int ShopRerollBaseCost = 50;   // 임시(아이템 상점 하네스 기본값과 같게)
+    public const int ShopRerollBaseCost = 50;   // 규칙서 16.4 리롤 시작 비용
     public const float ShopRerollMultiplier = 1.5f;
     public static int GetShopPrice(int tier) => tier switch { 1 => 150, 2 => 250, _ => 350 };
 
@@ -137,12 +141,12 @@ public sealed class RunAugmentOfferService
     private readonly Random rng;
     public RunAugmentOfferService(int seed) { rng = new Random(seed); }
 
-    private int RollTier()
+    private int RollTier(int stage)
     {
-        int total = RunAugmentCatalog.Tier1Weight + RunAugmentCatalog.Tier2Weight + RunAugmentCatalog.Tier3Weight;
-        int r = rng.Next(total);
-        if (r < RunAugmentCatalog.Tier1Weight) return 1;
-        if (r < RunAugmentCatalog.Tier1Weight + RunAugmentCatalog.Tier2Weight) return 2;
+        var (w1, w2, w3) = RunAugmentCatalog.GetTierWeights(stage);
+        int r = rng.Next(w1 + w2 + w3);
+        if (r < w1) return 1;
+        if (r < w1 + w2) return 2;
         return 3;
     }
 
@@ -155,14 +159,14 @@ public sealed class RunAugmentOfferService
         return pool.Count == 0 ? null : pool[rng.Next(pool.Count)];
     }
 
-    /// <summary>턴제한 전투 보상 — 3택 1. 티어는 슬롯마다 티어 확률로 굴리고 티어 안에서는 균일. 중복 제외.</summary>
-    public List<RunAugmentDefinition> CreateTurnLimitOffer(int count = 3)
+    /// <summary>턴제한 전투 보상 — 3택 1. 티어는 슬롯마다 스테이지별 티어 확률로 굴리고 티어 안에서는 균일. 중복 제외.</summary>
+    public List<RunAugmentDefinition> CreateTurnLimitOffer(int stage, int count = 3)
     {
         var result = new List<RunAugmentDefinition>();
         int guard = 0;
         while (result.Count < count && guard++ < 100)
         {
-            var pick = PickInTier(RollTier(), result);
+            var pick = PickInTier(RollTier(stage), result);
             if (pick != null) result.Add(pick);
         }
         return result;
@@ -240,11 +244,14 @@ public sealed class RunAugmentShop
         { message = "잘못된 증강 슬롯입니다."; return false; }
         var aug = slots[index];
         int price = GetPrice(aug, state);
+        int refund = RunItemRunEffects.PurchaseRefund(state);   // 85 상인의 덤 — 증강 매대 구매도 환급(12-16)
         if (!state.TrySpendGold(price)) { message = $"골드 부족: 필요 {price}G"; return false; }
         state.Augments.Add(aug);
+        if (refund > 0) state.AddGold(refund);
         slots[index] = null;
         slots[index] = DrawUnshown();      // 산 자리는 새 증강으로 교체
-        message = $"증강 구매: {aug.DisplayName}({aug.Description}) -{price}G";
+        message = $"증강 구매: {aug.DisplayName}({aug.Description}) -{price}G" +
+                  (refund > 0 ? $" · 상인의 덤 +{refund}G" : string.Empty);
         return true;
     }
 

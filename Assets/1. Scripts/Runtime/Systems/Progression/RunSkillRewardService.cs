@@ -17,9 +17,11 @@ public static class RunSkillRewardService
     };
 
     /// <summary>라인마다 1장씩 뽑는다. 후보가 없는 라인은 건너뛴다(결과가 3장보다 적을 수 있다).</summary>
+    /// <param name="extraRandomLines">70 보상 확장 — 3장 뒤에 무작위 라인 카드를 더한다(같은 라인 이미 나온 카드는 빼고).</param>
     public static List<SkillDefinition> CreateOffer(
         CharacterSkillLoadoutRuntime loadout,
-        Random random)
+        Random random,
+        int extraRandomLines = 0)
     {
         List<SkillDefinition> offer = new();
         if (loadout == null || random == null)
@@ -28,6 +30,16 @@ public static class RunSkillRewardService
         foreach (ActionType line in OfferLines)
         {
             List<SkillDefinition> candidates = GetCandidates(loadout, line);
+            if (candidates.Count > 0)
+                offer.Add(candidates[random.Next(candidates.Count)]);
+        }
+
+        for (int i = 0; i < extraRandomLines; i++)
+        {
+            ActionType line = OfferLines[random.Next(OfferLines.Length)];
+            List<SkillDefinition> candidates = GetCandidates(loadout, line);
+            candidates.RemoveAll(x => offer.Exists(o =>
+                SkillIdentityContract.UniqueKey(o) == SkillIdentityContract.UniqueKey(x)));
             if (candidates.Count > 0)
                 offer.Add(candidates[random.Next(candidates.Count)]);
         }

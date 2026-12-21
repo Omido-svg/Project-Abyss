@@ -801,7 +801,9 @@ public sealed class RunFlowTestHarness : MonoBehaviour
         {
             bool damaged = session.Avatar.HasDamagedPart;
             GUILayout.Label(
-                damaged
+                session.ShopMaintenanceBonusPartPending
+                    ? "수선공 — 상태를 되돌릴 부위 1곳을 더 고르세요(체력 회복 없음)."
+                    : damaged
                     ? "상태를 되돌릴 부위 1곳을 고르세요(약화 · 파괴 해제) + 최대체력 25% 회복."
                     : "약화 · 파괴 부위가 없습니다 — 최대체력 25%만 회복합니다.",
                 bodyStyle);
@@ -956,6 +958,12 @@ public sealed class RunFlowTestHarness : MonoBehaviour
             else
             {
                 GUILayout.Label("Choose 1 Class Item", headerStyle);
+                if (session.BossClassRerollAvailable &&
+                    GUILayout.Button("다시 보기 — 3종 새로 뽑기 (보스마다 1회)", GUILayout.Height(30f)))
+                {
+                    session.TryRerollBossClassOffer(out string rerollMessage);
+                    lastAction = rerollMessage;
+                }
                 for (int i = 0; i < session.CurrentBossOffer.Count; i++)
                 {
                     RunItemDefinition item = session.CurrentBossOffer[i];

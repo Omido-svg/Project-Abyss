@@ -73,26 +73,28 @@ public static class OlafSkillIds
     public const string BurstingMadness = Berserk;
     public const string BacksToWall = Ragnarok;
 
+    // 활성 풀 = 규칙서 17.2 ~ 17.5 중 구현된 카드(로드아웃 Olaf_TODO_Loadout과 같아야 한다 — Phase E O-02).
+    // 규칙서에서 제외 · 폐기된 카드(쪼개기 · 받아넘기기 · 필사의 일격 · 숨통을 조이다 · 막아서기 /
+    // 위세를 지피다 · 몸을 사리다 · 허를 찌르다 · 전부 걸다 · 피를 흡수하다 · 전부 되갚다)는 상수만 남기고 풀에서 뺐다(12-21).
+    // 규칙서에 있지만 아직 미구현: 도사림 「굳은 피」(17.4) · 성장 스킬 「드라파」(17.6) — 구현하면 여기와 로드아웃에 같이 넣는다.
     public static readonly string[] CanonicalNormal =
     {
-        Bite, ShieldWall, Split, Endure, Smash, Parry, Flurry, RiseAgain,
-        DesperateBlow, Cover, ExploitGap, FirstStrike, AimWeakness, Choke,
-        BlockWay, SliceThin
+        Bite, ShieldWall, Endure, Smash, Flurry, RiseAgain,
+        Cover, ExploitGap, FirstStrike, AimWeakness, SliceThin
     };
 
     public static readonly string[] CanonicalDuel =
     {
         Standard, Tenacious, SingleCut, MadBite, BloodCharge, HoldOn,
-        SelfCut, NoRetreat, HeadOn, Fortify, ProtectSelf,
-        CatchOffGuard, AllIn, BloodPrice, AbsorbBlood, WhateverComes,
-        HonorableFight, BloodOathDuel, PaybackAll, SingleCombat,
+        SelfCut, NoRetreat, HeadOn, Fortify, BloodPrice, WhateverComes,
+        HonorableFight, BloodOathDuel, SingleCombat,
         ShieldBite, Berserksgangr
     };
 
     public static readonly string[] CanonicalPreparation =
     {
         Crouch, Bloto, BloodOathPreparation, BreathBoughtWithBlood,
-        CalmMadness, EraseWound, DevourStagger, StokePrestige, LastResistance
+        CalmMadness, EraseWound, DevourStagger, LastResistance
     };
 
     public static readonly string[] CanonicalPrestige =

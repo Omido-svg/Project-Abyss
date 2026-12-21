@@ -25,9 +25,9 @@ public sealed class ContentDataVerificationModule : IGameSystemVerificationModul
         yield return Static("phasee.c44.roll_texture", "C-44", "위치별 굴림 텍스처 Validator", GameSystemVerificationCategory.Contract,
             "위치별 평균의 평균 = 기본위력+4.5 위반을 audit에서 검출", VerifyC44);
         yield return Static("phasee.o02.olaf_pool", "O-02", "빌야르 전체 스킬 Core Data", GameSystemVerificationCategory.Data,
-            "최신 0916 풀 + 기본/강화1/강화2 데이터 및 Runtime 연결", VerifyO02);
+            "규칙서 17장 활성 풀(구현분) 평타11/결투17/도사림8/위세3 + 기본/강화1/강화2 데이터 및 Runtime 연결", VerifyO02);
         yield return Static("phasee.y06.yujin_pool", "Y-06", "천명 전체 스킬 Core Data", GameSystemVerificationCategory.Data,
-            "최신 0917 평타9/결투16/도사림/위세3 + Runtime 연결", VerifyY06);
+            "규칙서 18장 활성 풀(구현분) 평타8/결투11/도사림6(+고정 환형)/위세3 + Runtime 연결", VerifyY06);
         yield return Static("phasee.presentation.canonical", "PRESENTATION", "0916 canonical Timeline presentation closure", GameSystemVerificationCategory.Contract,
             "Olaf/Yujin 모든 canonical SkillDefinition이 complete SkillVisualDefinition을 가져 Hit Event 기반 HP presentation을 재생", VerifyCanonicalPresentation);
         yield return Static("phasee.run.exact_part_hp", "RUN-HP", "Run ↔ Battle exact part HP snapshot", GameSystemVerificationCategory.LiveState,
@@ -225,11 +225,11 @@ public sealed class ContentDataVerificationModule : IGameSystemVerificationModul
         bool secondCostsUnset = SecondUpgradeCostsUnset(loadout);
 
         bool ok = manifest?.OlafSkillPoolComplete == true &&
-                  normal == 16 && duel == 20 && preparation == 10 && prestige == 3 &&
+                  normal == 11 && duel == 17 && preparation == 8 && prestige == 3 &&
                   exactIds && profiles && secondCostsUnset;
 
         string details =
-            $"N={normal}/16 D={duel}/20 P={preparation}/10 R={prestige}/3 IDs={actual.Count}/{canonical.Length} " +
+            $"N={normal}/11 D={duel}/17 P={preparation}/8 R={prestige}/3 IDs={actual.Count}/{canonical.Length} " +
             $"profiles={profiles} upgrade2Unset={secondCostsUnset}";
 
         if (ok)
@@ -281,7 +281,6 @@ public sealed class ContentDataVerificationModule : IGameSystemVerificationModul
             (YujinSkillIds.Wanted, YujinRiderOperation.Wanted),
             (YujinSkillIds.Trap, YujinRiderOperation.Trap),
             (YujinSkillIds.Deadline, YujinRiderOperation.Deadline),
-            (YujinSkillIds.AllTargets, YujinRiderOperation.DesignateAll),
             (YujinSkillIds.Period, YujinRiderOperation.Period),
             (YujinSkillIds.HoldBreath, YujinRiderOperation.HoldBreath),
             (YujinSkillIds.Sharpen, YujinRiderOperation.Sharpen)
@@ -294,11 +293,11 @@ public sealed class ContentDataVerificationModule : IGameSystemVerificationModul
 
         bool effects = effectMissing.Count == 0;
         bool ok = manifest?.YujinSkillPoolComplete == true &&
-                  normal == 9 && duel == 16 && preparation == 9 && prestige == 3 &&
+                  normal == 8 && duel == 11 && preparation == 6 && prestige == 3 &&
                   exactIds && profiles && secondCostsUnset && effects;
 
         string details =
-            $"N={normal}/9 D={duel}/16 P={preparation}/9 R={prestige}/3 IDs={actual.Count}/{canonical.Length} " +
+            $"N={normal}/8 D={duel}/11 P={preparation}/6 R={prestige}/3 IDs={actual.Count}/{canonical.Length} " +
             $"profiles={profiles} upgrade2Unset={secondCostsUnset} explicitRiders={requiredEffects.Length - effectMissing.Count}/{requiredEffects.Length}";
 
         if (ok)

@@ -95,14 +95,14 @@ MonoBehaviour:
   minSpeed: 1
   maxSpeed: 6
   YujinMarkRules:
-    BaekuHitMomentum: 0
-    BaekuHitStagger: 0
-    BaekuIgnitionStagger: 0
-    NakilIgnitionDamage: 0
+    BaekuHitMomentum: 5
+    BaekuHitStagger: 20
+    BaekuIgnitionStagger: 100
+    NakilIgnitionDamage: 44
     TrapLifetimeTurns: 2
     ExplosionDamagePerTrap: 2
-    ResonanceWeakness: 0
-    ResonanceNakilExtraDamage: 0
+    ResonanceWeakness: 2
+    ResonanceNakilExtraDamage: 44
     ContagionMarkAmount: 0
     SharpenMarkBonus: 0
   HifumiCardRules:

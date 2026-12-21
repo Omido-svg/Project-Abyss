@@ -30,6 +30,6 @@ MonoBehaviour:
     RestrictToRoll: 0
     RollNumber: 1
     StatusId: 11
-    Amount: 4
+    Amount: 5
     Duration: 3
     MinimumBleeding: 0

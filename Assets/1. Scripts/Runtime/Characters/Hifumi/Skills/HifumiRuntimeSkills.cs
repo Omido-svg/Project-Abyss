@@ -396,6 +396,18 @@ public sealed class HifumiDuelRuntimeSkill : DataDuelSkill
         }
     }
 
+    /// <summary>12-21 §19.5 — 일자상전 4단계(두 축 모두)는 파괴 권한(약화된 부위를 파괴 · 처형 없음).</summary>
+    public override PartBreakMode ResolvePartBreakMode(
+        BattleAction action,
+        BodyPart targetPart)
+    {
+        if (Definition?.SkillId == HifumiSkillIds.EngraveBody &&
+            (Owner?.GetMechanic<HifumiMechanic>()?.EngraveStage ?? 1) >= 4)
+            return PartBreakMode.WeakenedOnly;
+
+        return base.ResolvePartBreakMode(action, targetPart);
+    }
+
     public override bool CanUseByResource(Character character)
     {
         HifumiMechanic mechanic =
@@ -429,6 +441,10 @@ public sealed class HifumiDuelRuntimeSkill : DataDuelSkill
         int adjustment =
             mechanic?.ResolveDuelBasePowerAdjustment(
                 Definition?.SkillId) ?? 0;
+
+        // 12-21 §19.5 일자상전 굴림별 기본위력 15 / 12 / 13 / 11
+        if (Definition?.SkillId == HifumiSkillIds.EngraveBody)
+            adjustment += HifumiMechanic.EngraveRollBaseDelta(exchangeIndex);
 
         RollResult result = HifumiChinchiroRuntime.Roll(
             this,

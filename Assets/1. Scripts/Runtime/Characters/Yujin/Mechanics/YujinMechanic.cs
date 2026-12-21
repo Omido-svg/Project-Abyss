@@ -264,6 +264,10 @@ public sealed partial class YujinMechanic : CombatMechanic,
     private readonly YujinCheonbu cheonbu = new();
     public YujinCheonbu Cheonbu => cheonbu;
 
+    /// <summary>천부 · 적설 사슬을 걸 수 있는가 — 첫 번째 · 두 번째 조준이 모두 있어야 한다(없으면 감도 소비하지 않는다 · 12-21).</summary>
+    public bool CanBindCheonbuChain(BattleAction action) =>
+        action?.Target != null && YujinJeokseolAim.ResolveSecondary(action) != null;
+
     /// <summary>천부 · 적설 — 이 스킬의 첫 번째 · 두 번째 조준을 사슬로 묶는다(두 번째 조준이 없으면 안 걸림).</summary>
     public bool BindCheonbuChain(BattleAction action, float rate)
     {

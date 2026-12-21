@@ -134,7 +134,8 @@ public sealed class HifumiEngraveRunProgression
     }
 
 
-    public void RecordExchangeOutcome(bool won)
+    /// <param name="threshold">지금 단계의 임계치(19.5). 0 이하 = 미정 — 축을 확정하지 않는다.</param>
+    public void RecordExchangeOutcome(bool won, int threshold = 0)
     {
         if (Branch == HifumiEngraveBranch.Victory)
         {
@@ -150,6 +151,14 @@ public sealed class HifumiEngraveRunProgression
 
         if (won) VictoryProgress++;
         else DefeatProgress++;
+
+        // 12-21 §19.5 — 먼저 임계치에 닿은 축이 트리를 확정한다(확정 뒤에는 그 축만 적립).
+        // 단계 상승 자체는 전투 밖(전투 종료 시 TryAdvance)에서 일어난다.
+        if (threshold > 0)
+        {
+            if (won && VictoryProgress >= threshold) Branch = HifumiEngraveBranch.Victory;
+            else if (!won && DefeatProgress >= threshold) Branch = HifumiEngraveBranch.Defeat;
+        }
     }
 
     /// <summary>

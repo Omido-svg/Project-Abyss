@@ -9,7 +9,7 @@ using UnityEngine;
 /// </summary>
 public static class YujinJeokseolAim
 {
-    /// <summary>두 번째 조준 피해 비율 — 규칙서 18.2 (미정), 임시 50%(12-16 사용자).</summary>
+    /// <summary>두 번째 조준 피해 비율 — 규칙서 18.2 · 50%(12-16 확정).</summary>
     public const float SecondaryDamageRate = 0.5f;
 
     private static bool IsJeokseol(Character owner) =>

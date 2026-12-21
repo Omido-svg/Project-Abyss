@@ -275,7 +275,7 @@ public static class AbilityInteractionVerification
             try
             {
                 typeof(HifumiMechanic).GetMethod("ResolveCounterSequence",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
-                    .Invoke(bone,new object[]{counterAction,target,part,1,true,0});
+                    .Invoke(bone,new object[]{counterAction,target,part,new System.Collections.Generic.List<bool>{false},true,0});
             }
             finally{battle._battleEvent.OnReactiveRollStarted-=starting;battle._battleEvent.OnReactiveRollResolved-=completed;}
             check("integration/goldan pays at counter start",counterRolls>0&&firstStoredBone==0&&bone.AdvanceBone==0);

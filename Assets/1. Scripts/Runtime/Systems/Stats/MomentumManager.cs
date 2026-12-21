@@ -17,6 +17,12 @@ public enum MomentumShiftReason
     Debug
 }
 
+/// <summary>기세 푸시를 받는 쪽이 그 양을 고친다(받는 쪽 시점의 푸시 전 구간을 넘겨준다).</summary>
+public interface IMomentumPushReceivedModifier
+{
+    int ModifyReceivedPush(MomentumState receiverStateBeforePush, int amount);
+}
+
 public readonly struct MomentumShiftResult
 {
     public readonly int Before;
@@ -199,6 +205,14 @@ public class MomentumManager
         if (pusher == null || amount <= 0)
             return new MomentumShiftResult(before, before, 0, reason);
 
+        // 푸시를 받는 쪽의 수정자(아이템 3 버팀 등) — 푸시 적용 전 받는 쪽 시점의 구간으로 판정한다.
+        if (reason != MomentumShiftReason.Debug)
+        {
+            amount = ApplyReceivedPushModifiers(pusher, amount);
+            if (amount <= 0)
+                return new MomentumShiftResult(before, before, 0, reason);
+        }
+
         int signed = IsPlayerSide(pusher) ? amount : -amount;
         CurrentMomentum = Mathf.Clamp(CurrentMomentum + signed, settings.Minimum, settings.Maximum);
         int applied = CurrentMomentum - before;
@@ -229,6 +243,24 @@ public class MomentumManager
         if (value < settings.OverwhelmThreshold)
             return MomentumState.Advantage;
         return MomentumState.Overwhelm;
+    }
+
+    private int ApplyReceivedPushModifiers(Character pusher, int amount)
+    {
+        // 적 쪽 수정자는 아직 없다 — 받는 쪽이 여럿(적 전원)이라 생기면 그때 정한다.
+        if (IsPlayerSide(pusher))
+            return amount;
+        Character receiver = battleContext?.Player;
+        if (receiver?.Mechanics == null)
+            return amount;
+
+        MomentumState receiverState = GetState(receiver);
+        foreach (CombatMechanic mechanic in receiver.Mechanics)
+        {
+            if (mechanic is IMomentumPushReceivedModifier modifier)
+                amount = Mathf.Max(0, modifier.ModifyReceivedPush(receiverState, amount));
+        }
+        return amount;
     }
 
     private bool IsPlayerSide(Character character) =>

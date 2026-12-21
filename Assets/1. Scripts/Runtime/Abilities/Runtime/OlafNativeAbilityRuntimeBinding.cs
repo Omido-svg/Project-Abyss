@@ -176,6 +176,9 @@ namespace ProjectAbyss.Abilities
             var rule=owner.GetMechanic<OlafRulebreakerMechanic>();
             var madness=owner.GetMechanic<OlafMadnessMechanic>();
             int value=Mathf.Max(0,op.Amount);
+            // 12-16 강화 단계별 효과(규칙서 17.3 함성 · 17.4 피를 나눈 형제) — 위력 외 효과 강화는 여기서 읽는다
+            int upgradeLevel=action?.Skill?.Definition!=null
+                ?context.BattleContext?.SkillUpgrades?.GetLevel(action.Skill.Definition)??0:0;
             switch(op.Operation)
             {
                 case OlafNativeOperation.TargetBleedingRandomOneOrTwo:
@@ -238,7 +241,8 @@ namespace ProjectAbyss.Abilities
                     return target!=null&&!target.IsDead;
                 case OlafNativeOperation.FortifyConsumeBleedingForStrength:
                     if(target==null||!rule.TryConsumeBleeding(target,part,2))return false;
-                    return ApplyStatus(context,owner,null,StatusEffectId.Strength,1,1,false);
+                    // 함성 1번째 — 힘 1만큼 1턴 · ② 힘 2턴
+                    return ApplyStatus(context,owner,null,StatusEffectId.Strength,1,upgradeLevel>=2?2:1,false);
                 case OlafNativeOperation.FortifyConsumeBleedingForSwift:
                     if(target==null||!rule.TryConsumeBleeding(target,part,2))return false;
                     return ApplyStatus(context,owner,null,StatusEffectId.Swift,1,2,false);
@@ -247,7 +251,8 @@ namespace ProjectAbyss.Abilities
                             StatusEffectId.Strength)<1 ||
                        StatusEffectFactory.GetNumericTotal(owner,null,
                             StatusEffectId.Swift)<1) return false;
-                    owner.AddPrestige(10);
+                    // 함성 3번째 — 위세 게이지 +10 · ①부터 +15
+                    owner.AddPrestige(upgradeLevel>=1?15:10);
                     return true;
                 case OlafNativeOperation.TargetBleeding:
                     if(target==null||target.IsDead||value==0)return false;
@@ -284,6 +289,9 @@ namespace ProjectAbyss.Abilities
                     return ApplyStatus(context,owner,null,op.StatusId,
                         value,op.Duration,true);
                 case OlafNativeOperation.OwnerStatusImmediate:
+                    // 피를 나눈 형제 재생 5 × 3턴 · ① 6 / ② 7(데이터 Amount = 기본값)
+                    if(action?.Skill?.Definition?.SkillId=="olaf.preparation.blood_oath"&&op.StatusId==StatusEffectId.Regeneration)
+                        value+=upgradeLevel;
                     return ApplyStatus(context,owner,null,op.StatusId,
                         value,op.Duration,false);
                 case OlafNativeOperation.TargetStatusNextTurnIfBleedingAtLeast:

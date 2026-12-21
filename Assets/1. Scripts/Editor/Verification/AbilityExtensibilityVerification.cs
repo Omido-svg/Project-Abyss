@@ -128,7 +128,7 @@ public static class AbilityExtensibilityVerification
         {
             var skill=f.Skill("fixture.postdamage.targets");
             var rule=AbilityRuleAuthoringTemplates.AfterDamageEvaluation("self-reward",AbilityDamageConditionOrigin.RollUsing,new AbilityOperationData{TypeId="resource.block",Amount=3});
-            f.Battle.Abilities.Register(f.Rules(skill,rule));var action=f.Action(skill);action.RolledPower=120;f.Part.SetDebugState(100,100,false,false);
+            f.Battle.Abilities.Register(f.Rules(skill,rule));var action=f.Action(skill);action.RolledPower=200; /* 12-21 — 천명 관통 내성 0.5(6.5 · 11-19) → 피해 100 = 부위 체력 100 */f.Part.SetDebugState(100,100,false,false);
             int before=f.Player.RuntimeStatus.currentBlock;
             var damage=f.Battle.Services.DamageManager.ApplyDamageContext(DamageRequest.FromAction(action,DamageType.SkillPart,false,false,false));
             check("post-damage condition checks enemy part and rewards self",damage.WasWeakened&&f.Player.RuntimeStatus.currentBlock==before+3);
@@ -450,7 +450,7 @@ public static class AbilityExtensibilityVerification
             var a=f.Action(def,h);a.Slot.Skill=skill;int atRoll=-1,tier=-1;bool bloom=false;long id=0;
             Action<BattleReactiveRollEvent> starting=e=>{if(e.Owner==h){atRoll=bone.Bone;tier=bone.CurrentCounterExecution.BoneTier;bloom=bone.CurrentCounterExecution.Bloom;id=bone.CurrentCounterExecution.ExecutionId;}};
             f.Battle._battleEvent.OnReactiveRollStarted+=starting;
-            try{typeof(HifumiMechanic).GetMethod("ResolveCounterSequence",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(bone,new object[]{a,f.Enemy,f.Part,1,true,0});}
+            try{typeof(HifumiMechanic).GetMethod("ResolveCounterSequence",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(bone,new object[]{a,f.Enemy,f.Part,new System.Collections.Generic.List<bool>{false},true,0});}
             finally{f.Battle._battleEvent.OnReactiveRollStarted-=starting;}
             Check("counter condition reads start pool after payment",atRoll>=17&&id>0);
             Check("counter locks tier and bloom from starting resources",tier==4&&bloom);

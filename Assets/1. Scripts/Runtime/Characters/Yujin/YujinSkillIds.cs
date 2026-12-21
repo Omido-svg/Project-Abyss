@@ -66,22 +66,27 @@ public static class YujinSkillIds
     public const string HwanhyeongJeokseol = "yujin.preparation.hwanhyeong.jeokseol";
     public const string HwanhyeongNakil = "yujin.preparation.hwanhyeong.nakil";
 
+    // 활성 풀 = 규칙서 18.3 ~ 18.6 중 구현된 카드(로드아웃 Yujin_TODO_Loadout + 고정 환형 — Phase E Y-06).
+    // 규칙서에 없는 옛 카드(한 발 물러서다 · 그림자 속으로 · 흔들어놓다 · 약점을 캐내다 · 빌려 쓰다 · 모두를 노리다 · 환형 수비)는
+    // 상수만 남기고 풀에서 뺐다(12-21).
+    // 규칙서에 있지만 아직 미구현: 평타 「눈속임」 · 「보이지 않는 손」 / 결투 「무명」 · 「누군가의 칼」 · 「춘추필법」 · 「퍼져 가는 공포」 /
+    // 도사림 「연마」 — 구현하면 여기와 로드아웃에 같이 넣는다.
     public static readonly string[] CanonicalNormal =
     {
-        BackgroundCheck, CatchBreath, LedgerCleanup, StepBack, Aim,
+        BackgroundCheck, CatchBreath, LedgerCleanup, Aim,
         ConfirmKill, FamiliarHand, AceInTheHole, Wanted
     };
 
     public static readonly string[] CanonicalDuel =
     {
-        ContractTarget, BrutalFinish, DesignateTarget, IntoShadows, ShakeUp,
-        CutThroat, SpreadRumor, ProbeWeakness, BlockRetreat, BorrowWeapon,
-        Trap, Deadline, AllTargets, Period, AdvanceTiming, FinishIt
+        ContractTarget, BrutalFinish, DesignateTarget,
+        CutThroat, SpreadRumor, BlockRetreat,
+        Trap, Deadline, Period, AdvanceTiming, FinishIt
     };
 
     public static readonly string[] CanonicalPreparation =
     {
-        Crouch, Read, AdvancePay, HwanhyeongAttack, HwanhyeongDefense,
+        Crouch, Read, AdvancePay, HwanhyeongAttack,
         WaitChance, HoldBreath, Sharpen
     };
 

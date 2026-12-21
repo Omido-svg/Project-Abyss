@@ -51,7 +51,7 @@ public static class RunItemFirstBatchVerification
         try
         {
             // ── 등록 ──
-            Check("R1 구현 23종", RunItemEffects.ImplementedCount == 23);
+            Check("R1 구현 23종 이상(둘째 묶음부터 늘어남)", RunItemEffects.ImplementedCount >= 23);
             bool allInCatalog = true, combatOk = true, runOk = true;
             foreach (string id in CombatIds)
             {
@@ -116,6 +116,18 @@ public static class RunItemFirstBatchVerification
             buySelf.Reset(1000, 1);
             service.TryBuyItem(buySelf, Make(RunItemIds.MerchantBonus), economy);
             Check("G7 상인의 덤 자신을 살 때는 환급 없음(1000 − 550)", buySelf.Gold == 450);
+            // 12-16 — 85 상인의 덤은 증강 매대 구매도 환급
+            var augBuy = new RunProgressionState();
+            augBuy.Reset(1000, 1);
+            augBuy.Inventory.Acquire(Make(RunItemIds.MerchantBonus));
+            var augShop = new RunAugmentShop(1221);
+            augShop.Open();
+            int augSlot = -1;
+            for (int i = 0; i < augShop.Slots.Count && augSlot < 0; i++)
+                if (augShop.Slots[i] != null) augSlot = i;
+            int augPrice = augSlot >= 0 ? augShop.GetPrice(augShop.Slots[augSlot], augBuy) : -1;
+            bool augBought = augSlot >= 0 && augShop.TryBuy(augSlot, augBuy, out _);
+            Check("G7b 상인의 덤 증강 매대 구매도 +50", augBought && augBuy.Gold == 1000 - augPrice + 50);
             Check("G8 매대 확장 +1", RunItemRunEffects.ShopSlotBonus(state) == 0 &&
                   RunItemRunEffects.ShopSlotBonus(StateWith(Make(RunItemIds.ShelfExtension))) == 1);
 

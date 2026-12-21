@@ -123,6 +123,28 @@ public static class CombatRulesVerification
             ctx.TurnStartEffects.Drain();
             Check("S04 활성 해제는 예약 유지", YujinStealthStatus.IsHidden(left));
             Check("T01 파괴 부위 조준 금지", !AITargetSelector.ShouldIncludeBrokenTargets(attack));
+            // 12-21 천부 · 적설 — 두 번째 조준이 없으면 사슬이 안 걸리고 감도 소비하지 않는다(18.4)
+            mech.SetWeaponForVerification(YujinWeaponType.Jeokseol);
+            var otherPart = target.BodyParts.First(p => p != targetPart && !p.IsBroken);
+            var giftSolo = new BattleAction { Slot = new ActionSlot { Owner = y, Part = left, Skill = duel,
+                TargetCharacter = target, TargetPart = targetPart } };
+            var giftPair = new BattleAction { Slot = new ActionSlot { Owner = y, Part = left, Skill = duel,
+                TargetCharacter = target, TargetPart = targetPart, SecondaryTargetPart = otherPart } };
+            Check("C01 적설 천부 두 번째 조준 없음 = 사슬 불가(감 보존)", !mech.CanBindCheonbuChain(giftSolo));
+            Check("C02 적설 천부 두 번째 조준 있음 = 사슬 가능", mech.CanBindCheonbuChain(giftPair));
+            // 12-16 천명 2묶음(18.1 · 18.4) — 표식 규칙값
+            var mr = mech.MarkRules;
+            Check("YM01 백우 적중 바 +5 · 흐트러짐 +20 · 발화 흐트러짐 100",
+                mr.BaekuHitMomentum == 5 && mr.BaekuHitStagger == 20 && mr.BaekuIgnitionStagger == 100);
+            Check("YM02 낙일 발화 44 · 공명 +44 · 적설 공명 쇠약 2",
+                mr.NakilIgnitionDamage == 44 && mr.ResonanceNakilExtraDamage == 44 && mr.ResonanceWeakness == 2);
+            mech.SetWeaponForVerification(YujinWeaponType.Nakil);
+            target.ClearBlock();
+            // 표식이 쌓인 targetPart는 뒤 Y05(표식 전이)가 쓴다 — 발화 확인은 다른 부위에서
+            otherPart.SetDebugState(100, 100, false, false);
+            mech.GrantMark(target, otherPart, YujinMechanic.MarkIgnitionThreshold);
+            Check("YM03 낙일 표식 발화 = 부위 확정 피해 44 hp=" + otherPart.PartHP, Mathf.Approximately(otherPart.PartHP, 56f));
+            otherPart.SetDebugState(100, 100, false, false);
             mech.SetWeaponForVerification(YujinWeaponType.Nakil);
             var action = new BattleAction { Slot = new ActionSlot { Owner = y, Part = left, Skill = attack,
                 TargetCharacter = target, TargetPart = targetPart } };

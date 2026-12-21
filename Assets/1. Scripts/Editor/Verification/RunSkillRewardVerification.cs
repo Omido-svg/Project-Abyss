@@ -67,6 +67,11 @@ public static class RunSkillRewardVerification
                 offer[1].ActionType == ActionType.Duel &&
                 offer[2].ActionType == ActionType.Preparation);
 
+            // R1b — 70 보상 확장: 3장 뒤에 무작위 라인 1장(이미 나온 카드 제외) → 4택 1
+            var wide = RunSkillRewardService.CreateOffer(loadout, new System.Random(1), 1);
+            Check("R1b 보상 확장 4장 · 넷째는 앞 3장과 다른 카드",
+                wide.Count == 4 && !wide.GetRange(0, 3).Contains(wide[3]));
+
             // R2 — 고정 스킬(환형)은 후보가 아니다 · 공용 도사림은 후보다
             var prep = RunSkillRewardService.GetCandidates(loadout, ActionType.Preparation);
             Check("R2 고정 스킬 제외 · 공용 도사림 포함",

@@ -253,6 +253,38 @@ public sealed class HifumiMechanic :
     public bool EngraveCounterEnabled =>
         EngraveStage <= 1 || EngraveBranch != HifumiEngraveBranch.Victory;
 
+    // ── 12-21 일자상전 성장 · 단계 보상(규칙서 19.5) ──
+    // 굴림별 기본위력 15 / 12 / 13 / 11(1굴림 15는 곡선 예외) — 카드 BasePower(15) 대비 차이로 적용한다.
+    private static readonly int[] EngraveRollBasePower = { 15, 12, 13, 11 };
+    public static int EngraveRollBaseDelta(int exchangeIndex) =>
+        exchangeIndex <= 0 || exchangeIndex >= EngraveRollBasePower.Length
+            ? 0
+            : EngraveRollBasePower[exchangeIndex] - EngraveRollBasePower[0];
+
+    /// <summary>다음 단계로 가는 임계치 — 2굴림 8 · 3굴림 12 · 4굴림 18 / 강화 ① 6 · 9 · 14 / ② 5 · 8 · 12. 4단계 = 0(더 없음).</summary>
+    public static int EngraveThreshold(int stage, int upgradeLevel) => stage switch
+    {
+        1 => upgradeLevel >= 2 ? 5 : upgradeLevel == 1 ? 6 : 8,
+        2 => upgradeLevel >= 2 ? 8 : upgradeLevel == 1 ? 9 : 12,
+        3 => upgradeLevel >= 2 ? 12 : upgradeLevel == 1 ? 14 : 18,
+        _ => 0
+    };
+
+    private int EngraveUpgradeLevel =>
+        battleContext?.SkillUpgrades?.GetLevel(HifumiSkillIds.EngraveBody) ?? 0;
+    public int CurrentEngraveThreshold => EngraveThreshold(EngraveStage, EngraveUpgradeLevel);
+
+    // 이번 합에서 일자상전이 이긴 · 진 교환 수(행동별) · 4단계 패배 축 1패 핏값(이번 합 동안)
+    private readonly Dictionary<long, (int wins, int losses)> engraveClashTally = new();
+    private readonly Dictionary<long, int> engraveClashBloodPrice = new();
+    public const int EngraveVictoryStage2AllWinAdvance = 40;
+    public const int EngraveVictoryStage3WinAdvance = 20;
+    public const int EngraveVictoryStage4WinAdvance = 25;
+    public const int EngraveDefeatStage2LossBone = 20;
+    public const int EngraveDefeatStage3LossBone = 25;
+    public const int EngraveDefeatStage4FirstLossBloodPrice = 10;
+    public const int EngraveDefeatStage4LossBone = 30;
+
     public int RaiseStakePowerBonus => raiseStakePowerBonus;
     public int RaiseStakeEnergyIncrease => raiseStakeEnergyIncrease;
     public bool RaiseStakeLocked => raiseStakeEnergyIncrease >= 4;
@@ -288,6 +320,11 @@ public sealed class HifumiMechanic :
             () => battleEvent.OnTurnEnd += OnTurnEnd,
             () => battleEvent.OnTurnEnd -= OnTurnEnd,
             "OnTurnEnd");
+
+        SubscribeToBattleEvent(
+            () => battleEvent.OnBattleEnded += OnBattleEndedEngraveGrowth,
+            () => battleEvent.OnBattleEnded -= OnBattleEndedEngraveGrowth,
+            "OnBattleEnded");
 
         SubscribeToBattleEvent(
             () => battleEvent.OnActionStart += OnActionStart,
@@ -1230,8 +1267,11 @@ public sealed class HifumiMechanic :
             !exchange.IsTie &&
             skillId == HifumiSkillIds.EngraveBody)
         {
+            bool engraveWon = exchange.WinnerAction == myAction;
             EngraveProgress?.RecordExchangeOutcome(
-                exchange.WinnerAction == myAction);
+                engraveWon,
+                CurrentEngraveThreshold);
+            ApplyEngraveExchangeReward(myAction, engraveWon);
         }
 
         if (!exchange.IsOneSided &&
@@ -1342,6 +1382,9 @@ public sealed class HifumiMechanic :
             clash,
             myAction);
 
+        int engraveExtraCounters =
+            ResolveEngraveClashEnd(myAction);
+
         catastropheCounterBonusByAction.TryGetValue(
             myAction.ActionId,
             out HashSet<int> catastropheExchanges);
@@ -1381,6 +1424,10 @@ public sealed class HifumiMechanic :
             counterPool.AddRange(counterPool.ToArray());
         }
 
+        // 12-21 §19.5 일자상전 패배 축 전패 — 반격 굴림 +1(일반 반격)
+        for (int i = 0; i < engraveExtraCounters; i++)
+            counterPool.Add(false);
+
         if (counterPool.Count <= 0)
             return;
 
@@ -1409,6 +1456,97 @@ public sealed class HifumiMechanic :
             ResolveCounterSequence(myAction,target,targetPart,counterPool,
                 applyTaggedSkillReward:taggedLosses>0,
                 counterPowerBonus:counterPowerBonus);
+    }
+
+    /// <summary>12-21 §19.5 일자상전 단계 보상 — 교환 하나가 끝날 때(합 · 무승부 · 일방 제외).</summary>
+    private void ApplyEngraveExchangeReward(BattleAction myAction, bool won)
+    {
+        if (myAction == null || EngraveStage < 2)
+            return;
+
+        engraveClashTally.TryGetValue(myAction.ActionId, out var tally);
+        tally = won ? (tally.wins + 1, tally.losses) : (tally.wins, tally.losses + 1);
+        engraveClashTally[myAction.ActionId] = tally;
+
+        if (EngraveBranch == HifumiEngraveBranch.Victory)
+        {
+            if (!won) return;
+            if (EngraveStage == 3) AddAdvanceBone(EngraveVictoryStage3WinAdvance);
+            else if (EngraveStage >= 4) AddAdvanceBone(EngraveVictoryStage4WinAdvance);
+            return;
+        }
+
+        if (EngraveBranch != HifumiEngraveBranch.Defeat || won)
+            return;
+
+        int loss = tally.losses;
+        switch (EngraveStage)
+        {
+            case 2:
+                AddBone(EngraveDefeatStage2LossBone);
+                break;
+            case 3:
+                if (loss <= 2) AddBone(EngraveDefeatStage3LossBone);
+                break;
+            default:
+                if (loss == 1)
+                {
+                    // 이번 합 동안만 — 합 종료시 되돌린다
+                    GrantBloodPriceForTurn(EngraveDefeatStage4FirstLossBloodPrice);
+                    engraveClashBloodPrice[myAction.ActionId] = EngraveDefeatStage4FirstLossBloodPrice;
+                }
+                else if (loss <= 3)
+                {
+                    AddBone(EngraveDefeatStage4LossBone);
+                }
+                break;
+        }
+    }
+
+    /// <summary>
+    /// 12-21 §19.5 일자상전 합 종료 — 승리 축 2단계 전승 가불 40 · 4단계 1패 핏값 회수 ·
+    /// 패배 축 전패(3단계 3패 · 4단계 4패)면 반격 굴림 +1(반환값).
+    /// </summary>
+    private int ResolveEngraveClashEnd(BattleAction myAction)
+    {
+        if (myAction == null)
+            return 0;
+
+        engraveClashTally.TryGetValue(myAction.ActionId, out var tally);
+        engraveClashTally.Remove(myAction.ActionId);
+        if (engraveClashBloodPrice.TryGetValue(myAction.ActionId, out int price))
+        {
+            bloodPriceThisTurn = Mathf.Max(0, bloodPriceThisTurn - price);
+            engraveClashBloodPrice.Remove(myAction.ActionId);
+        }
+
+        if (myAction.Skill?.Definition?.SkillId != HifumiSkillIds.EngraveBody || EngraveStage < 2)
+            return 0;
+
+        int rolls = EngraveRollCount;
+        if (EngraveBranch == HifumiEngraveBranch.Victory)
+        {
+            if (EngraveStage == 2 && tally.wins >= rolls)
+                AddAdvanceBone(EngraveVictoryStage2AllWinAdvance);
+            return 0;
+        }
+
+        if (EngraveBranch == HifumiEngraveBranch.Defeat &&
+            EngraveStage >= 3 &&
+            tally.losses >= rolls)
+            return 1;
+
+        return 0;
+    }
+
+    /// <summary>12-21 §19.5 — 성장은 전투 밖에서. 전투가 끝나면 확정 축이 임계치에 닿았는지 보고 한 단계 오른다.</summary>
+    private void OnBattleEndedEngraveGrowth()
+    {
+        int threshold = CurrentEngraveThreshold;
+        if (threshold > 0)
+            EngraveProgress?.TryAdvance(threshold, threshold);
+        engraveClashTally.Clear();
+        engraveClashBloodPrice.Clear();
     }
 
     private void ApplyEngraveStage4CompleteBlock(

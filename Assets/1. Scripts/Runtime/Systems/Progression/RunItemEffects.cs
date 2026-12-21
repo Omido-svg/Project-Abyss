@@ -37,6 +37,25 @@ public static class RunItemEffects
             [RunItemIds.LastBreath] = () => new MechanicItemEffect(() => new ItemKillHealMechanic(10)),
             [RunItemIds.Spoils] = () => new MechanicItemEffect(() => new ItemPartBreakHealMechanic(15)),
             [RunItemIds.FirstBlood] = () => new MechanicItemEffect(() => new ItemFirstWeakenHealMechanic(15)),
+            // 둘째 묶음(12-21) — 1티어 · 시점 = 명세 「아이템 목록」 비고 「시점 —」
+            [RunItemIds.GritTeeth] = () => new MechanicItemEffect(() => new ItemLastStandProtectionMechanic(2, 1)),
+            [RunItemIds.Endure] = () => new MechanicItemEffect(() => new ItemPushResistMechanic(3)),
+            [RunItemIds.Foothold] = () => new MechanicItemEffect(() => new ItemBalanceFervorMechanic(2)),
+            [RunItemIds.HeavyHand] = () => new MechanicItemEffect(() => new ItemFlatStaggerDamageMechanic(4)),
+            [RunItemIds.StandingGround] = () => new MechanicItemEffect(() => new ItemBalanceDuelRollMechanic(1)),
+            [RunItemIds.SpareHand] = () => new EquipLimitItemEffect(ActionType.NormalAttack, 1),
+            [RunItemIds.DeepWound] = () => new MechanicItemEffect(() => new ItemWeakenEnemyStaggerMechanic(30)),
+            [RunItemIds.EvenBreath] = () => new MechanicItemEffect(() => new ItemTurnEndStaggerRecoverMechanic(5)),
+            [RunItemIds.FirstDuel] = () => new MechanicItemEffect(() => new ItemFirstDuelVictoryPushMechanic(15)),
+            // 셋째 묶음(12-21) — 2티어
+            [RunItemIds.FourthDuel] = () => new EquipLimitItemEffect(ActionType.Duel, 1),
+            [RunItemIds.FifthHand] = () => new EquipLimitItemEffect(ActionType.Preparation, 1),
+            [RunItemIds.MomentumPrice] = () => new MechanicItemEffect(() => new ItemOverwhelmTurnEndBlockMechanic(20)),
+            [RunItemIds.TradeOff] = () => new MechanicItemEffect(() => new ItemSelfWeakenProtectionMechanic(4, 2)),
+            [RunItemIds.PartHunt] = () => new MechanicItemEffect(() => new ItemWeakenEnemyNextTurnWeaknessMechanic(1, 1)),
+            [RunItemIds.Riposte] = () => new MechanicItemEffect(() => new ItemSelfWeakenNextTurnRollMechanic(2)),
+            [RunItemIds.DesperateBlade] = () => new MechanicItemEffect(() => new ItemLastStandTurnRollMechanic(2)),
+            [RunItemIds.TasteOfDuel] = () => new MechanicItemEffect(() => new ItemDuelClashWinSwiftMechanic(1)),
         };
 
     // 전투 밖(런) 효과만 있는 아이템 — 효과는 런 코드가 Count(inventory, id)로 묻는다.
@@ -46,6 +65,8 @@ public static class RunItemEffects
             RunItemIds.ThickHide, RunItemIds.CatchBreath, RunItemIds.LootPouch, RunItemIds.Bounty,
             RunItemIds.MerchantBonus, RunItemIds.Interest, RunItemIds.Junkdealer, RunItemIds.Regular,
             RunItemIds.Haggle, RunItemIds.VipCard, RunItemIds.ShelfExtension,
+            RunItemIds.Repairer, RunItemIds.SkilledHand, RunItemIds.RewardExpansion,   // 둘째 묶음(12-21)
+            RunItemIds.SecondLook,
         };
 
     public static bool IsImplemented(string itemId) =>
@@ -150,6 +171,23 @@ public sealed class RunItemApplier : CharacterItem
 public static class RunItemIds
 {
     public const string FirstMove = "item.common.001";        // 첫 수
+    public const string GritTeeth = "item.common.002";        // 이를 악물다
+    public const string Endure = "item.common.003";           // 버팀
+    public const string HeavyHand = "item.common.011";        // 무거운 손
+    public const string EvenBreath = "item.common.013";       // 고른 숨
+    public const string Foothold = "item.common.081";         // 발 디딤
+    public const string StandingGround = "item.common.095";   // 맞선 자리
+    public const string SpareHand = "item.common.110";        // 여분의 손
+    public const string DeepWound = "item.common.152";        // 깊은 상처
+    public const string FirstDuel = "item.common.158";        // 첫 맞대결
+    public const string MomentumPrice = "item.common.006";    // 기세의 값
+    public const string FifthHand = "item.common.048";        // 다섯 번째 손
+    public const string FourthDuel = "item.common.078";       // 네 번째 결투
+    public const string TradeOff = "item.common.082";         // 맞바꾸기
+    public const string PartHunt = "item.common.090";         // 부위 사냥
+    public const string Riposte = "item.common.091";          // 역습
+    public const string TasteOfDuel = "item.common.092";      // 결투의 맛
+    public const string DesperateBlade = "item.common.096";   // 발악의 칼날
     public const string FirmResolve = "item.common.012";      // 굳은 심지
     public const string Initiative = "item.common.014";       // 기선 제압
     public const string Spoils = "item.common.025";           // 전리
@@ -171,6 +209,10 @@ public static class RunItemIds
     public const string Junkdealer = "item.common.101";       // 고물상
     public const string Interest = "item.common.103";         // 이자
     public const string ShelfExtension = "item.common.104";   // 매대 확장
+    public const string Repairer = "item.common.111";         // 수선공
+    public const string RewardExpansion = "item.common.070";  // 보상 확장(가칭)
+    public const string SecondLook = "item.common.108";       // 다시 보기
+    public const string SkilledHand = "item.common.153";      // 노련한 손
     public const string VipCard = "item.common.164";          // VIP 카드
 }
 
@@ -191,6 +233,8 @@ public static class RunItemRunEffects
     public const int HagglePercent = 10;
     public const int VipPercent = 50;
     public const int ShelfExtensionSlots = 1;
+    public const int RepairerExtraParts = 1;
+    public const int SkilledHandHeal = 30;
 
     private static bool Has(RunProgressionState state, string id) =>
         state != null && RunItemEffects.Owns(state.Inventory, id);
@@ -237,6 +281,17 @@ public static class RunItemRunEffects
     public static int ShopEntryInterest(RunProgressionState state) =>
         !Has(state, RunItemIds.Interest) ? 0 :
         Math.Min(InterestMaximum, Math.Max(0, state.Gold) * InterestPercent / 100);
+
+    public static int MaintenanceExtraParts(RunProgressionState state) =>
+        Has(state, RunItemIds.Repairer) ? RepairerExtraParts : 0;
+
+    public static bool HasBossOfferReroll(RunProgressionState state) => Has(state, RunItemIds.SecondLook);
+
+    public static int SkillRewardExtraLines(RunProgressionState state) =>
+        Has(state, RunItemIds.RewardExpansion) ? 1 : 0;
+
+    public static int SkillUpgradeHeal(RunProgressionState state) =>
+        Has(state, RunItemIds.SkilledHand) ? SkilledHandHeal : 0;
 
     public static int VictoryHeal(RunProgressionState state) =>
         Has(state, RunItemIds.CatchBreath) ? CatchBreathHeal : 0;
@@ -478,5 +533,385 @@ public sealed class ItemFirstWeakenHealMechanic : CombatMechanic
             return;
         used = true;
         owner.RestoreCurrentHP(amount);
+    }
+}
+
+// ---------------- 전투 효과 (둘째 묶음 · 1티어 · 12-21) ----------------
+
+/// <summary>110 여분의 손 — 그 라인 장착 칸 +N(전투 빌드 때 적용 → 다음 전투부터).</summary>
+public sealed class EquipLimitItemEffect : RunItemEffect
+{
+    private readonly ActionType line;
+    private readonly int amount;
+    public EquipLimitItemEffect(ActionType line, int amount) { this.line = line; this.amount = amount; }
+
+    public override int ModifySkillEquipLimit(Character owner, ActionType actionType, int currentLimit) =>
+        actionType == line ? currentLimit + amount : currentLimit;
+}
+
+/// <summary>2 이를 악물다 — 턴 종료 정산 때 최종 기세가 짓눌림이면 다음 턴 시작에 보호 N / T턴.</summary>
+public sealed class ItemLastStandProtectionMechanic : CombatMechanic
+{
+    private readonly int value;
+    private readonly int duration;
+    private bool reserved;
+    public ItemLastStandProtectionMechanic(int value, int duration) { this.value = value; this.duration = duration; }
+    public override string MechanicName => "Item / Grit Teeth";
+
+    public override void OnRegister()
+    {
+        reserved = false;
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnEnd += HandleTurnEnd,
+            () => battleEvent.OnTurnEnd -= HandleTurnEnd,
+            "OnTurnEnd");
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnStart += HandleTurnStart,
+            () => battleEvent.OnTurnStart -= HandleTurnStart,
+            "OnTurnStart");
+    }
+
+    // OnTurnEnd는 기세 바 리셋(다음 턴 BeginTurn) 전에 온다 — 리셋 전 위치로 본다(2.2).
+    private void HandleTurnEnd(int turn)
+    {
+        if (owner == null || owner.IsDead) return;
+        MomentumManager momentum = battleContext?.ResolveMomentumManager();
+        if (momentum != null && momentum.GetState(owner) == MomentumState.LastStand)
+            reserved = true;
+    }
+
+    private void HandleTurnStart(int turn)
+    {
+        if (!reserved) return;
+        reserved = false;
+        if (owner == null || owner.IsDead) return;
+        StatusEffect status = StatusEffectFactory.CreateCanonical0922(StatusEffectId.Protection, value, duration);
+        if (status != null)
+            battleContext?.EffectResolver?.ApplyCharacterStatus(EffectRequest.CharacterStatus(owner, owner, status));
+    }
+}
+
+/// <summary>3 버팀 — 푸시 적용 전 바가 열세 · 짓눌림 구간이면 받는 푸시 −N(최소 0, 교환마다).</summary>
+public sealed class ItemPushResistMechanic : CombatMechanic, IMomentumPushReceivedModifier
+{
+    private readonly int amount;
+    public ItemPushResistMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Endure";
+
+    public int ModifyReceivedPush(MomentumState receiverStateBeforePush, int push) =>
+        receiverStateBeforePush == MomentumState.Disadvantage || receiverStateBeforePush == MomentumState.LastStand
+            ? Mathf.Max(0, push - amount)
+            : push;
+}
+
+/// <summary>81 발 디딤 — 턴 종료 고조 적립 때 최종 기세가 중립이면 칸 +N.</summary>
+public sealed class ItemBalanceFervorMechanic : CombatMechanic, IFervorTurnEndGainModifier
+{
+    private readonly int amount;
+    public ItemBalanceFervorMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Foothold";
+
+    public int ModifyTurnEndFervorGain(MomentumState finalState, int currentGain) =>
+        finalState == MomentumState.Balance ? currentGain + amount : currentGain;
+}
+
+/// <summary>11 무거운 손 — 적중한 타격의 흐트러짐 피해 +N(타입 내성 적용 전). 표식 발화 · 출혈 등 타격이 아닌 피해는 이 경로를 타지 않는다.</summary>
+public sealed class ItemFlatStaggerDamageMechanic : CombatMechanic, IAdditionalStaggerDamageProvider
+{
+    private readonly int amount;
+    public ItemFlatStaggerDamageMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Heavy Hand";
+
+    public int GetAdditionalStaggerDamage(BattleAction action, Character target) =>
+        action != null && action.Owner == owner && target != null && target != owner ? amount : 0;
+}
+
+/// <summary>95 맞선 자리 — 결투 굴림 위력 계산 때 그 시점의 바가 중립이면 +N(합 처리 중 실시간 위치).</summary>
+public sealed class ItemBalanceDuelRollMechanic : CombatMechanic
+{
+    private readonly int amount;
+    public ItemBalanceDuelRollMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Standing Ground";
+
+    public override int ModifyRoll(BattleAction action, int roll)
+    {
+        if (action == null || action.Owner != owner || action.ActionType != ActionType.Duel)
+            return roll;
+        MomentumManager momentum = battleContext?.ResolveMomentumManager();
+        return momentum != null && momentum.GetState(owner) == MomentumState.Balance ? roll + amount : roll;
+    }
+}
+
+/// <summary>152 깊은 상처 — 적 부위를 정상 → 약화로 만들면 그 적 흐트러짐 −N(흐트러짐 피해 · 방어도 무시, 0이면 바로 창).</summary>
+public sealed class ItemWeakenEnemyStaggerMechanic : CombatMechanic
+{
+    private readonly int amount;
+    public ItemWeakenEnemyStaggerMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Deep Wound";
+
+    public override void OnRegister()
+    {
+        SubscribeToBattleEvent(
+            () => battleEvent.OnBodyPartWeakenResolved += HandleWeaken,
+            () => battleEvent.OnBodyPartWeakenResolved -= HandleWeaken,
+            "OnBodyPartWeakenResolved");
+    }
+
+    private void HandleWeaken(BodyPartWeakenEventContext context)
+    {
+        if (context == null || context.Source != owner || context.Target == null ||
+            context.Target == owner || context.Target.IsDead || owner.IsDead)
+            return;
+        context.Target.GetMechanic<StaggerGaugeMechanic>()?.SacrificeGauge(amount);
+    }
+}
+
+/// <summary>13 고른 숨 — 턴 종료 처리 때(상태 정산 뒤) 흐트러짐 +N. 흐트러진(창 열림) 동안은 회복하지 않는다.</summary>
+public sealed class ItemTurnEndStaggerRecoverMechanic : CombatMechanic
+{
+    private readonly int amount;
+    public ItemTurnEndStaggerRecoverMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Even Breath";
+
+    public override void OnRegister()
+    {
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnEnd += HandleTurnEnd,
+            () => battleEvent.OnTurnEnd -= HandleTurnEnd,
+            "OnTurnEnd");
+    }
+
+    private void HandleTurnEnd(int turn)
+    {
+        if (owner == null || owner.IsDead) return;
+        owner.GetMechanic<StaggerGaugeMechanic>()?.Recover(amount);   // 창이 열려 있으면 Recover가 무시한다
+    }
+}
+
+/// <summary>158 첫 맞대결 — 전투에서 처음 결투 대 결투 교환을 이기면 바 +N(전투당 1회, 일반 푸시와 따로).</summary>
+public sealed class ItemFirstDuelVictoryPushMechanic : CombatMechanic
+{
+    private readonly int amount;
+    private bool used;
+    public ItemFirstDuelVictoryPushMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / First Duel";
+
+    public override void OnRegister()
+    {
+        used = false;
+        SubscribeToBattleEvent(
+            () => battleEvent.OnExchangeResolved += HandleExchange,
+            () => battleEvent.OnExchangeResolved -= HandleExchange,
+            "OnExchangeResolved");
+    }
+
+    private void HandleExchange(ClashExchangeResult exchange)
+    {
+        if (used || exchange == null || !exchange.IsDuelExchange || exchange.IsTie || exchange.WasCancelled ||
+            exchange.IsContentError || exchange.WinnerAction?.Owner != owner || owner.IsDead)
+            return;
+        used = true;
+        battleContext?.ResolveMomentumManager()?.ApplySkillShift(owner, amount);
+    }
+}
+
+// ---------------- 전투 효과 (셋째 묶음 · 2티어 · 12-21) ----------------
+
+/// <summary>상태 하나를 걸어 주는 작은 도움(효과 해석기 경유 — 면역 · 수정자를 그대로 탄다).</summary>
+internal static class ItemStatus
+{
+    public static void Apply(BattleContext context, Character source, Character target, StatusEffectId id, int value, int duration)
+    {
+        if (context == null || target == null || target.IsDead) return;
+        StatusEffect status = StatusEffectFactory.CreateCanonical0922(id, value, duration);
+        if (status != null)
+            context.EffectResolver?.ApplyCharacterStatus(EffectRequest.CharacterStatus(source, target, status));
+    }
+}
+
+/// <summary>6 기세의 값 — 턴 종료 정산 때 최종 기세가 짓누름이면 방어도 +N(바 리셋 전 위치).</summary>
+public sealed class ItemOverwhelmTurnEndBlockMechanic : CombatMechanic
+{
+    private readonly int amount;
+    public ItemOverwhelmTurnEndBlockMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Momentum Price";
+
+    public override void OnRegister()
+    {
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnEnd += HandleTurnEnd,
+            () => battleEvent.OnTurnEnd -= HandleTurnEnd,
+            "OnTurnEnd");
+    }
+
+    private void HandleTurnEnd(int turn)
+    {
+        if (owner == null || owner.IsDead) return;
+        if (battleContext?.ResolveMomentumManager()?.GetState(owner) == MomentumState.Overwhelm)
+            owner.AddBlock(amount);
+    }
+}
+
+/// <summary>82 맞바꾸기 — 자기 부위가 정상 → 약화가 될 때마다 보호 N / T턴(이번 턴 포함).</summary>
+public sealed class ItemSelfWeakenProtectionMechanic : CombatMechanic
+{
+    private readonly int value;
+    private readonly int duration;
+    public ItemSelfWeakenProtectionMechanic(int value, int duration) { this.value = value; this.duration = duration; }
+    public override string MechanicName => "Item / Trade Off";
+
+    public override void OnRegister()
+    {
+        SubscribeToBattleEvent(
+            () => battleEvent.OnBodyPartWeakenResolved += HandleWeaken,
+            () => battleEvent.OnBodyPartWeakenResolved -= HandleWeaken,
+            "OnBodyPartWeakenResolved");
+    }
+
+    private void HandleWeaken(BodyPartWeakenEventContext context)
+    {
+        if (context == null || context.Target != owner || owner.IsDead) return;
+        ItemStatus.Apply(battleContext, owner, owner, StatusEffectId.Protection, value, duration);
+    }
+}
+
+/// <summary>90 부위 사냥 — 적 부위를 약화하면 그 적에게 쇠약 N / T턴을 다음 턴(0단계)으로 예약.</summary>
+public sealed class ItemWeakenEnemyNextTurnWeaknessMechanic : CombatMechanic
+{
+    private readonly int value;
+    private readonly int duration;
+    private readonly List<Character> reserved = new();
+    public ItemWeakenEnemyNextTurnWeaknessMechanic(int value, int duration) { this.value = value; this.duration = duration; }
+    public override string MechanicName => "Item / Part Hunt";
+
+    public override void OnRegister()
+    {
+        reserved.Clear();
+        SubscribeToBattleEvent(
+            () => battleEvent.OnBodyPartWeakenResolved += HandleWeaken,
+            () => battleEvent.OnBodyPartWeakenResolved -= HandleWeaken,
+            "OnBodyPartWeakenResolved");
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnStart += HandleTurnStart,
+            () => battleEvent.OnTurnStart -= HandleTurnStart,
+            "OnTurnStart");
+    }
+
+    private void HandleWeaken(BodyPartWeakenEventContext context)
+    {
+        if (context == null || context.Source != owner || context.Target == null ||
+            context.Target == owner || owner.IsDead)
+            return;
+        reserved.Add(context.Target);   // 한 턴에 여러 부위를 약화하면 그만큼 예약(쇠약은 상태 규칙대로 합쳐진다)
+    }
+
+    private void HandleTurnStart(int turn)
+    {
+        if (reserved.Count == 0) return;
+        var targets = new List<Character>(reserved);
+        reserved.Clear();
+        if (owner == null || owner.IsDead) return;
+        foreach (Character target in targets)
+            ItemStatus.Apply(battleContext, owner, target, StatusEffectId.Weakness, value, duration);
+    }
+}
+
+/// <summary>91 역습 — 자기 부위가 정상 → 약화가 되면 다음 턴 내 모든 굴림 위력 +N(1턴).</summary>
+public sealed class ItemSelfWeakenNextTurnRollMechanic : CombatMechanic
+{
+    private readonly int amount;
+    private int currentTurn;
+    private int reservedTurn = -1;
+    public ItemSelfWeakenNextTurnRollMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Riposte";
+
+    public override void OnRegister()
+    {
+        currentTurn = 0;
+        reservedTurn = -1;
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnStart += HandleTurnStart,
+            () => battleEvent.OnTurnStart -= HandleTurnStart,
+            "OnTurnStart");
+        SubscribeToBattleEvent(
+            () => battleEvent.OnBodyPartWeakenResolved += HandleWeaken,
+            () => battleEvent.OnBodyPartWeakenResolved -= HandleWeaken,
+            "OnBodyPartWeakenResolved");
+    }
+
+    private void HandleTurnStart(int turn) => currentTurn = turn;
+
+    private void HandleWeaken(BodyPartWeakenEventContext context)
+    {
+        if (context == null || context.Target != owner || owner.IsDead) return;
+        reservedTurn = currentTurn + 1;
+    }
+
+    public override int ModifyRoll(BattleAction action, int roll) =>
+        action != null && action.Owner == owner && currentTurn == reservedTurn ? roll + amount : roll;
+}
+
+/// <summary>96 발악의 칼날 — 지난 턴 최종 기세가 짓눌림이면 이번 턴 내 모든 굴림 위력 +N(반격 굴림 포함 · 턴 시작에 판정).</summary>
+public sealed class ItemLastStandTurnRollMechanic : CombatMechanic
+{
+    private readonly int amount;
+    private bool active;
+    public ItemLastStandTurnRollMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Desperate Blade";
+
+    public override void OnRegister()
+    {
+        active = false;
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnStart += HandleTurnStart,
+            () => battleEvent.OnTurnStart -= HandleTurnStart,
+            "OnTurnStart");
+    }
+
+    // OnTurnStart는 MomentumManager.BeginTurn 뒤에 온다 — 지난 턴 최종 위치 스냅샷은 지워지지 않는다.
+    private void HandleTurnStart(int turn) =>
+        active = turn > 1 && owner != null &&
+                 battleContext?.ResolveMomentumManager()?.GetPreviousTurnFinalState(owner) == MomentumState.LastStand;
+
+    public override int ModifyRoll(BattleAction action, int roll) =>
+        active && action != null && action.Owner == owner ? roll + amount : roll;
+}
+
+/// <summary>92 결투의 맛 — 결투 대 결투 합을 이길 때마다 다음 턴 신속 N / 1턴 예약(합마다 따로 쌓인다).</summary>
+public sealed class ItemDuelClashWinSwiftMechanic : CombatMechanic
+{
+    private readonly int amount;
+    private int pending;
+    public ItemDuelClashWinSwiftMechanic(int amount) { this.amount = Mathf.Max(0, amount); }
+    public override string MechanicName => "Item / Taste of Duel";
+
+    public override void OnRegister()
+    {
+        pending = 0;
+        SubscribeToBattleEvent(
+            () => battleEvent.OnClashResolved += HandleClash,
+            () => battleEvent.OnClashResolved -= HandleClash,
+            "OnClashResolved");
+        SubscribeToBattleEvent(
+            () => battleEvent.OnTurnStart += HandleTurnStart,
+            () => battleEvent.OnTurnStart -= HandleTurnStart,
+            "OnTurnStart");
+    }
+
+    private void HandleClash(ClashResultContext context)
+    {
+        if (context == null || !context.IsClash || context.IsDraw || context.WinnerAction?.Owner != owner ||
+            context.FirstAction?.ActionType != ActionType.Duel || context.SecondAction?.ActionType != ActionType.Duel)
+            return;
+        pending += amount;
+    }
+
+    private void HandleTurnStart(int turn)
+    {
+        if (pending <= 0) return;
+        int value = pending;
+        pending = 0;
+        if (owner != null && !owner.IsDead)
+            ItemStatus.Apply(battleContext, owner, owner, StatusEffectId.Swift, value, 1);
     }
 }

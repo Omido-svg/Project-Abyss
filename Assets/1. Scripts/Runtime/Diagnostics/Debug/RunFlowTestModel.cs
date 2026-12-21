@@ -280,6 +280,26 @@ public sealed class RunFlowTestAvatarState
         return true;
     }
 
+    /// <summary>111 수선공 — 정비의 둘째 부위 상태 회복(체력 회복 없이 약화 · 파괴만 해제).</summary>
+    public bool TryRestorePartStateOnly(int partIndex, out string message)
+    {
+        if (partIndex < 0 || partIndex >= parts.Count)
+        {
+            message = "부위를 선택하세요.";
+            return false;
+        }
+        RunFlowTestPart part = parts[partIndex];
+        if (part.State == RunFlowTestPartState.Normal)
+        {
+            message = "정상 부위는 정비 상태 회복 대상이 아닙니다.";
+            return false;
+        }
+        part.State = RunFlowTestPartState.Normal;
+        part.ClearExactHp();
+        message = $"수선공: {part.Name} 상태 회복";
+        return true;
+    }
+
     public bool TryBuyMaximumHp(
         RunProgressionState runState,
         RunEconomyService economy,
@@ -407,6 +427,7 @@ public sealed class RunFlowTestSession : IDisposable
     // ---------------- 상점 공통 정비 (13a · 규칙서 16.3) ----------------
 
     private bool shopMaintenanceUsed;
+    private int shopMaintenanceBonusParts;   // 111 수선공 — 정비 뒤 부위 상태 회복을 한 곳 더
     private bool shopFreeRerollAvailable;   // 69 단골 — 상점마다 첫 리롤 무료
 
     // ---------------- 아이템 런 효과 (첫 묶음 12-16) ----------------
@@ -445,7 +466,13 @@ public sealed class RunFlowTestSession : IDisposable
         node == RunFlowTestNodeType.GoldShop || node == RunFlowTestNodeType.HealthShop;
 
     /// <summary>이번 상점 방문의 무료 정비를 아직 안 썼는지.</summary>
-    public bool ShopMaintenanceAvailable => IsShopNode(ActiveNode) && !shopMaintenanceUsed;
+    public bool ShopMaintenanceAvailable =>
+        IsShopNode(ActiveNode) && (!shopMaintenanceUsed || ShopMaintenanceBonusPartPending);
+
+    /// <summary>정비를 받은 뒤 수선공으로 부위 한 곳을 더 되돌릴 수 있는지(체력 회복 없음).</summary>
+    public bool ShopMaintenanceBonusPartPending =>
+        IsShopNode(ActiveNode) && shopMaintenanceUsed && shopMaintenanceBonusParts > 0 &&
+        Avatar != null && Avatar.HasDamagedPart;
 
     /// <summary>상점에 들어가면 바로 한 번, 무료 — 부위 1곳 상태 회복 + 최대체력 25%. partIndex &lt; 0 = 체력만.</summary>
     public bool TryShopMaintenance(int partIndex, out string message)
@@ -454,6 +481,15 @@ public sealed class RunFlowTestSession : IDisposable
         {
             message = IsShopNode(ActiveNode) ? "이번 방문의 정비는 이미 받았습니다." : "정비는 상점에서만 받습니다.";
             return false;
+        }
+
+        if (shopMaintenanceUsed)
+        {
+            if (!Avatar.TryRestorePartStateOnly(partIndex, out message))
+                return false;
+            shopMaintenanceBonusParts--;
+            Log(message);
+            return true;
         }
 
         if (!Avatar.TryMaintenanceRestore(Progression, EconomySettings, partIndex, out message))
@@ -564,6 +600,13 @@ public sealed class RunFlowTestSession : IDisposable
             return false;
         }
 
+        int upgradeHeal = RunItemRunEffects.SkillUpgradeHeal(Progression);   // 153 노련한 손 — 강화 1회마다
+        if (upgradeHeal > 0)
+        {
+            Avatar.Heal(upgradeHeal);
+            Log($"노련한 손: 체력 +{upgradeHeal}");
+        }
+
         return CommitSmithy(
             $"강화: {skill.SkillName}{LevelSuffix(level)} 2장 → {skill.SkillName}{LevelSuffix(level + 1)} / -{cost}G (보유 {DescribeCopies(skill)})",
             out message);
@@ -650,7 +693,7 @@ public sealed class RunFlowTestSession : IDisposable
     // 11-24 증강 상점 — 아이템 상점과 별도 페이지 · 리롤 독립
     public RunAugmentShop AugmentShop { get; private set; }
 
-    // 11-24 턴제한 전투 보상 — 런 증강 3택 1(시트 풀 · 티어 확률 60/30/10 임시 · 일회성 포함)
+    // 11-24 턴제한 전투 보상 — 런 증강 3택 1(시트 풀 · 티어 확률 스테이지별 — 규칙서 16.4 · 일회성 포함)
     private readonly List<RunAugmentDefinition> pendingAugmentOffer = new();
     private RunAugmentOfferService augmentOffers;
     public IReadOnlyList<RunAugmentDefinition> PendingAugmentOffer => pendingAugmentOffer;
@@ -659,7 +702,7 @@ public sealed class RunFlowTestSession : IDisposable
     {
         augmentOffers ??= new RunAugmentOfferService(Progression.Seed ^ 0x5A17);
         pendingAugmentOffer.Clear();
-        pendingAugmentOffer.AddRange(augmentOffers.CreateTurnLimitOffer(3));
+        pendingAugmentOffer.AddRange(augmentOffers.CreateTurnLimitOffer(Progression.Stage, 3));
         Log($"턴제한 보상: 증강 3택 1 — {string.Join(" / ", pendingAugmentOffer.ConvertAll(a => $"[{a.Tier}]{a.DisplayName}"))}");
     }
 
@@ -749,7 +792,8 @@ public sealed class RunFlowTestSession : IDisposable
         }
 
         skillRewardRandom ??= new System.Random(Progression.Seed ^ 0x51C1);
-        pendingSkillOffer.AddRange(RunSkillRewardService.CreateOffer(loadout, skillRewardRandom));
+        pendingSkillOffer.AddRange(RunSkillRewardService.CreateOffer(
+            loadout, skillRewardRandom, RunItemRunEffects.SkillRewardExtraLines(Progression)));   // 70 보상 확장 — 4택 1
         if (pendingSkillOffer.Count == 0)
         {
             Log("스킬 보상 3택 1 — 후보 없음");
@@ -943,6 +987,7 @@ public sealed class RunFlowTestSession : IDisposable
         if (IsShopNode(node))
         {
             shopMaintenanceUsed = false;   // 상점마다 들어가면 무료 정비 1회
+            shopMaintenanceBonusParts = RunItemRunEffects.MaintenanceExtraParts(Progression);   // 111 수선공
             int interest = RunItemRunEffects.ShopEntryInterest(Progression);   // 103 이자 — 골드 상점 · 제련소 둘 다
             if (interest > 0)
             {
@@ -1165,9 +1210,33 @@ public sealed class RunFlowTestSession : IDisposable
             : "현재HP→Gold 테스트 환율 비활성화 (canonical Unset)");
     }
 
+    private bool bossOfferRerollUsed;   // 108 다시 보기 — 보스마다 1회
+
+    /// <summary>108 다시 보기 — 보스 직업 아이템 3택 1 화면에서 다시 뽑기를 쓸 수 있는지.</summary>
+    public bool BossClassRerollAvailable =>
+        !bossOfferRerollUsed && currentBossOffer.Count > 0 && RunItemRunEffects.HasBossOfferReroll(Progression);
+
+    /// <summary>108 다시 보기 — 3종을 전부 새로 뽑는다(보스마다 1회).</summary>
+    public bool TryRerollBossClassOffer(out string message)
+    {
+        if (!BossClassRerollAvailable)
+        {
+            message = "다시 보기를 쓸 수 없습니다.";
+            return false;
+        }
+        bossOfferRerollUsed = true;
+        currentBossOffer.Clear();
+        currentBossOffer.AddRange(itemOfferService.CreateOffer(
+            RunItemOfferSource.BossClassChoice, Progression.Inventory, SelectedCharacterKey, 3));
+        message = $"다시 보기: 보스 직업 아이템 {currentBossOffer.Count}개 새로 뽑음";
+        Log(message);
+        return true;
+    }
+
     public void PrepareBossClassOffer()
     {
         currentBossOffer.Clear();
+        bossOfferRerollUsed = false;
         if (Progression.Stage >= 3)
         {
             Log("Stage 3 보스: 구 맵 기획 기준 최종 보스 테스트. 0916 §16.2의 직업 아이템 3택은 Stage 1·2에만 적용.");

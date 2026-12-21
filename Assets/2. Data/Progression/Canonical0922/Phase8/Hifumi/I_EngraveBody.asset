@@ -48,11 +48,12 @@ MonoBehaviour:
     SecondaryPartMode: 0
     SecondaryDamageMultiplier: 1
     AllowBrokenSecondaryParts: 1
-  Description: "[PENDING_CANONICAL][0922_PHASE8] I \uBAB8\uC5D0 \uC0C8\uAE30\uB2E4:
-    \uB7F0 \uC601\uAD6C 1\u21924\uAD74\uB9BC, \uBE5B 0/0/1/1, \uC2B9\uB9AC\uCD95/\uD328\uBC30\uCD95
-    \uCCAB \uC784\uACC4 \uB3C4\uB2EC branch lock. Stage1 \uAE30\uBCF815\xB7(\uBC18\uACA9),
-    \uC804 \uB2E8\uACC4 \uC808\uB2E8. Stage2~4 \uC218\uCE58/\uC784\uACC4\uCE58\uB294
-    (\uBBF8\uC815)\uC774\uBA70 RunProgressionState\uC5D0 \uC9C4\uD589\uC744 \uC800\uC7A5."
+  Description: "[0922_PHASE8][12-21 19.5] I \uC77C\uC790\uC0C1\uC804: \uB7F0 \uC601\uAD6C
+    1\u21924\uAD74\uB9BC, \uBE5B 0/0/1/1, \uAD74\uB9BC\uBCC4 \uAE30\uBCF8\uC704\uB825
+    15/12/13/11, \uC784\uACC4\uCE58 8/12/18(\u2460 6/9/14 \xB7 \u2461 5/8/12) \u2014
+    \uBA3C\uC800 \uB2FF\uC740 \uCD95 \uD655\uC815, \uC804\uD22C \uC885\uB8CC \uC2DC
+    \uC131\uC7A5. \uB2E8\uACC4 \uBCF4\uC0C1\uC740 HifumiMechanic(ApplyEngraveExchangeReward
+    \xB7 ResolveEngraveClashEnd)."
   Keywords: []
   Rolls:
   - Index: 0

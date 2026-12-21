@@ -299,6 +299,8 @@ namespace ProjectAbyss.Abilities
                     // Any remainder is preserved.
                     int bundle=Math.Max(1,y.CurrentWeaponProfile.CoinCount);
                     int groups=y.Sense/bundle;
+                    // 12-21 적설 천부 — 두 번째 조준이 없으면 사슬이 안 걸리고 감도 소비하지 않는다(18.4)
+                    if(y.CurrentWeapon==YujinWeaponType.Jeokseol&&!y.CanBindCheonbuChain(c.Action))return false;
                     if(groups<=0||!y.TrySpendSense(groups*bundle))return false;
                     // 12-16 천부 무기별 효과(18.4) — 백우 묶음당 위력 / 적설 사슬 / 낙일 사형 선고
                     int giftLevel=c.Action?.Skill?.Definition!=null
