@@ -62,9 +62,9 @@ public static class EnemySpeciesPolicy
     public static PhysicalDamageType AttackType(EnemySpecies species)=>
         species switch
         {
-            EnemySpecies.Charge or EnemySpecies.Gladiator or
+            EnemySpecies.Charge or
             EnemySpecies.Commander or EnemySpecies.Corrosion=>PhysicalDamageType.Cut,
-            EnemySpecies.Flurry or EnemySpecies.Healer or
+            EnemySpecies.Flurry or EnemySpecies.Healer or EnemySpecies.Gladiator or
             EnemySpecies.CounterGuard or EnemySpecies.Bind=>PhysicalDamageType.Pierce,
             EnemySpecies.HeavyHit or EnemySpecies.Pressure or
             EnemySpecies.Shatter or EnemySpecies.HeavyGuard=>PhysicalDamageType.Blunt,
