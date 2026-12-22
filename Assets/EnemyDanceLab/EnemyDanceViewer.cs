@@ -23,7 +23,7 @@ public class EnemyDanceViewer : MonoBehaviour {
   for(int i=0;i<actors.Length;i++)actors[i].gameObject.SetActive(!solo||i==id);
   Motion(running);
   pivot=solo?actors[id].position+Vector3.up*.56f:Vector3.up*.55f+Vector3.right*3.4f;
-  yaw=180;pitch=solo?6:3;distance=solo?2.33f:Mathf.Max(12,19.6f/Mathf.Min(1.78f,cam.aspect)/Mathf.Tan(cam.fieldOfView*Mathf.Deg2Rad*.5f));
+  yaw=180;pitch=solo?6:3;distance=solo?2.33f:Mathf.Max(12,(actors.Length*1.62f)/Mathf.Min(1.78f,cam.aspect)/Mathf.Tan(cam.fieldOfView*Mathf.Deg2Rad*.5f));
  }
  public void SetPhysics(bool on){
   physicsOn=on;
@@ -42,8 +42,8 @@ public class EnemyDanceViewer : MonoBehaviour {
   Choose(index);SetPhysics(physicsOn);
  }
  void Update(){
-  if(Input.GetKeyDown(KeyCode.RightArrow))Choose((index+1)%12);
-  if(Input.GetKeyDown(KeyCode.LeftArrow))Choose(index<=0?11:index-1);
+  if(Input.GetKeyDown(KeyCode.RightArrow))Choose((index+1)%actors.Length);
+  if(Input.GetKeyDown(KeyCode.LeftArrow))Choose(index<=0?actors.Length-1:index-1);
   if(Input.GetKeyDown(KeyCode.A))Choose(-1);
   if(Input.GetKeyDown(KeyCode.R))Motion(!running);
   if(Input.GetKeyDown(KeyCode.P))SetPhysics(!physicsOn);
@@ -69,19 +69,19 @@ public class EnemyDanceViewer : MonoBehaviour {
    label=new GUIStyle(GUI.skin.button){fontSize=15};
    label.font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},16);
   }
-  GUI.matrix=Matrix4x4.Scale(Vector3.one*Mathf.Min(Screen.width/990f,Screen.height/570f,1.3f));
-  GUI.Box(new Rect(12,12,148,494),"");
+  GUI.matrix=Matrix4x4.Scale(Vector3.one*Mathf.Min(Screen.width/990f,Screen.height/Mathf.Max(570f,75+34*(actors.Length+1)),1.3f));
+  GUI.Box(new Rect(12,12,148,45+34*(actors.Length+1)),"");
   GUI.Label(new Rect(23,20,140,24),"ABYSS   /   MC2");
-  for(int i=-1;i<12;i++){
+  for(int i=-1;i<actors.Length;i++){
    GUI.backgroundColor=i==index?new Color(.18f,.84f,.78f):new Color(.36f,.42f,.54f);
-   if(GUI.Button(new Rect(21,49+34*(i+1),130,31),i<0?"ALL   /   12":actors[i].name,label))Choose(i);
+   if(GUI.Button(new Rect(21,49+34*(i+1),130,31),i<0?"ALL   /   "+actors.Length:actors[i].name,label))Choose(i);
   }
   GUI.backgroundColor=Color.white;
   if(GUI.Button(new Rect(176,16,158,33),physicsOn?"MC2    ON":"MC2    OFF",label))SetPhysics(!physicsOn);
   if(GUI.Button(new Rect(340,16,94,33),paused?"Resume":"Pause",label))paused=!paused;
   if(GUI.Button(new Rect(440,16,90,33),speed+"x",label))speed=speed==1?.5f:speed==.5f?.25f:1;
   if(GUI.Button(new Rect(536,16,90,33),"Reset F",label))Choose(index);
-  string info=index<0?"12 ACTORS":(new[]{1,8,9,10}.Contains(index)?"UNITY TEST BONES":"SOURCE BONES");
+  string info=index<0?actors.Length+" ACTORS":(new[]{1,8,9,10}.Contains(index)?"UNITY TEST BONES":"SOURCE BONES");
   GUI.Box(new Rect(634,16,333,33),info+"    /    "+cloth.SelectMany(g=>g).Count(c=>c.isActiveAndEnabled&&c.IsValid())+" active teams");
   if(GUI.Button(new Rect(176,86,128,32),"Dance",label))Motion(false);
   if(GUI.Button(new Rect(310,86,128,32),"Run",label))Motion(true);
@@ -89,3 +89,4 @@ public class EnemyDanceViewer : MonoBehaviour {
   GUI.Box(new Rect(176,56,555,24),"MMB  Orbit     Shift + MMB  Pan     Wheel  Zoom     Arrows  Select     P  Physics");
  }
 }
+

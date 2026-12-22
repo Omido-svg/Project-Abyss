@@ -18,7 +18,7 @@ public static class DanceSetup {
   if(!old){AssetDatabase.CreateAsset(a,path);return a;}
   EditorUtility.CopySerialized(a,old);EditorUtility.SetDirty(old);return old;
  }
- static Material Toon(string key){
+ public static Material Toon(string key){
   var mat=new Material(Shader.Find("ProjectAbyss/Toon/Character High"));
   string name=D+"Models/"+key;
   var tex=AssetDatabase.LoadAssetAtPath<Texture2D>(name+"_Base.png");
@@ -155,7 +155,8 @@ public static class DanceSetup {
   }
   AssetDatabase.SaveAssets();
   if(!EditorSceneManager.SaveScene(scene,D+"EnemyDanceLab.unity"))throw new System.Exception("save failed");
-  DanceUpgrade.Apply();
+  DanceUpgrade.Apply(); EliteDanceSetup.Append();
   return "Saved "+view.actors.Length+" actors / "+U.FindObjectsByType<MagicaCloth>(FindObjectsSortMode.None).Length+" teams";
  }
 }
+
